@@ -10,3 +10,8 @@ export const MAX_COMPARE_ITEMS = 3;
 export const LOW_STOCK_AT = 5;
 export const INSTALLMENT_PLANS = [6, 12, 24, 36];
 export const DEFAULT_INSTALLMENT_MONTHS = 24;
+
+// Promo codes (SAD v1.2): percent off the subtotal, capped at max EGP. Codes are not case-sensitive.
+export const PROMO_CODES = {
+  WELCOME10: { percent: 10, max: 2000 },
+};
