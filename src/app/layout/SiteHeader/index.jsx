@@ -25,17 +25,30 @@ function SiteHeader() {
 
   return (
     <header className={styles.header}>
-      <div className={styles.topbar}>
-        <Container className={styles.topbarInner}>
-          <span className={styles.promo}>{t('promo')}</span>
-          <nav className={styles.utility} aria-label={t('nav.help')}>
+      <div className={`${styles.topbar} flex justify-between items-center gap-10 h-9.25`}>
+        <div className="overflow-hidden ">
+          <div className="animate-marquee flex gap-10">
+            {[t('promo'), t('promo'), t('promo'), t('promo'), t('promo')].map((item, index) => {
+              return (
+                <span key={index} className={`${styles.promo} whitespace-nowrap`}>
+                  {item}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+        <div>
+          <nav
+            className={`${styles.utility} flex items-center whitespace-nowrap mx-3`}
+            aria-label={t('nav.help')}
+          >
             <Link to={PATHS.ORDERS}>{t('nav.trackOrder')}</Link>
             <Link to={PATHS.FAQ}>{t('nav.help')}</Link>
             <button type="button" className={styles.language} onClick={toggleLanguage}>
               {t('language.switchTo')}
             </button>
           </nav>
-        </Container>
+        </div>
       </div>
 
       <Container className={styles.main}>

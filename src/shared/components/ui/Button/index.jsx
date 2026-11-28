@@ -2,12 +2,6 @@ import { Link } from 'react-router-dom';
 
 import styles from './Button.module.css';
 
-/**
- * The store's button. Pass `to` to render a router link styled as a button (navigation),
- * otherwise it is a <button> (an action).
- * variant: primary | dark | outline | quiet | gold | inverse | link | danger
- * size: sm (40) | md (44) | lg (48) | xl (52)
- */
 function Button({
   variant = 'primary',
   size = 'md',

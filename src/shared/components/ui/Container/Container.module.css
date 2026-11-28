@@ -5,7 +5,6 @@
   padding-inline: var(--gutter-mobile);
 }
 
-/* Checkout and Laptop Finder are narrower; Order success narrower still. */
 .narrow {
   max-width: 1180px;
 }

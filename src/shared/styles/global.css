@@ -1,7 +1,17 @@
-/*
- * Base styles for the whole store. Component styles live in their own *.module.css.
- * Only element defaults and a few accessibility helpers belong here.
- */
+@import 'tailwindcss';
+@plugin "daisyui";
+@theme {
+  --animate-marquee: marquee 20s linear infinite;
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+}
 *,
 *::before,
 *::after {
@@ -70,12 +80,7 @@ textarea {
 }
 
 a {
-  color: var(--color-blue);
   text-decoration: none;
-}
-
-a:hover {
-  color: var(--color-blue-hover);
 }
 
 :focus-visible {

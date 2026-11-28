@@ -34,3 +34,5 @@ export { default as ToastProvider } from './Toast/ToastProvider';
 export { useToast } from './Toast/useToast';
 export { default as Toggle } from './Toggle';
 export { default as ValueScore } from './ValueScore';
+export { default as Title } from './Title';
+export { default as Loading } from './Loading';
