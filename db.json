@@ -7,7 +7,11 @@
       "price": 76999,
       "oldPrice": 105499,
       "currency": "EGP",
-      "images": ["/images/products/asus-zenbook-14-1.jpg"],
+      "images": [
+        "/images/products/asus-zenbook-14-1.jpg",
+        "/images/products/asus-zenbook-14-2.jpg",
+        "/images/products/asus-zenbook-14-3.jpg"
+      ],
       "rating": 4.4,
       "reviewsCount": 5,
       "stock": 20,
@@ -84,7 +88,11 @@
       "price": 58444,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/asus-tuf-f16-1.jpg"],
+      "images": [
+        "/images/products/asus-tuf-f16-1.jpg",
+        "/images/products/asus-tuf-f16-2.jpg",
+        "/images/products/asus-tuf-f16-3.jpg"
+      ],
       "rating": 4.2,
       "reviewsCount": 5,
       "stock": 2,
@@ -161,7 +169,11 @@
       "price": 39899,
       "oldPrice": 42999,
       "currency": "EGP",
-      "images": ["/images/products/asus-vivobook-15-1.jpg"],
+      "images": [
+        "/images/products/asus-vivobook-15-1.jpg",
+        "/images/products/asus-vivobook-15-2.jpg",
+        "/images/products/asus-vivobook-15-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 17,
@@ -238,7 +250,11 @@
       "price": 84999,
       "oldPrice": 114599,
       "currency": "EGP",
-      "images": ["/images/products/asus-rog-strix-g16-g614ph-rv659w-1.jpg"],
+      "images": [
+        "/images/products/asus-rog-strix-g16-g614ph-rv659w-1.jpg",
+        "/images/products/asus-rog-strix-g16-g614ph-rv659w-2.jpg",
+        "/images/products/asus-rog-strix-g16-g614ph-rv659w-3.jpg"
+      ],
       "rating": 4.2,
       "reviewsCount": 5,
       "stock": 1,
@@ -315,7 +331,11 @@
       "price": 83999,
       "oldPrice": 94000,
       "currency": "EGP",
-      "images": ["/images/products/asus-rog-strix-g16-g614ph-rv161w-1.jpg"],
+      "images": [
+        "/images/products/asus-rog-strix-g16-g614ph-rv161w-1.jpg",
+        "/images/products/asus-rog-strix-g16-g614ph-rv161w-2.jpg",
+        "/images/products/asus-rog-strix-g16-g614ph-rv161w-3.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 4,
       "stock": 9,
@@ -392,7 +412,11 @@
       "price": 99999,
       "oldPrice": 114599,
       "currency": "EGP",
-      "images": ["/images/products/asus-tuf-a16-1.jpg"],
+      "images": [
+        "/images/products/asus-tuf-a16-1.jpg",
+        "/images/products/asus-tuf-a16-2.jpg",
+        "/images/products/asus-tuf-a16-3.jpg"
+      ],
       "rating": 4.2,
       "reviewsCount": 5,
       "stock": 19,
@@ -469,7 +493,11 @@
       "price": 66999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/lenovo-loq-15irx9-1.jpg"],
+      "images": [
+        "/images/products/lenovo-loq-15irx9-1.jpg",
+        "/images/products/lenovo-loq-15irx9-2.jpg",
+        "/images/products/lenovo-loq-15irx9-3.jpg"
+      ],
       "rating": 4.2,
       "reviewsCount": 5,
       "stock": 23,
@@ -546,7 +574,11 @@
       "price": 122395,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/lenovo-legion-5-15iax10-1.jpg"],
+      "images": [
+        "/images/products/lenovo-legion-5-15iax10-1.jpg",
+        "/images/products/lenovo-legion-5-15iax10-2.jpg",
+        "/images/products/lenovo-legion-5-15iax10-3.jpg"
+      ],
       "rating": 4.2,
       "reviewsCount": 5,
       "stock": 21,
@@ -627,7 +659,11 @@
       "price": 41499,
       "oldPrice": 43999,
       "currency": "EGP",
-      "images": ["/images/products/lenovo-ideapad-slim-3-15irh10-83k101eued-1.jpg"],
+      "images": [
+        "/images/products/lenovo-ideapad-slim-3-15irh10-83k101eued-1.jpg",
+        "/images/products/lenovo-ideapad-slim-3-15irh10-83k101eued-2.jpg",
+        "/images/products/lenovo-ideapad-slim-3-15irh10-83k101eued-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 0,
@@ -704,7 +740,11 @@
       "price": 29231,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/lenovo-ideapad-slim-3-15iru8-1.jpg"],
+      "images": [
+        "/images/products/lenovo-ideapad-slim-3-15iru8-1.jpg",
+        "/images/products/lenovo-ideapad-slim-3-15iru8-2.jpg",
+        "/images/products/lenovo-ideapad-slim-3-15iru8-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 20,
@@ -781,7 +821,11 @@
       "price": 53999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/lenovo-loq-15iax9e-essential-1.jpg"],
+      "images": [
+        "/images/products/lenovo-loq-15iax9e-essential-1.jpg",
+        "/images/products/lenovo-loq-15iax9e-essential-2.jpg",
+        "/images/products/lenovo-loq-15iax9e-essential-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 2,
@@ -862,7 +906,11 @@
       "price": 99999,
       "oldPrice": 114599,
       "currency": "EGP",
-      "images": ["/images/products/lenovo-loq-15arp9-83jc00p6ed-1.jpg"],
+      "images": [
+        "/images/products/lenovo-loq-15arp9-83jc00p6ed-1.jpg",
+        "/images/products/lenovo-loq-15arp9-83jc00p6ed-2.jpg",
+        "/images/products/lenovo-loq-15arp9-83jc00p6ed-3.jpg"
+      ],
       "rating": 4.2,
       "reviewsCount": 5,
       "stock": 14,
@@ -939,7 +987,11 @@
       "price": 84599,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/lenovo-thinkpad-e14-gen6-21m70007us-1.jpg"],
+      "images": [
+        "/images/products/lenovo-thinkpad-e14-gen6-21m70007us-1.jpg",
+        "/images/products/lenovo-thinkpad-e14-gen6-21m70007us-2.jpg",
+        "/images/products/lenovo-thinkpad-e14-gen6-21m70007us-3.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 4,
       "stock": 10,
@@ -1016,7 +1068,11 @@
       "price": 50999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/hp-laptop-ai-15-fd2002ne-1.jpg"],
+      "images": [
+        "/images/products/hp-laptop-ai-15-fd2002ne-1.jpg",
+        "/images/products/hp-laptop-ai-15-fd2002ne-2.jpg",
+        "/images/products/hp-laptop-ai-15-fd2002ne-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 13,
@@ -1093,7 +1149,11 @@
       "price": 17500,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/hp-victus-15-fa1096ne-1.jpg"],
+      "images": [
+        "/images/products/hp-victus-15-fa1096ne-1.jpg",
+        "/images/products/hp-victus-15-fa1096ne-2.jpg",
+        "/images/products/hp-victus-15-fa1096ne-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 5,
       "stock": 11,
@@ -1174,7 +1234,11 @@
       "price": 91099,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/hp-victus-16-r1052ne-1.jpg"],
+      "images": [
+        "/images/products/hp-victus-16-r1052ne-1.jpg",
+        "/images/products/hp-victus-16-r1052ne-2.jpg",
+        "/images/products/hp-victus-16-r1052ne-3.jpg"
+      ],
       "rating": 4.2,
       "reviewsCount": 5,
       "stock": 15,
@@ -1255,7 +1319,10 @@
       "price": 50999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/hp-omnibook-3-16-bw0001ne-1.jpg"],
+      "images": [
+        "/images/products/hp-omnibook-3-16-bw0001ne-1.jpg",
+        "/images/products/hp-omnibook-3-16-bw0001ne-2.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 20,
@@ -1332,7 +1399,11 @@
       "price": 24999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/hp-15s-eq2014ne-1.jpg"],
+      "images": [
+        "/images/products/hp-15s-eq2014ne-1.jpg",
+        "/images/products/hp-15s-eq2014ne-2.jpg",
+        "/images/products/hp-15s-eq2014ne-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 0,
@@ -1409,7 +1480,11 @@
       "price": 67277,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/hp-victus-15-fa1082wm-1.jpg"],
+      "images": [
+        "/images/products/hp-victus-15-fa1082wm-1.jpg",
+        "/images/products/hp-victus-15-fa1082wm-2.jpg",
+        "/images/products/hp-victus-15-fa1082wm-3.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 3,
       "stock": 17,
@@ -1490,7 +1565,11 @@
       "price": 43999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/dell-15-dc15250-1.jpg"],
+      "images": [
+        "/images/products/dell-15-dc15250-1.jpg",
+        "/images/products/dell-15-dc15250-2.jpg",
+        "/images/products/dell-15-dc15250-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 23,
@@ -1567,7 +1646,11 @@
       "price": 15440,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/dell-latitude-e5550-1.jpg"],
+      "images": [
+        "/images/products/dell-latitude-e5550-1.jpg",
+        "/images/products/dell-latitude-e5550-2.jpg",
+        "/images/products/dell-latitude-e5550-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 0,
@@ -1644,7 +1727,11 @@
       "price": 85000,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/dell-pro-14-pc14250-1.jpg"],
+      "images": [
+        "/images/products/dell-pro-14-pc14250-1.jpg",
+        "/images/products/dell-pro-14-pc14250-2.jpg",
+        "/images/products/dell-pro-14-pc14250-3.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 4,
       "stock": 8,
@@ -1721,7 +1808,11 @@
       "price": 99999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/dell-pro-16-pc16250-1.jpg"],
+      "images": [
+        "/images/products/dell-pro-16-pc16250-1.jpg",
+        "/images/products/dell-pro-16-pc16250-2.jpg",
+        "/images/products/dell-pro-16-pc16250-3.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 4,
       "stock": 14,
@@ -1798,7 +1889,11 @@
       "price": 38999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/dell-vostro-3530-1.jpg"],
+      "images": [
+        "/images/products/dell-vostro-3530-1.jpg",
+        "/images/products/dell-vostro-3530-2.jpg",
+        "/images/products/dell-vostro-3530-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 23,
@@ -1875,7 +1970,11 @@
       "price": 49999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/dell-inspiron-14-7440-2in1-1.jpg"],
+      "images": [
+        "/images/products/dell-inspiron-14-7440-2in1-1.jpg",
+        "/images/products/dell-inspiron-14-7440-2in1-2.jpg",
+        "/images/products/dell-inspiron-14-7440-2in1-3.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 4,
       "stock": 14,
@@ -2357,7 +2456,11 @@
       "price": 78799,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/acer-nitro-v-15-1.jpg"],
+      "images": [
+        "/images/products/acer-nitro-v-15-1.jpg",
+        "/images/products/acer-nitro-v-15-2.jpg",
+        "/images/products/acer-nitro-v-15-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 17,
@@ -2511,7 +2614,11 @@
       "price": 88630,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/acer-nitro-5-1.jpg"],
+      "images": [
+        "/images/products/acer-nitro-5-1.jpg",
+        "/images/products/acer-nitro-5-2.jpg",
+        "/images/products/acer-nitro-5-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 14,
@@ -2580,7 +2687,11 @@
       "price": 79999,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/acer-predator-triton-300-se-1.jpg"],
+      "images": [
+        "/images/products/acer-predator-triton-300-se-1.jpg",
+        "/images/products/acer-predator-triton-300-se-2.jpg",
+        "/images/products/acer-predator-triton-300-se-3.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 4,
       "stock": 4,
@@ -2661,7 +2772,11 @@
       "price": 95500,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/acer-nitro-17-an17-41-r7g3-1.jpg"],
+      "images": [
+        "/images/products/acer-nitro-17-an17-41-r7g3-1.jpg",
+        "/images/products/acer-nitro-17-an17-41-r7g3-2.jpg",
+        "/images/products/acer-nitro-17-an17-41-r7g3-3.jpg"
+      ],
       "rating": 4.5,
       "reviewsCount": 4,
       "stock": 17,
@@ -2738,7 +2853,10 @@
       "price": 32899,
       "oldPrice": 45449,
       "currency": "EGP",
-      "images": ["/images/products/msi-modern-14-h13m-1.jpg"],
+      "images": [
+        "/images/products/msi-modern-14-h13m-1.jpg",
+        "/images/products/msi-modern-14-h13m-2.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 4,
       "stock": 16,
@@ -2815,7 +2933,11 @@
       "price": 31168,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/products/msi-modern-15-f1mg-1.jpg"],
+      "images": [
+        "/images/products/msi-modern-15-f1mg-1.jpg",
+        "/images/products/msi-modern-15-f1mg-2.jpg",
+        "/images/products/msi-modern-15-f1mg-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 21,
@@ -2892,7 +3014,11 @@
       "price": 75799,
       "oldPrice": 104899,
       "currency": "EGP",
-      "images": ["/images/products/msi-cyborg-15-max-c2wf-1.jpg"],
+      "images": [
+        "/images/products/msi-cyborg-15-max-c2wf-1.jpg",
+        "/images/products/msi-cyborg-15-max-c2wf-2.jpg",
+        "/images/products/msi-cyborg-15-max-c2wf-3.jpg"
+      ],
       "rating": 4.3,
       "reviewsCount": 4,
       "stock": 9,
@@ -2969,7 +3095,11 @@
       "price": 71999,
       "oldPrice": 97099,
       "currency": "EGP",
-      "images": ["/images/products/msi-cyborg-15-max-c13we-1.jpg"],
+      "images": [
+        "/images/products/msi-cyborg-15-max-c13we-1.jpg",
+        "/images/products/msi-cyborg-15-max-c13we-2.jpg",
+        "/images/products/msi-cyborg-15-max-c13we-3.jpg"
+      ],
       "rating": 4,
       "reviewsCount": 4,
       "stock": 3,
@@ -3161,7 +3291,11 @@
       "price": 450,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/accessories/acc-worktech-sleeve-16-1.jpg"],
+      "images": [
+        "/images/accessories/acc-worktech-sleeve-16-1.jpg",
+        "/images/accessories/acc-worktech-sleeve-16-2.jpg",
+        "/images/accessories/acc-worktech-sleeve-16-3.jpg"
+      ],
       "stock": 60,
       "specsLine": "Water-resistant · fits up to 16\" laptops",
       "fitsScreen": 16.1,
@@ -3176,7 +3310,11 @@
       "price": 390,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/accessories/acc-worktech-sleeve-14-1.jpg"],
+      "images": [
+        "/images/accessories/acc-worktech-sleeve-14-1.jpg",
+        "/images/accessories/acc-worktech-sleeve-14-2.jpg",
+        "/images/accessories/acc-worktech-sleeve-14-3.jpg"
+      ],
       "stock": 55,
       "specsLine": "Water-resistant · fits up to 14.2\" laptops",
       "fitsScreen": 14.2,
@@ -3191,7 +3329,11 @@
       "price": 1250,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/accessories/acc-commuter-backpack-17-1.jpg"],
+      "images": [
+        "/images/accessories/acc-commuter-backpack-17-1.jpg",
+        "/images/accessories/acc-commuter-backpack-17-2.jpg",
+        "/images/accessories/acc-commuter-backpack-17-3.jpg"
+      ],
       "stock": 25,
       "specsLine": "Padded laptop pocket · 25 L · USB pass-through",
       "fitsScreen": 17.3,
@@ -3221,7 +3363,11 @@
       "price": 1890,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/accessories/acc-headset-wired-1.jpg"],
+      "images": [
+        "/images/accessories/acc-headset-wired-1.jpg",
+        "/images/accessories/acc-headset-wired-2.jpg",
+        "/images/accessories/acc-headset-wired-3.jpg"
+      ],
       "stock": 18,
       "specsLine": "50 mm drivers · 3.5 mm · detachable mic",
       "fitsScreen": null,
@@ -3236,7 +3382,10 @@
       "price": 990,
       "oldPrice": null,
       "currency": "EGP",
-      "images": ["/images/accessories/acc-usb-c-hub-7in1-1.jpg"],
+      "images": [
+        "/images/accessories/acc-usb-c-hub-7in1-1.jpg",
+        "/images/accessories/acc-usb-c-hub-7in1-2.jpg"
+      ],
       "stock": 35,
       "specsLine": "HDMI 4K · 3× USB-A · SD · 100 W PD",
       "fitsScreen": null,
