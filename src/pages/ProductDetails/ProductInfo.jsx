@@ -2,20 +2,18 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { ProductOptions, useProductCardActions } from '@features/catalog';
-import {
-  Badge,
-  Button,
-  IconButton,
-  InstallmentPicker,
-  Price,
-  Rating,
-  ValueScore,
-} from '@shared/components/ui';
-import { DEFAULT_INSTALLMENT_MONTHS, LOW_STOCK_AT, PATHS } from '@shared/constants';
-import { priceWithOptions, resolveSelection } from '@shared/utils';
-
-import styles from './ProductDetails.module.css';
+import ProductOptions from '../../components/products/ProductOptions';
+import Badge from '../../components/ui/Badge';
+import Button from '../../components/ui/Button';
+import IconButton from '../../components/ui/IconButton';
+import InstallmentPicker from '../../components/ui/InstallmentPicker';
+import Price from '../../components/ui/Price';
+import Rating from '../../components/ui/Rating';
+import ValueScore from '../../components/ui/ValueScore';
+import { DEFAULT_INSTALLMENT_MONTHS, LOW_STOCK_AT } from '../../constants/commerce';
+import { PATHS } from '../../constants/routes';
+import { useProductCardActions } from '../../hooks/useProductCardActions';
+import { priceWithOptions, resolveSelection } from '../../utils/pricing';
 
 function StockBadge({ stock }) {
   const { t } = useTranslation('catalog');
@@ -56,17 +54,21 @@ function ProductInfo({ product }) {
   };
 
   return (
-    <div className={styles.info}>
-      <p className={styles.brand}>{product.brand}</p>
-      <h1 className={styles.title}>{product.name}</h1>
+    <div className="flex flex-col gap-4">
+      <p className="font-mono text-mono-label leading-mono-label text-text-muted uppercase">
+        {product.brand}
+      </p>
+      <h1 className="text-title-product leading-title-product font-semibold tracking-title-product text-ink">
+        {product.name}
+      </h1>
 
-      <div className={styles.meta}>
+      <div className="flex flex-wrap items-center gap-3">
         <Rating value={product.rating} count={product.reviewsCount} />
         <ValueScore score={product.valueScore} />
         <StockBadge stock={product.stock} />
       </div>
 
-      <div className={styles.priceBox}>
+      <div className="border-y border-line-soft py-3">
         <Price value={price} oldPrice={oldPrice} months={months} size="xl" showVat />
       </div>
 
@@ -78,7 +80,7 @@ function ProductInfo({ product }) {
 
       <InstallmentPicker price={price} value={months} onChange={setMonths} />
 
-      <div className={styles.actions}>
+      <div className="mt-2 flex flex-wrap items-center gap-3">
         <Button size="xl" onClick={actions.onAddToCart} disabled={outOfStock}>
           {outOfStock ? t('productCard.outOfStock') : t('productCard.addToCart')}
         </Button>
