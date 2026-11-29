@@ -2,14 +2,12 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import Cart from './Cart';
-import { useGetAccessoriesQuery } from '../../api/accessoriesApi';
 import cartReducer, { addItem } from '../../redux/cartSlice';
 import { renderWithProviders } from '../../test/renderWithProviders';
+import { waitForData } from '../../test/waitForData';
+import api from '../../utils/api';
 
-vi.mock('../../api/accessoriesApi', () => ({
-  accessoriesApi: {},
-  useGetAccessoriesQuery: vi.fn(),
-}));
+vi.mock('../../utils/api', () => ({ default: { get: vi.fn() } }));
 
 const mouse = {
   id: 'acc-mouse',
@@ -31,8 +29,8 @@ const laptop = {
   stock: 20,
 };
 
-const renderCart = (...items) =>
-  renderWithProviders(<Cart />, {
+async function renderCart(...items) {
+  const view = renderWithProviders(<Cart />, {
     route: '/cart',
     reducer: { cart: cartReducer },
     preloadedState: {
@@ -42,14 +40,17 @@ const renderCart = (...items) =>
       },
     },
   });
+  await waitForData();
+  return view;
+}
 const summary = () => screen.getByRole('complementary', { name: 'Order Summary' });
 
 beforeEach(() => {
-  useGetAccessoriesQuery.mockReturnValue({ data: [mouse], isLoading: false, isError: false });
+  api.get.mockResolvedValue({ data: [mouse] });
 });
 
-it('invites to shop when the cart is empty', () => {
-  renderCart();
+it('invites to shop when the cart is empty', async () => {
+  await renderCart();
 
   expect(screen.getByRole('link', { name: 'Explore Products' })).toHaveAttribute(
     'href',
@@ -58,7 +59,7 @@ it('invites to shop when the cart is empty', () => {
 });
 
 it('updates the total and the delivery when the quantity changes', async () => {
-  renderCart(laptop);
+  await renderCart(laptop);
   expect(summary()).toHaveTextContent('10,150 EGP');
 
   await userEvent.click(screen.getByRole('button', { name: 'Increase quantity' }));
@@ -67,14 +68,14 @@ it('updates the total and the delivery when the quantity changes', async () => {
   expect(within(summary()).getByText('Free')).toBeInTheDocument();
 });
 
-it('stops at five of the same laptop', () => {
-  renderCart({ ...laptop, quantity: 5 });
+it('stops at five of the same laptop', async () => {
+  await renderCart({ ...laptop, quantity: 5 });
 
   expect(screen.getByRole('button', { name: 'Increase quantity' })).toBeDisabled();
 });
 
 it('adds an accessory and stops suggesting it', async () => {
-  const { store } = renderCart(laptop);
+  const { store } = await renderCart(laptop);
 
   await userEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
 
@@ -83,7 +84,7 @@ it('adds an accessory and stops suggesting it', async () => {
 });
 
 it('rejects an unknown promo code and applies WELCOME10', async () => {
-  renderCart(laptop);
+  await renderCart(laptop);
   const field = screen.getByRole('textbox', { name: 'Promo Code' });
 
   await userEvent.type(field, 'nope{Enter}');

@@ -6,19 +6,31 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ProductDetails from './ProductDetails';
-import { catalogApi, useGetProductQuery, useGetReviewsQuery } from '../../api/catalogApi';
 import cartReducer, { selectCartItems } from '../../redux/cartSlice';
 import compareReducer from '../../redux/compareSlice';
 import wishlistReducer from '../../redux/wishlistSlice';
+import { waitForData } from '../../test/waitForData';
+import api from '../../utils/api';
 
-vi.mock('../../api/catalogApi', async (importOriginal) => {
-  const actual = await importOriginal();
-  return {
-    ...actual,
-    useGetProductQuery: vi.fn(),
-    useGetReviewsQuery: vi.fn(),
-  };
-});
+vi.mock('../../utils/api', () => ({ default: { get: vi.fn() } }));
+
+const review = {
+  id: 'r-001',
+  userName: 'Ahmed M.',
+  city: 'Nasr City',
+  rating: 5,
+  title: 'Great screen',
+  body: 'The OLED screen is amazing.',
+};
+
+// GET /products/:id answers the laptop (or 404); GET /reviews answers its reviews.
+function answer(product) {
+  api.get.mockImplementation((url) => {
+    if (url === '/reviews') return Promise.resolve({ data: [review] });
+    if (product) return Promise.resolve({ data: product });
+    return Promise.reject(Object.assign(new Error('Not found'), { response: { status: 404 } }));
+  });
+}
 
 const sampleLaptop = {
   id: 'asus-zenbook-14',
@@ -67,15 +79,13 @@ function LocationProbe() {
   );
 }
 
-function renderProductRoute(initialEntry = '/products/asus-zenbook-14') {
+async function renderProductRoute(initialEntry = '/products/asus-zenbook-14') {
   const store = configureStore({
     reducer: {
-      [catalogApi.reducerPath]: catalogApi.reducer,
       cart: cartReducer,
       compare: compareReducer,
       wishlist: wishlistReducer,
     },
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(catalogApi.middleware),
   });
 
   render(
@@ -97,49 +107,26 @@ function renderProductRoute(initialEntry = '/products/asus-zenbook-14') {
     </Provider>,
   );
 
+  await waitForData();
   return { store };
 }
 
 describe('ProductDetails page', () => {
   beforeEach(() => {
-    vi.mocked(useGetProductQuery).mockReset();
-    vi.mocked(useGetReviewsQuery).mockReturnValue({
-      data: [
-        {
-          id: 'r-001',
-          userName: 'Ahmed M.',
-          city: 'Nasr City',
-          rating: 5,
-          title: 'Great screen',
-          body: 'The OLED screen is amazing.',
-        },
-      ],
-      isLoading: false,
-      isError: false,
-    });
+    api.get.mockReset();
+    answer(sampleLaptop);
   });
 
-  it('shows EmptyState when the product is not found (404)', () => {
-    vi.mocked(useGetProductQuery).mockReturnValue({
-      data: undefined,
-      isLoading: false,
-      isError: true,
-      error: { status: 404 },
-    });
+  it('shows EmptyState when the product is not found (404)', async () => {
+    answer(null);
 
-    renderProductRoute('/products/missing-laptop');
+    await renderProductRoute('/products/missing-laptop');
 
     expect(screen.getByRole('heading', { name: 'Product not found' })).toBeInTheDocument();
   });
 
   it('updates price, installment, URL params, and creates separate cart lines for different options', async () => {
-    vi.mocked(useGetProductQuery).mockReturnValue({
-      data: sampleLaptop,
-      isLoading: false,
-      isError: false,
-    });
-
-    const { store } = renderProductRoute('/products/asus-zenbook-14');
+    const { store } = await renderProductRoute('/products/asus-zenbook-14');
 
     // Add default 16 GB configuration
     await userEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
@@ -160,13 +147,7 @@ describe('ProductDetails page', () => {
   });
 
   it('opens a shared link with its options and keeps them when another one changes', async () => {
-    vi.mocked(useGetProductQuery).mockReturnValue({
-      data: sampleLaptop,
-      isLoading: false,
-      isError: false,
-    });
-
-    const { store } = renderProductRoute(
+    const { store } = await renderProductRoute(
       '/products/asus-zenbook-14?memory=32%20GB&warranty=2%20years',
     );
 
@@ -185,13 +166,7 @@ describe('ProductDetails page', () => {
   });
 
   it('follows the chosen options and plan in the monthly price', async () => {
-    vi.mocked(useGetProductQuery).mockReturnValue({
-      data: sampleLaptop,
-      isLoading: false,
-      isError: false,
-    });
-
-    renderProductRoute('/products/asus-zenbook-14?memory=32%20GB');
+    await renderProductRoute('/products/asus-zenbook-14?memory=32%20GB');
     expect(screen.getByRole('button', { name: /^24/, pressed: true })).toHaveTextContent(
       '3,437 EGP',
     );
@@ -205,32 +180,21 @@ describe('ProductDetails page', () => {
   });
 
   it('switches between the specifications, the box and the reviews', async () => {
-    vi.mocked(useGetProductQuery).mockReturnValue({
-      data: sampleLaptop,
-      isLoading: false,
-      isError: false,
-    });
-
-    renderProductRoute('/products/asus-zenbook-14');
+    await renderProductRoute('/products/asus-zenbook-14');
     expect(screen.getByText('1.2 kg')).toBeInTheDocument();
     expect(screen.queryByText('GPU VRAM')).not.toBeInTheDocument();
-    expect(useGetReviewsQuery).not.toHaveBeenCalled();
+    expect(api.get).not.toHaveBeenCalledWith('/reviews', expect.anything());
 
     await userEvent.click(screen.getByRole('tab', { name: 'In the box' }));
     expect(screen.getByText('65 W power adapter')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('tab', { name: 'Reviews (5)' }));
+    await waitForData();
     expect(screen.getByText('Great screen')).toBeInTheDocument();
   });
 
   it('adds configured item and navigates to checkout on Buy now', async () => {
-    vi.mocked(useGetProductQuery).mockReturnValue({
-      data: sampleLaptop,
-      isLoading: false,
-      isError: false,
-    });
-
-    const { store } = renderProductRoute('/products/asus-zenbook-14?memory=32%20GB');
+    const { store } = await renderProductRoute('/products/asus-zenbook-14?memory=32%20GB');
 
     await userEvent.click(screen.getByRole('button', { name: 'Buy now' }));
 

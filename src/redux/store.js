@@ -5,9 +5,8 @@ import cartReducer from './cartSlice';
 import compareReducer from './compareSlice';
 import { loadPersistedState, persistStore } from './persistence';
 import wishlistReducer from './wishlistSlice';
-import { baseApi } from '../api/baseApi';
 
-const sliceReducers = {
+const reducers = {
   cart: cartReducer,
   wishlist: wishlistReducer,
   compare: compareReducer,
@@ -15,9 +14,9 @@ const sliceReducers = {
 };
 
 export const store = configureStore({
-  reducer: { [baseApi.reducerPath]: baseApi.reducer, ...sliceReducers },
-  preloadedState: loadPersistedState(sliceReducers),
-  middleware: (getDefault) => getDefault().concat(baseApi.middleware),
+  reducer: reducers,
+  // The cart, wishlist, compare list and accounts saved in localStorage last time.
+  preloadedState: loadPersistedState(reducers),
 });
 
 persistStore(store);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 
@@ -6,15 +6,15 @@ import ProductCard from './ProductCard';
 import ProductFilters from './ProductFilters';
 import { GridSkeleton, ProductGrid } from './ProductGrid';
 import styles from './ProductListing.module.css';
-import { useGetProductsQuery } from '../../api/catalogApi';
 import { useCatalogFilters } from '../../hooks/useCatalogFilters';
 import { useProductCardActions } from '../../hooks/useProductCardActions';
+import api from '../../utils/api';
 import { toApiParams } from '../../utils/catalogParams';
 import { SORT_KEYS } from '../../utils/filterOptions';
 import Button from '../ui/Button';
-import DataState from '../ui/DataState';
 import Drawer from '../ui/Drawer';
 import EmptyState from '../ui/EmptyState';
+import ErrorState from '../ui/ErrorState';
 import Select from '../ui/Select';
 
 /** The laptops of the current URL with sort, filters and load more. Used by Products and Search. */
@@ -22,7 +22,13 @@ function ProductListing({ title, emptyTitle, emptyText, emptyAction }) {
   const { t } = useTranslation('catalog');
   const [searchParams] = useSearchParams();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const result = useGetProductsQuery(toApiParams(searchParams));
+  // The filters, sort and page live in the URL: every change of the URL loads the list again.
+  const query = searchParams.toString();
+  const [products, setProducts] = useState(null);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [reload, setReload] = useState(0);
   const actionsOf = useProductCardActions();
   const {
     filters,
@@ -34,6 +40,31 @@ function ProductListing({ title, emptyTitle, emptyText, emptyAction }) {
     clearFilters,
     loadMore,
   } = useCatalogFilters();
+
+  useEffect(() => {
+    let ignore = false;
+
+    const getProducts = async () => {
+      setLoading(true);
+      setError(false);
+      try {
+        const response = await api.get('/products', { params: toApiParams(query) });
+        if (ignore) return;
+        setProducts(response.data);
+        // json-server sends the number of all matches in a header, for "SHOWING 9 OF 40".
+        setTotal(Number(response.headers['x-total-count'] ?? response.data.length));
+      } catch {
+        if (!ignore) setError(true);
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    };
+
+    getProducts();
+    return () => {
+      ignore = true;
+    };
+  }, [query, reload]);
 
   const filterPanel = (
     <ProductFilters
@@ -76,39 +107,38 @@ function ProductListing({ title, emptyTitle, emptyText, emptyAction }) {
         </aside>
 
         <div className={styles.main}>
-          <DataState
-            result={result}
-            loading={<GridSkeleton />}
-            empty={
-              <EmptyState
-                title={emptyTitle}
-                text={emptyText}
-                action={
-                  <>
-                    {emptyAction}
-                    {activeCount > 0 && (
-                      <Button variant="outline" onClick={clearFilters}>
-                        {t('filters.clearAll')}
-                      </Button>
-                    )}
-                  </>
-                }
-              />
-            }
-          >
-            {({ items, total }) => (
-              <ProductGrid
-                shown={items.length}
-                total={total}
-                onLoadMore={loadMore}
-                isLoadingMore={result.isFetching}
-              >
-                {items.map((product) => (
-                  <ProductCard key={product.id} product={product} {...actionsOf(product)} />
-                ))}
-              </ProductGrid>
-            )}
-          </DataState>
+          {/* The old list stays on screen while "Load more" or a new filter loads. */}
+          {loading && !products ? (
+            <GridSkeleton />
+          ) : error ? (
+            <ErrorState onRetry={() => setReload((count) => count + 1)} />
+          ) : products.length === 0 ? (
+            <EmptyState
+              title={emptyTitle}
+              text={emptyText}
+              action={
+                <>
+                  {emptyAction}
+                  {activeCount > 0 && (
+                    <Button variant="outline" onClick={clearFilters}>
+                      {t('filters.clearAll')}
+                    </Button>
+                  )}
+                </>
+              }
+            />
+          ) : (
+            <ProductGrid
+              shown={products.length}
+              total={total}
+              onLoadMore={loadMore}
+              isLoadingMore={loading}
+            >
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} {...actionsOf(product)} />
+              ))}
+            </ProductGrid>
+          )}
         </div>
       </div>
 

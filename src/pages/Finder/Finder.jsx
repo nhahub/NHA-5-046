@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './Finder.module.css';
-import { useGetProductsQuery } from '../../api/catalogApi';
 import Breadcrumbs from '../../components/ui/Breadcrumbs';
 import Button from '../../components/ui/Button';
 import Container from '../../components/ui/Container';
 import { PATHS } from '../../constants/routes';
+import api from '../../utils/api';
 import { scoreLaptops } from '../../utils/scoreLaptops';
 
 const USAGE_OPTIONS = [
@@ -32,7 +32,24 @@ const SCREEN_OPTIONS = [
 
 function Finder() {
   const { t } = useTranslation('finder');
-  const { data: products = [], isLoading } = useGetProductsQuery({ _limit: 100 });
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Every laptop, scored on the device when the visitor submits the answers.
+  useEffect(() => {
+    const getProducts = async () => {
+      try {
+        const response = await api.get('/products', { params: { _limit: 100 } });
+        setProducts(response.data);
+      } catch {
+        setProducts([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    getProducts();
+  }, []);
 
   const [step, setStep] = useState('questions');
   const [answers, setAnswers] = useState({

@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './ProductSpecsTabs.module.css';
-import { useGetReviewsQuery } from '../../api/catalogApi';
+import api from '../../utils/api';
 import { formatProductSpecs } from '../../utils/formatSpecs';
-import DataState from '../ui/DataState';
 import EmptyState from '../ui/EmptyState';
+import ErrorState from '../ui/ErrorState';
 import Rating from '../ui/Rating';
 import Skeleton from '../ui/Skeleton';
 import Tabs from '../ui/Tabs';
@@ -41,38 +41,63 @@ function BoxPanel({ items }) {
 
 function ReviewsPanel({ productId }) {
   const { t } = useTranslation('catalog');
-  const result = useGetReviewsQuery(productId);
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    let ignore = false;
+
+    const getReviews = async () => {
+      setLoading(true);
+      setError(false);
+      try {
+        const response = await api.get('/reviews', {
+          params: { productId, _sort: 'date', _order: 'desc' },
+        });
+        if (!ignore) setReviews(response.data);
+      } catch {
+        if (!ignore) setError(true);
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    };
+
+    getReviews();
+    return () => {
+      ignore = true;
+    };
+  }, [productId, reload]);
+
+  if (loading) return <Skeleton height={140} />;
+  if (error) return <ErrorState onRetry={() => setReload((count) => count + 1)} />;
+  if (reviews.length === 0) {
+    return (
+      <EmptyState
+        title={t('productDetails.reviewsEmptyTitle')}
+        text={t('productDetails.reviewsEmptyText')}
+      />
+    );
+  }
 
   return (
-    <DataState
-      result={result}
-      loading={<Skeleton height={140} />}
-      empty={
-        <EmptyState
-          title={t('productDetails.reviewsEmptyTitle')}
-          text={t('productDetails.reviewsEmptyText')}
-        />
-      }
-    >
-      {(reviews) => (
-        <ul className={styles.reviewsList}>
-          {reviews.map((review) => (
-            <li key={review.id} className={styles.reviewItem}>
-              <div className={styles.reviewHead}>
-                <div>
-                  <h3 className={styles.reviewTitle}>{review.title}</h3>
-                  <p className={styles.reviewAuthor}>
-                    {review.userName} · {review.city}
-                  </p>
-                </div>
-                <Rating value={review.rating} />
-              </div>
-              <p>{review.body}</p>
-            </li>
-          ))}
-        </ul>
-      )}
-    </DataState>
+    <ul className={styles.reviewsList}>
+      {reviews.map((review) => (
+        <li key={review.id} className={styles.reviewItem}>
+          <div className={styles.reviewHead}>
+            <div>
+              <h3 className={styles.reviewTitle}>{review.title}</h3>
+              <p className={styles.reviewAuthor}>
+                {review.userName} · {review.city}
+              </p>
+            </div>
+            <Rating value={review.rating} />
+          </div>
+          <p>{review.body}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 

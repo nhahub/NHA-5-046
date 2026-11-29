@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Button from './Button';
 import EmptyState from './EmptyState';
 
-/** A data view that failed to load, with a retry (RTK Query `refetch`). */
+/** A data view that failed to load, with a "Try again" button that loads it again. */
 function ErrorState({ title, text, onRetry }) {
   const { t } = useTranslation();
 
