@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { calcCartTotals, selectCartItems } from '@features/cart';
+import { calcCartTotals, selectCartItems, selectPromoCode } from '@features/cart';
 import { EXPRESS_CITIES } from '@shared/constants';
 
 const initialShipping = {
@@ -13,7 +13,7 @@ const initialShipping = {
 
 const useCheckout = () => {
   const items = useSelector(selectCartItems);
-  const promoCode = useSelector((state) => state.cart.promoCode);
+  const promoCode = useSelector(selectPromoCode);
 
   const [shipping, setShipping] = useState(initialShipping);
   const [express, setExpress] = useState(false);

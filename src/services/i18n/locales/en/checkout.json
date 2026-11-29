@@ -31,6 +31,12 @@
     "express": "Express delivery",
     "unavailable": "Available only in Cairo and Giza"
   },
+  "payment": {
+    "title": "Payment method",
+    "card": "Credit / Debit Card",
+    "cash": "Cash on Delivery",
+    "cashUnavailable": "Cash on delivery not available for orders over 50,000 EGP"
+  },
   "summary": {
     "title": "Order summary",
     "subtotal": "Subtotal",
@@ -39,5 +45,8 @@
     "discount": "Discount",
     "total": "Total"
   },
-  "continue": "Continue"
+  "continue": "Continue",
+  "placeOrder": "Place Order",
+  "processing": "Processing...",
+  "success": "Order placed successfully!"
 }

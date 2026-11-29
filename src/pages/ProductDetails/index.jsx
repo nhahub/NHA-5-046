@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 
-import { addItem } from '@features/cart';
+import { addItem, toCartItem } from '@features/cart';
 import { useGetProductQuery } from '@features/catalog';
 import { priceWithOptions } from '@shared/utils';
 import { formatPrice } from '@shared/utils/formatPrice';
@@ -48,35 +48,14 @@ function ProductDetails() {
     );
   }
 
-  const finalPrice = priceWithOptions(product.price, product.options, selection);
-
-  const warrantyDelta =
-    product.options?.warranty?.find((option) => option.label === selection.warranty)?.delta ?? 0;
-
-  const specsLine = [
-    product.specs?.cpu,
-    product.specs?.ram ? `${product.specs.ram} GB RAM` : null,
-    product.specs?.storage ? `${product.specs.storage} GB Storage` : null,
-    product.specs?.gpu,
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
   const handleAddToCart = () => {
     dispatch(
-      addItem({
-        productId: product.id,
-        kind: 'laptop',
-        name: product.name,
-        brand: product.brand,
-        image: product.images?.[0] ?? '',
-        specsLine,
-        price: finalPrice,
-        warrantyDelta,
-        options: selection,
-        quantity,
-        stock: product.stock,
-      }),
+      addItem(
+        toCartItem(product, {
+          selection,
+          quantity,
+        }),
+      ),
     );
 
     setAdded(true);
@@ -166,7 +145,9 @@ function ProductDetails() {
               </p>
             )}
 
-            <h2 style={{ marginBottom: 25 }}>{formatPrice(finalPrice)}</h2>
+            <h2 style={{ marginBottom: 25 }}>
+              {formatPrice(priceWithOptions(product.price, product.options, selection))}
+            </h2>
 
             {product.stock > 0 ? (
               <p style={{ color: 'green', marginBottom: 20 }}>

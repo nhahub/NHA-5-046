@@ -1,8 +1,56 @@
 {
-  "reason": {
-    "gaming": "Powerful graphics for gaming",
-    "lightweight": "Lightweight design",
-    "screen": "Matches your screen preference",
-    "budget": "Within your budget"
+  "breadcrumb": {
+    "home": "Home",
+    "finder": "Laptop Finder"
+  },
+  "title": "Find Your Perfect Laptop",
+  "subtitle": "Answer a few questions and we'll recommend the best laptops for you.",
+  "questions": {
+    "budget": {
+      "label": "What's your budget?",
+      "placeholder": "e.g. 20000",
+      "help": "In EGP"
+    },
+    "usage": {
+      "label": "What will you use it for?",
+      "options": {
+        "gaming": "Gaming",
+        "work": "Work / Office",
+        "study": "Study",
+        "creative": "Creative Work",
+        "general": "General Use"
+      }
+    },
+    "portability": {
+      "label": "How important is portability?",
+      "options": {
+        "lightweight": "Very important - under 1.5 kg",
+        "portable": "Important - under 2 kg",
+        "any": "Not important"
+      }
+    },
+    "screen": {
+      "label": "Preferred screen size?",
+      "options": {
+        "13": "13-14 inch",
+        "15": "15-16 inch",
+        "17": "17+ inch",
+        "any": "No preference"
+      }
+    }
+  },
+  "button": {
+    "find": "Find Laptops",
+    "reset": "Start Over"
+  },
+  "results": {
+    "title": "Recommended for You",
+    "empty": "No laptops match your criteria. Try adjusting your preferences.",
+    "reasons": {
+      "gaming": "Powerful graphics for gaming",
+      "lightweight": "Lightweight design",
+      "screen": "Matches your screen preference",
+      "budget": "Within your budget"
+    }
   }
 }

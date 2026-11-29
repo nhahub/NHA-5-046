@@ -1,0 +1,25 @@
+{
+  "breadcrumb": {
+    "home": "الرئيسية",
+    "orderSuccess": "تأكيد الطلب"
+  },
+  "title": "شكراً لطلبك!",
+  "orderId": "رقم الطلب",
+  "date": "تاريخ الطلب",
+  "status": "الحالة",
+  "statusPlaced": "تم تقديم الطلب",
+  "items": "المنتجات",
+  "shipping": "عنوان الشحن",
+  "payment": "طريقة الدفع",
+  "paymentCard": "بطاقة ائتمان / خصم",
+  "paymentCash": "الدفع عند الاستلام",
+  "totals": "إجماليات الطلب",
+  "subtotal": "المجموع الفرعي",
+  "shipping": "الشحن",
+  "discount": "الخصم",
+  "total": "الإجمالي",
+  "actions": {
+    "viewOrders": "عرض طلباتي",
+    "continueShopping": "متابعة التسوق"
+  }
+}

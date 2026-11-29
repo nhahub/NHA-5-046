@@ -1,5 +1,6 @@
 // Public API of the shared UI kit. Import from '@shared/components/ui', never from a component folder.
 export { default as Badge } from './Badge';
+export { default as Breadcrumbs } from './Breadcrumbs';
 export { default as Button } from './Button';
 export { default as Checkbox } from './Checkbox';
 export { default as Container } from './Container';
@@ -15,8 +16,8 @@ export { default as ProductImage } from './ProductImage';
 export { default as QuantityStepper } from './QuantityStepper';
 export { default as Rating } from './Rating';
 export { default as Select } from './Select';
+export { default as SectionHeader } from './SectionHeader';
 export { default as Skeleton } from './Skeleton';
-export { default as ValueScore } from './ValueScore';
 export { default as Tabs } from './Tabs';
 export { default as Toggle } from './Toggle';
-export { default as Breadcrumbs } from './Breadcrumbs';
+export { default as ValueScore } from './ValueScore';

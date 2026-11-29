@@ -1,0 +1,25 @@
+{
+  "breadcrumb": {
+    "home": "Home",
+    "orderSuccess": "Order Confirmation"
+  },
+  "title": "Thank You for Your Order!",
+  "orderId": "Order ID",
+  "date": "Order Date",
+  "status": "Status",
+  "statusPlaced": "Placed",
+  "items": "Items",
+  "shipping": "Shipping Address",
+  "payment": "Payment Method",
+  "paymentCard": "Credit / Debit Card",
+  "paymentCash": "Cash on Delivery",
+  "totals": "Order Totals",
+  "subtotal": "Subtotal",
+  "shipping": "Shipping",
+  "discount": "Discount",
+  "total": "Total",
+  "actions": {
+    "viewOrders": "View My Orders",
+    "continueShopping": "Continue Shopping"
+  }
+}
