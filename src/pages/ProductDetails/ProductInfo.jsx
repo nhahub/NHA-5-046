@@ -2,20 +2,19 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { ProductOptions, useProductCardActions } from '@features/catalog';
-import {
-  Badge,
-  Button,
-  IconButton,
-  InstallmentPicker,
-  Price,
-  Rating,
-  ValueScore,
-} from '@shared/components/ui';
-import { DEFAULT_INSTALLMENT_MONTHS, LOW_STOCK_AT, PATHS } from '@shared/constants';
-import { priceWithOptions, resolveSelection } from '@shared/utils';
-
 import styles from './ProductDetails.module.css';
+import ProductOptions from '../../components/products/ProductOptions';
+import Badge from '../../components/ui/Badge';
+import Button from '../../components/ui/Button';
+import IconButton from '../../components/ui/IconButton';
+import InstallmentPicker from '../../components/ui/InstallmentPicker';
+import Price from '../../components/ui/Price';
+import Rating from '../../components/ui/Rating';
+import ValueScore from '../../components/ui/ValueScore';
+import { DEFAULT_INSTALLMENT_MONTHS, LOW_STOCK_AT } from '../../constants/commerce';
+import { PATHS } from '../../constants/routes';
+import { useProductCardActions } from '../../hooks/useProductCardActions';
+import { priceWithOptions, resolveSelection } from '../../utils/pricing';
 
 function StockBadge({ stock }) {
   const { t } = useTranslation('catalog');

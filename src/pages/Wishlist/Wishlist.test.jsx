@@ -1,16 +1,15 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { renderWithProviders } from '@/test/renderWithProviders';
-import { authReducer } from '@features/auth';
-import { cartReducer } from '@features/cart';
-import { useGetProductsByIdsQuery } from '@features/catalog';
-import { compareReducer } from '@features/compare';
-import { wishlistReducer } from '@features/wishlist';
+import Wishlist from './Wishlist';
+import { useGetProductsByIdsQuery } from '../../api/catalogApi';
+import authReducer from '../../redux/authSlice';
+import cartReducer from '../../redux/cartSlice';
+import compareReducer from '../../redux/compareSlice';
+import wishlistReducer from '../../redux/wishlistSlice';
+import { renderWithProviders } from '../../test/renderWithProviders';
 
-import Wishlist from '.';
-
-vi.mock('../../features/catalog/api/catalogApi', () => ({
+vi.mock('../../api/catalogApi', () => ({
   catalogApi: {},
   useGetProductsByIdsQuery: vi.fn(),
 }));

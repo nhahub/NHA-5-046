@@ -1,14 +1,13 @@
 import { screen } from '@testing-library/react';
 
-import { renderWithProviders } from '@/test/renderWithProviders';
-import { cartReducer } from '@features/cart';
-import { useGetProductsQuery } from '@features/catalog';
-import { compareReducer } from '@features/compare';
-import { wishlistReducer } from '@features/wishlist';
+import SearchResults from './SearchResults';
+import { useGetProductsQuery } from '../../api/catalogApi';
+import cartReducer from '../../redux/cartSlice';
+import compareReducer from '../../redux/compareSlice';
+import wishlistReducer from '../../redux/wishlistSlice';
+import { renderWithProviders } from '../../test/renderWithProviders';
 
-import SearchResults from '.';
-
-vi.mock('../../features/catalog/api/catalogApi', () => ({
+vi.mock('../../api/catalogApi', () => ({
   catalogApi: {},
   useGetProductsQuery: vi.fn(),
 }));

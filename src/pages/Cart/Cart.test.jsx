@@ -1,12 +1,12 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { renderWithProviders } from '@/test/renderWithProviders';
-import { addItem, cartReducer, useGetAccessoriesQuery } from '@features/cart';
+import Cart from './Cart';
+import { useGetAccessoriesQuery } from '../../api/accessoriesApi';
+import cartReducer, { addItem } from '../../redux/cartSlice';
+import { renderWithProviders } from '../../test/renderWithProviders';
 
-import Cart from '.';
-
-vi.mock('../../features/cart/api/accessoriesApi', () => ({
+vi.mock('../../api/accessoriesApi', () => ({
   accessoriesApi: {},
   useGetAccessoriesQuery: vi.fn(),
 }));

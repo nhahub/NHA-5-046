@@ -2,13 +2,12 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 
-import { renderWithProviders } from '@/test/renderWithProviders';
-import { authReducer } from '@features/auth';
-import { useGetOrderQuery, useUpdateOrderStatusMutation } from '@features/orders';
+import OrderDetails from './OrderDetails';
+import { useGetOrderQuery, useUpdateOrderStatusMutation } from '../../api/ordersApi';
+import authReducer from '../../redux/authSlice';
+import { renderWithProviders } from '../../test/renderWithProviders';
 
-import OrderDetails from '.';
-
-vi.mock('../../features/orders/api/ordersApi', () => ({
+vi.mock('../../api/ordersApi', () => ({
   ordersApi: {},
   useGetOrderQuery: vi.fn(),
   useUpdateOrderStatusMutation: vi.fn(),

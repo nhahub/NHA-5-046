@@ -55,12 +55,5 @@
     "prettier": "^3.10.1",
     "vite": "^8.3.8",
     "vitest": "^5.0.5"
-  },
-  "lint-staged": {
-    "*.{js,jsx}": [
-      "eslint --fix --max-warnings 0",
-      "prettier --write"
-    ],
-    "*.{json,md,css,html,yml,yaml}": "prettier --write"
   }
 }

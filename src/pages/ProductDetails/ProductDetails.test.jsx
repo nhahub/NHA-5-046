@@ -5,14 +5,13 @@ import { Provider } from 'react-redux';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { cartReducer, selectCartItems } from '@features/cart';
-import { catalogApi, useGetProductQuery, useGetReviewsQuery } from '@features/catalog';
-import { compareReducer } from '@features/compare';
-import { wishlistReducer } from '@features/wishlist';
+import ProductDetails from './ProductDetails';
+import { catalogApi, useGetProductQuery, useGetReviewsQuery } from '../../api/catalogApi';
+import cartReducer, { selectCartItems } from '../../redux/cartSlice';
+import compareReducer from '../../redux/compareSlice';
+import wishlistReducer from '../../redux/wishlistSlice';
 
-import ProductDetails from '.';
-
-vi.mock('../../features/catalog/api/catalogApi', async (importOriginal) => {
+vi.mock('../../api/catalogApi', async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,

@@ -2,10 +2,10 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 
-import { renderWithProviders } from '@/test/renderWithProviders';
-import { authReducer, RequireAuth, selectCurrentUser } from '@features/auth';
-
-import Account from '.';
+import Account from './Account';
+import RequireAuth from '../../components/account/RequireAuth';
+import authReducer, { selectCurrentUser } from '../../redux/authSlice';
+import { renderWithProviders } from '../../test/renderWithProviders';
 
 function renderAccount() {
   const { store } = renderWithProviders(
