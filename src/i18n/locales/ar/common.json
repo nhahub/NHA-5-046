@@ -10,7 +10,8 @@
     "errorText": "تحقق من الاتصال وحاول مرة أخرى.",
     "retry": "حاول مرة أخرى",
     "errorEyebrow": "خطأ",
-    "done": "مكتملة"
+    "done": "مكتملة",
+    "loadingWord": "جاري التحميل"
   },
   "actions": {
     "close": "إغلاق",

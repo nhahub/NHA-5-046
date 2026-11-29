@@ -13,6 +13,7 @@ import Icon from '../ui/Icon';
 // Shown from the tablet width; turn blue on hover like every store link.
 const LINK =
   'hidden h-11 items-center gap-2 px-3 text-ui font-medium text-ink hover:text-blue-hover md:inline-flex';
+const PROMO_COPIES = [0, 1, 2, 3, 4];
 const COUNT = 'font-mono text-caption text-text-muted';
 
 /**
@@ -29,10 +30,26 @@ function Navbar() {
 
   return (
     <header className="border-b border-line bg-surface">
-      <div className="bg-ink text-caption text-on-ink">
-        <Container className="flex min-h-9 items-center justify-between gap-4">
-          <span className="font-mono tracking-[0.02em]">{t('promo')}</span>
-          <nav className="hidden gap-5 md:inline-flex" aria-label={t('nav.help')}>
+      <div className="flex h-9.25 items-center justify-between gap-10 bg-ink text-caption text-on-ink">
+        {/* The promo repeats 5 times and slides; screen readers hear it once. */}
+        <div className="overflow-hidden">
+          <div className="flex animate-marquee gap-10">
+            {PROMO_COPIES.map((copy) => (
+              <span
+                key={copy}
+                className="font-mono tracking-[0.02em] whitespace-nowrap"
+                aria-hidden={copy > 0 || undefined}
+              >
+                {t('promo')}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div>
+          <nav
+            className="mx-3 hidden items-center gap-5 whitespace-nowrap md:inline-flex"
+            aria-label={t('nav.help')}
+          >
             <Link to={PATHS.ORDERS} className="text-on-ink hover:text-blue-hover">
               {t('nav.trackOrder')}
             </Link>
@@ -47,7 +64,7 @@ function Navbar() {
               {t('language.switchTo')}
             </button>
           </nav>
-        </Container>
+        </div>
       </div>
 
       <Container className="flex items-center justify-between gap-8 py-3.5">

@@ -10,7 +10,8 @@
     "errorText": "Check your connection and try again.",
     "retry": "Try again",
     "errorEyebrow": "Error",
-    "done": "Completed"
+    "done": "Completed",
+    "loadingWord": "Loading"
   },
   "actions": {
     "close": "Close",

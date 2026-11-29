@@ -164,6 +164,33 @@
   --animate-spin: spin 0.8s linear infinite;
   --animate-shimmer: shimmer 1.4s infinite;
 
+  --animate-marquee: marquee 20s linear infinite;
+  --animate-dot-wave: dot-wave 0.9s infinite ease-in-out;
+
+  /* Top bar: the promo text slides along without end. */
+  @keyframes marquee {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  /* Loading: three dots rise in turn. */
+  @keyframes dot-wave {
+    0%,
+    80%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.6;
+    }
+    40% {
+      transform: translateY(-6px);
+      opacity: 1;
+    }
+  }
+
   /* Skeleton: a light band sweeps across the placeholder. */
   @keyframes shimmer {
     to {

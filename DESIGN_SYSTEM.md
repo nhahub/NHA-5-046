@@ -296,6 +296,7 @@ never restyle their insides.
 | --------------- | --------------------------------------------------------- | ---------------------------------------------------------------- |
 | `Container`     | `width`: default · narrow · slim, `as`                    | Page column with gutters.                                        |
 | `SectionHeader` | `title`, `number`, `action`, `size`: md · sm              | Section title over an ink rule.                                  |
+| `Title`         | `title`, `style` (extra classes)                          | Big semibold ink title text (Home hero).                         |
 | `Breadcrumbs`   | `items: [{ label, to }]`                                  | The last item is the current page.                               |
 | `Tabs`          | `items`, `value`, `onChange`, `label`                     | Underlined tabs; arrow keys, Home and End move.                  |
 | `Accordion`     | `items`, `allowMultiple`, `defaultOpenIds`                | FAQ questions that open their answers.                           |
@@ -306,12 +307,13 @@ never restyle their insides.
 
 ### Feedback
 
-| Component    | Props                                | Notes                                                       |
-| ------------ | ------------------------------------ | ----------------------------------------------------------- |
-| `Skeleton`   | `width`, `height`, `radius`          | Grey shape with a light sweep, in the shape of the content. |
-| `EmptyState` | `eyebrow`, `title`, `text`, `action` | Something loaded and is empty.                              |
-| `ErrorState` | `title`, `text`, `onRetry`           | Something failed; "Try again" loads it again.               |
-| `Toast`      | `title`, `tone`: success · error     | Short confirmation, through `useToast()`.                   |
+| Component    | Props                                | Notes                                                              |
+| ------------ | ------------------------------------ | ------------------------------------------------------------------ |
+| `Skeleton`   | `width`, `height`, `radius`          | Grey shape with a light sweep, in the shape of the content.        |
+| `EmptyState` | `eyebrow`, `title`, `text`, `action` | Something loaded and is empty.                                     |
+| `ErrorState` | `title`, `text`, `onRetry`           | Something failed; "Try again" loads it again.                      |
+| `Toast`      | `title`, `tone`: success · error     | Short confirmation, through `useToast()`.                          |
+| `Loading`    | none                                 | "Loading" with three moving dots. Data views use Skeleton instead. |
 
 ---
 
