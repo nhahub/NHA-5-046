@@ -2,7 +2,6 @@ import { useId } from 'react';
 
 import styles from './OptionCards.module.css';
 
-/** Two-column option tiles (memory, storage). options: [{ value, label, aside? }] */
 function OptionCards({ legend, options = [], value, onChange, name }) {
   const autoName = useId();
 

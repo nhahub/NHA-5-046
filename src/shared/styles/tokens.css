@@ -5,6 +5,14 @@
  */
 :root {
   /* Color */
+  --navy-blue-gradient: linear-gradient(
+    135deg,
+    #09234a 0%,
+    #103975 40%,
+    #203d8f 60%,
+    #1641b7 80%,
+    #3362e5 100%
+  );
   --color-ink: #0b1526;
   --color-text: var(--color-ink);
   --color-text-body: #3d4757;

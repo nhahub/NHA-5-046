@@ -5,7 +5,6 @@ import { formatPrice, monthlyInstallment } from '@shared/utils';
 
 import styles from './InstallmentPicker.module.css';
 
-/** Installment plans of a price. value and onChange hold the number of months. */
 function InstallmentPicker({ price, value, onChange, plans = INSTALLMENT_PLANS }) {
   const { t, i18n } = useTranslation();
 

@@ -2,11 +2,6 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './OrderTracker.module.css';
 
-/**
- * Delivery steps of an order. steps: [{ status, title, note? }], translated by the caller.
- * current is ORDER_STEP_INDEX[status]; `complete` marks the last step as done.
- * A cancelled order (current -1) has no tracker: show its Badge instead.
- */
 function OrderTracker({ steps, current = 0, complete = false, label }) {
   const { t } = useTranslation();
   if (current < 0) return null;

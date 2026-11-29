@@ -36,3 +36,4 @@ export { default as Toggle } from './Toggle';
 export { default as ValueScore } from './ValueScore';
 export { default as Title } from './Title';
 export { default as Loading } from './Loading';
+export { default as Buttons } from './Buttons';

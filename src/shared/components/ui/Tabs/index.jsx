@@ -1,12 +1,6 @@
 import { useId, useRef } from 'react';
 
-import styles from './Tabs.module.css';
-
-/**
- * Underline tabs. Controlled, so the caller can keep the open tab in the URL.
- * items: [{ id, label }]; children is the panel of the selected tab.
- */
-function Tabs({ label, items, value, onChange, children }) {
+function Tabs({ label, items, value, onChange, children, styles }) {
   const baseId = useId();
   const tabRefs = useRef({});
   const tabId = (id) => `${baseId}-tab-${id}`;
@@ -32,7 +26,7 @@ function Tabs({ label, items, value, onChange, children }) {
 
   return (
     <>
-      <div className={styles.tabs} role="tablist" aria-label={label}>
+      <div className={styles} role="tablist" aria-label={label}>
         {items.map((item) => {
           const selected = item.id === value;
           return (
@@ -44,7 +38,7 @@ function Tabs({ label, items, value, onChange, children }) {
               id={tabId(item.id)}
               type="button"
               role="tab"
-              className={styles.tab}
+              className={styles}
               aria-selected={selected}
               aria-controls={selected ? panelId : undefined}
               tabIndex={selected ? 0 : -1}

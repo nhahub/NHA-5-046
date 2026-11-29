@@ -12,6 +12,7 @@
     }
   }
 }
+
 *,
 *::before,
 *::after {
@@ -32,6 +33,7 @@ body {
   color: var(--color-text);
   background: var(--color-surface);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 [dir='rtl'] body {
@@ -71,7 +73,6 @@ svg {
   max-width: 100%;
 }
 
-button,
 input,
 select,
 textarea {
