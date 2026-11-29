@@ -1,40 +1,55 @@
+<div align="center">
+
+<img src="src/assets/worktech-logo.jpg" alt="WorkTech logo" width="96" />
+
 # WorkTech
 
 **Better Tech. Brighter Future.**
 
-A laptop store built with React: browse 40 laptops, filter them by real specifications, compare up
-to three, find one with the Laptop Finder, and go through a simulated checkout. English and Arabic
-(right-to-left), on phone, tablet and desktop.
+A laptop store that helps people choose: real specifications, a value score, monthly installments,
+side-by-side comparison and a Laptop Finder. In English and Arabic, on phone, tablet and desktop.
 
-DEPI Round 5 graduation project, React Front-End track, group ALX5_SWD2_S1.
+![React 18](https://img.shields.io/badge/React-18-0264cf?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-build-0b1526?logo=vite&logoColor=white)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-state-0264cf?logo=redux&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-0b1526?logo=tailwindcss&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-215_passing-146c3a)
+![Languages](<https://img.shields.io/badge/languages-EN_·_AR_(RTL)-f7a909>)
 
-| Document                             | What is in it                                                                               |
-| ------------------------------------ | ------------------------------------------------------------------------------------------- |
-| [PROJECT_GUIDE.md](PROJECT_GUIDE.md) | How the project is built and why: structure, data flow, mock API, Redux, routing, languages |
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Colours, type, spacing and every UI component                                               |
+DEPI Round 5 graduation project · React Front-End track · group ALX5_SWD2_S1
 
-## Tech stack
+</div>
 
-| Area         | Tools                                            |
-| ------------ | ------------------------------------------------ |
-| UI           | React 18                                         |
-| Build        | Vite                                             |
-| Routing      | React Router                                     |
-| State        | Redux Toolkit, React Redux                       |
-| HTTP         | Axios                                            |
-| Styling      | Tailwind CSS 4                                   |
-| i18n         | i18next, react-i18next (English / Arabic)        |
-| Testing      | Vitest, Testing Library, jsdom                   |
-| Code quality | ESLint, Prettier, Husky, lint-staged, commitlint |
-| Mock API     | JSON Server (`db.json`)                          |
-| Hosting      | Vercel                                           |
+---
 
-## Requirements
+![The catalog with filters, value scores and installments](.github/screenshots/products.png)
 
-- Node.js 24 or later (see `.nvmrc`; run `nvm use` if you use nvm)
-- npm (comes with Node.js; do not use yarn or pnpm)
+## Features
 
-## Getting started
+|     | Feature                  | What it does                                                                                                                                                     |
+| --- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🔎  | **Smart catalog**        | 40 laptops; filter by brand, price, RAM, processor, graphics, screen, rating and stock; sort; search. Filters live in the URL, so a filtered list can be shared. |
+| 📋  | **Full product page**    | Photo gallery, the whole spec sheet, memory / storage / warranty options that change the price, customer reviews with a rating summary, and similar laptops.     |
+| ⚖️  | **Compare**              | Up to 3 laptops side by side, with a compare bar that follows you through the catalog.                                                                           |
+| 🧭  | **Laptop Finder**        | Four questions (budget, use, portability, screen), then ranked laptops with the reason each one fits.                                                            |
+| 📊  | **Value Score**          | A 0–10 bar on every laptop: how much you get for the price.                                                                                                      |
+| 💳  | **Monthly installments** | 6, 12, 24 or 36 months, on every card and on the product page.                                                                                                   |
+| 🛒  | **Cart and checkout**    | Quantities, promo code (`WELCOME10`), free shipping from 20,000 EGP, express delivery, and a checkout with shipping, delivery and payment.                       |
+| 👤  | **Account**              | Sign in or register, profile, address book, notifications, My orders with status tracking and cancel, and a wishlist with price-drop alerts.                     |
+| 🌍  | **English and Arabic**   | Every screen in both languages; Arabic is fully right-to-left.                                                                                                   |
+| 📱  | **Responsive**           | Designed for desktop (1440), tablet (834) and phone (390).                                                                                                       |
+
+## Screenshots
+
+| Product page                                                                           | Compare                                                        |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| ![Product page with options and installments](.github/screenshots/product-details.png) | ![Three laptops side by side](.github/screenshots/compare.png) |
+
+| Arabic (right-to-left)                                            | Phone                                                                                          |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| ![The catalog in Arabic](.github/screenshots/products-arabic.png) | <img src=".github/screenshots/product-mobile.png" alt="Product page on a phone" width="260" /> |
+
+## Try it
 
 ```bash
 git clone https://github.com/salemsalehtech/Work_Tech.git
@@ -43,31 +58,39 @@ npm ci
 cp .env.example .env   # Windows PowerShell: copy .env.example .env
 ```
 
-Run the mock API and the app in two terminals:
+Run the mock API and the store in two terminals:
 
 ```bash
 npm run api   # the mock API at http://localhost:3001
 npm run dev   # the store at http://localhost:5173
 ```
 
-To sign in, use the demo account shown on the sign-in page, or create a new account. Accounts are
-saved in your browser only.
+**Demo account:** `marwan@worktech.com` / `Password123`, or create your own. Accounts, cart and
+wishlist are saved in your browser only; payments are simulated.
 
-## Scripts
+Requirements: Node.js 24 or later (see `.nvmrc`) and npm.
 
-| Script                  | Description                         |
-| ----------------------- | ----------------------------------- |
-| `npm run dev`           | Start the dev server                |
-| `npm run api`           | Start the mock API on port 3001     |
-| `npm run build`         | Build for production into `dist`    |
-| `npm run preview`       | Preview the production build        |
-| `npm run lint`          | Lint the project (0 warnings)       |
-| `npm run lint:fix`      | Lint and auto-fix                   |
-| `npm run format`        | Format all files with Prettier      |
-| `npm run format:check`  | Check formatting without writing    |
-| `npm run test`          | Run tests in watch mode             |
-| `npm run test:run`      | Run tests once                      |
-| `npm run test:coverage` | Run tests once with coverage report |
+## Tech stack
+
+| Area         | Tools                                                             |
+| ------------ | ----------------------------------------------------------------- |
+| UI           | React 18                                                          |
+| Build        | Vite                                                              |
+| Routing      | React Router                                                      |
+| State        | Redux Toolkit, React Redux (cart, wishlist, compare, account)     |
+| Data         | Axios + `useEffect`, JSON Server as the mock REST API (`db.json`) |
+| Styling      | Tailwind CSS 4 with our design tokens                             |
+| Languages    | i18next, react-i18next (English / Arabic, RTL)                    |
+| Testing      | Vitest, React Testing Library, jsdom                              |
+| Code quality | ESLint, Prettier, Husky, lint-staged, commitlint                  |
+| Hosting      | Vercel                                                            |
+
+## Documentation
+
+| Document                             | What is in it                                                                                               |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| [PROJECT_GUIDE.md](PROJECT_GUIDE.md) | How the project is built and why: structure, data flow, mock API, Redux, routing, languages, business rules |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Colours, type, spacing, and every UI component with its props                                               |
 
 ## Project structure
 
@@ -86,6 +109,35 @@ src/
 ```
 
 Details in [PROJECT_GUIDE.md](PROJECT_GUIDE.md#4-folder-structure).
+
+## Scripts
+
+| Script                  | Description                           |
+| ----------------------- | ------------------------------------- |
+| `npm run dev`           | Start the dev server                  |
+| `npm run api`           | Start the mock API on port 3001       |
+| `npm run build`         | Build for production into `dist`      |
+| `npm run preview`       | Preview the production build          |
+| `npm run lint`          | Lint the project (0 warnings)         |
+| `npm run lint:fix`      | Lint and auto-fix                     |
+| `npm run format`        | Format all files with Prettier        |
+| `npm run format:check`  | Check formatting without writing      |
+| `npm run test`          | Run tests in watch mode               |
+| `npm run test:run`      | Run tests once                        |
+| `npm run test:coverage` | Run tests once with a coverage report |
+
+## Team
+
+| Member                         | Role                                       |
+| ------------------------------ | ------------------------------------------ |
+| Salem Saleh                    | Team lead and integration                  |
+| Asmaa Nehad Farouk             | UI kit and Home                            |
+| Wassim Gomaa El-Sakka          | Catalog and product details                |
+| Zein El-Din Amr El-Sayed Ahmed | Cart, checkout, compare and Finder scoring |
+| Abdelrahman Hany Mohamed       | Account, orders and wishlist               |
+| Fares Ahmed Mostafa Slim       | Content pages and product photos           |
+
+Instructor: Eng. Abdelwahab · Digital Egypt Pioneers Initiative (DEPI), Round 5.
 
 ## Contributing
 
