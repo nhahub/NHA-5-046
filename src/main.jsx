@@ -7,7 +7,6 @@ import App from './App';
 import './index.css';
 import './i18n/i18n';
 import { store } from './redux/store';
-import './styles/tokens.css';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>

@@ -2,7 +2,6 @@ import { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
-import styles from './ProductDetails.module.css';
 import ProductInfo from './ProductInfo';
 import ProductGallery from '../../components/products/ProductGallery';
 import ProductSpecsTabs from '../../components/products/ProductSpecsTabs';
@@ -17,9 +16,12 @@ import api from '../../utils/api';
 
 function ProductDetailsSkeleton() {
   return (
-    <div className={styles.grid} aria-busy="true">
+    <div
+      className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-10"
+      aria-busy="true"
+    >
       <Skeleton height={420} />
-      <div className={styles.info}>
+      <div className="flex flex-col gap-4">
         <Skeleton height={36} />
         <Skeleton height={48} />
         <Skeleton height={220} />
@@ -75,25 +77,25 @@ function ProductDetails() {
 
   if (loading) {
     return (
-      <Container className={styles.page}>
+      <Container className="pt-6 pb-16">
         <ProductDetailsSkeleton />
       </Container>
     );
   }
   if (error) {
     return (
-      <Container className={styles.page}>
+      <Container className="pt-6 pb-16">
         <ErrorState onRetry={() => setReload((count) => count + 1)} />
       </Container>
     );
   }
-  if (!product) return <Container className={styles.page}>{notFound}</Container>;
+  if (!product) return <Container className="pt-6 pb-16">{notFound}</Container>;
 
   return (
-    <Container className={styles.page}>
+    <Container className="pt-6 pb-16">
       {/* A new key for each laptop resets the chosen photo, options and tab. */}
       <Fragment key={product.id}>
-        <div className={styles.breadcrumbs}>
+        <div className="mb-6">
           <Breadcrumbs
             items={[
               { label: t('productDetails.breadcrumbHome'), to: PATHS.HOME },
@@ -102,7 +104,7 @@ function ProductDetails() {
             ]}
           />
         </div>
-        <div className={styles.grid}>
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-10">
           <ProductGallery images={product.images} name={product.name} />
           <ProductInfo product={product} />
         </div>

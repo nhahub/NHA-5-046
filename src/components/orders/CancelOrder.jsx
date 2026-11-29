@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './CancelOrder.module.css';
 import { CANCELLABLE_STATUSES, ORDER_STATUS } from '../../constants/orderStatus';
 import api from '../../utils/api';
 import ConfirmButton from '../ui/ConfirmButton';
@@ -43,7 +42,7 @@ function CancelOrder({ order, onCancelled }) {
         onConfirm={cancelOrder}
       />
       {error && (
-        <p className={styles.error} role="alert">
+        <p className="text-small text-sale" role="alert">
           {t('cancel.error')}
         </p>
       )}

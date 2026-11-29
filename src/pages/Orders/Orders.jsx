@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
 
-import styles from './Orders.module.css';
 import AccountLayout from '../../components/account/AccountLayout';
 import OrderCard from '../../components/orders/OrderCard';
 import OrderFilters from '../../components/orders/OrderFilters';
@@ -18,7 +17,7 @@ import { filterOrders } from '../../utils/orders';
 
 function OrdersSkeleton() {
   return (
-    <div className={styles.list} aria-busy="true">
+    <div className="flex flex-col gap-4" aria-busy="true">
       {[1, 2, 3].map((key) => (
         <Skeleton key={key} height={120} radius="var(--radius-lg)" />
       ))}
@@ -52,7 +51,7 @@ function OrderList({ orders }) {
   };
 
   return (
-    <div className={styles.list}>
+    <div className="flex flex-col gap-4">
       <OrderFilters
         orders={orders}
         filter={filter}
@@ -60,7 +59,7 @@ function OrderList({ orders }) {
         onFilterChange={(value) => setParam('status', value === 'all' ? '' : value)}
         onQueryChange={handleQueryChange}
       />
-      <p className={styles.count} role="status">
+      <p className="font-mono text-mono-label text-text-muted uppercase" role="status">
         {t('shown', { shown: shown.length, total: orders.length })}
       </p>
       {shown.map((order) => (

@@ -1,7 +1,6 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './ProductFilters.module.css';
 import { MULTI_FILTERS, RATING_VALUES } from '../../utils/filterOptions';
 import Button from '../ui/Button';
 import Checkbox from '../ui/Checkbox';
@@ -88,7 +87,7 @@ function ProductFilters({
       {multiFilter(brand)}
 
       <FilterGroup title={t('filters.price')}>
-        <div className={styles.priceRow}>
+        <div className="grid grid-cols-2 gap-3">
           <PriceInput
             key={`min-${filters.min}`}
             id={`${baseId}-min`}
@@ -121,7 +120,7 @@ function ProductFilters({
         />
       </FilterGroup>
 
-      <div className={styles.stockRow}>
+      <div className="py-4.5">
         <Toggle
           id={`${baseId}-stock`}
           label={t('filters.inStockOnly')}

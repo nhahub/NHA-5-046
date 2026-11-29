@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
-import styles from './CreateAccountForm.module.css';
 import { useForm } from '../../hooks/useForm';
 import { register, selectAccounts } from '../../redux/authSlice';
 import { validateRegistration } from '../../utils/validation';
@@ -40,7 +39,7 @@ function CreateAccountForm() {
     dispatch(register({ ...account, notifications: { priceDrops } }));
 
   return (
-    <form className={styles.form} onSubmit={form.handleSubmit(handleRegister)} noValidate>
+    <form className="flex flex-col gap-4.5" onSubmit={form.handleSubmit(handleRegister)} noValidate>
       <Input {...fieldProps('fullName')} autoComplete="name" />
       <Input
         {...fieldProps('email')}
@@ -68,7 +67,7 @@ function CreateAccountForm() {
       <Button type="submit" size="xl" fullWidth>
         {t('register.submit')}
       </Button>
-      <p className={styles.note}>{t('register.note')}</p>
+      <p className="text-caption text-text-muted">{t('register.note')}</p>
     </form>
   );
 }

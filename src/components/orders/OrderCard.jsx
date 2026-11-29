@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 
-import styles from './OrderCard.module.css';
 import OrderStatusBadge from './OrderStatusBadge';
 import { orderPath } from '../../constants/routes';
 import { formatDate } from '../../utils/formatDate';
@@ -12,15 +11,20 @@ function OrderCard({ order }) {
   const { t, i18n } = useTranslation('orders');
 
   return (
-    <article className={styles.card} aria-label={t('number', { id: order.id })}>
-      <header className={styles.head}>
-        <span className={styles.number}>{order.id}</span>
+    <article
+      className="overflow-hidden rounded-lg border border-line"
+      aria-label={t('number', { id: order.id })}
+    >
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-surface-subtle px-4 py-3 text-small text-text-muted">
+        <span className="font-mono font-semibold text-ink">{order.id}</span>
         <time dateTime={order.createdAt}>{formatDate(order.createdAt, i18n.language)}</time>
         <OrderStatusBadge status={order.status} />
-        <strong className={styles.total}>{formatPrice(order.totals.total, i18n.language)}</strong>
+        <strong className="basis-full text-ink md:ms-auto md:basis-auto">
+          {formatPrice(order.totals.total, i18n.language)}
+        </strong>
       </header>
-      <div className={styles.body}>
-        <ul className={styles.items}>
+      <div className="flex flex-wrap items-center justify-between gap-4 p-4">
+        <ul className="m-0 flex flex-[1_1_240px] list-none flex-col gap-1 p-0 text-ui">
           {order.items.map((item) => (
             <li key={item.productId}>
               <bdi>{item.name}</bdi> × {item.quantity}
@@ -31,7 +35,7 @@ function OrderCard({ order }) {
           to={orderPath(order.id)}
           variant="outline"
           size="sm"
-          className={styles.details}
+          className="w-full md:w-auto"
           aria-label={t('viewOrder', { id: order.id })}
         >
           {t('details')}

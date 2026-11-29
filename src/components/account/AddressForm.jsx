@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 
-import styles from './AddressForm.module.css';
 import { useForm } from '../../hooks/useForm';
 import { validateAddress } from '../../utils/validation';
 import Button from '../ui/Button';
@@ -21,19 +20,23 @@ function AddressForm({ onSave, onCancel }) {
   });
 
   return (
-    <form className={styles.form} onSubmit={form.handleSubmit(onSave)} noValidate>
+    <form
+      className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2"
+      onSubmit={form.handleSubmit(onSave)}
+      noValidate
+    >
       <Input {...fieldProps('fullName')} autoComplete="name" />
       <Input {...fieldProps('phone')} type="tel" autoComplete="tel" />
       <Input {...fieldProps('city')} autoComplete="address-level1" />
       <Input {...fieldProps('address')} autoComplete="street-address" />
-      <div className={styles.wide}>
+      <div className="md:col-span-full">
         <Checkbox
           label={t('addresses.makeDefault')}
           checked={form.values.isDefault}
           onChange={(event) => form.setValue('isDefault', event.target.checked)}
         />
       </div>
-      <div className={[styles.wide, styles.actions].join(' ')}>
+      <div className="flex gap-3 md:col-span-full">
         <Button type="submit">{t('addresses.save')}</Button>
         <Button variant="quiet" onClick={onCancel}>
           {t('common:actions.cancel')}

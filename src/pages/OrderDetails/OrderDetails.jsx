@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 
-import styles from './OrderDetails.module.css';
 import AccountLayout from '../../components/account/AccountLayout';
 import CartSummary from '../../components/cart/CartSummary';
 import CancelOrder from '../../components/orders/CancelOrder';
@@ -74,15 +73,15 @@ function OrderDetails() {
         notFound
       ) : (
         <>
-          <div className={styles.head}>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-ui">
             <Link to={PATHS.ORDERS}>{t('allOrders')}</Link>
             <time dateTime={order.createdAt}>{formatDate(order.createdAt, i18n.language)}</time>
             <OrderStatusBadge status={order.status} />
             <CancelOrder order={order} onCancelled={setOrder} />
           </div>
           <OrderProgress status={order.status} />
-          <div className={styles.grid}>
-            <section className={styles.main}>
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 xl:grid-cols-[minmax(0,1fr)_320px]">
+            <section className="flex min-w-0 flex-col gap-5">
               <SectionHeader title={t('items')} size="sm" />
               <OrderItems items={order.items} />
               <OrderInfo shipping={order.shipping} payment={order.payment} />

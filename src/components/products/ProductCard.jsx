@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import styles from './ProductCard.module.css';
 import { specsLine } from './specsLine';
 import { DEFAULT_INSTALLMENT_MONTHS, LOW_STOCK_AT } from '../../constants/commerce';
 import { productPath } from '../../constants/routes';
@@ -44,16 +43,16 @@ function ProductCard({
     tag ?? (mappedTag ? { label: t(mappedTag.labelKey), tone: mappedTag.tone } : null);
 
   return (
-    <article className={[styles.card, isHome && styles.home].filter(Boolean).join(' ')}>
-      <div className={styles.media}>
-        <ProductImage className={styles.image} src={images?.[0]} />
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-surface">
+      <div className="relative flex aspect-[4/3] items-center justify-center bg-surface-media">
+        <ProductImage className="h-[76%] w-[76%] object-contain" src={images?.[0]} />
         {off > 0 ? (
-          <Badge tone="sale" className={styles.badge}>
+          <Badge tone="sale" className="absolute start-2.5 top-2.5">
             −{off}%
           </Badge>
         ) : (
           resolvedTag && (
-            <Badge tone={resolvedTag.tone} className={styles.badge}>
+            <Badge tone={resolvedTag.tone} className="absolute start-2.5 top-2.5">
               {resolvedTag.label}
             </Badge>
           )
@@ -61,28 +60,31 @@ function ProductCard({
         <IconButton
           icon="heart"
           size="sm"
-          className={styles.favorite}
+          className="absolute end-2 top-2"
           label={t('productCard.saveToWishlist')}
           pressed={inWishlist}
           onClick={onToggleWishlist}
         />
       </div>
 
-      <div className={styles.body}>
-        <div className={styles.top}>
-          <span className={styles.brand}>{brand}</span>
+      <div className={`flex flex-1 flex-col gap-2 ${isHome ? 'p-4' : 'p-3.5'}`}>
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-mono-label text-text-muted uppercase">{brand}</span>
           <ValueScore score={valueScore} />
         </div>
 
-        <Link to={productPath(id)} className={styles.name}>
+        <Link
+          to={productPath(id)}
+          className={`leading-[1.3] font-semibold text-ink hover:text-blue ${isHome ? 'text-card-title' : 'text-body'}`}
+        >
           {name}
         </Link>
 
         {!isHome && (
-          <div className={styles.meta}>
+          <div className="flex flex-wrap items-center gap-2">
             <Rating value={rating} count={reviewsCount} />
             {stock <= LOW_STOCK_AT && (
-              <span className={styles.stock}>
+              <span className="ms-auto font-mono text-mono-xs text-value uppercase">
                 {outOfStock
                   ? t('productCard.outOfStock')
                   : t('productCard.onlyLeft', { count: stock })}
@@ -91,11 +93,11 @@ function ProductCard({
           </div>
         )}
 
-        <span className={styles.specs}>
+        <span className="font-mono text-mono-label leading-[1.5] text-text-muted">
           <bdi>{specsLine(product.specs)}</bdi>
         </span>
 
-        <div className={styles.price}>
+        <div className="mt-auto border-t border-line-soft pt-2.5">
           <Price
             value={price}
             oldPrice={oldPrice}
@@ -105,7 +107,7 @@ function ProductCard({
           />
         </div>
 
-        <div className={styles.actions}>
+        <div className="flex gap-2 [&>:first-child]:flex-1">
           <Button onClick={onAddToCart} disabled={outOfStock}>
             {outOfStock ? t('productCard.outOfStock') : t('productCard.addToCart')}
           </Button>

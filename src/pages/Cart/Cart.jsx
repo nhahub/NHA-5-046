@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
-import styles from './Cart.module.css';
 import AccessorySuggestions from '../../components/cart/AccessorySuggestions';
 import CartLine from '../../components/cart/CartLine';
 import CartSummary from '../../components/cart/CartSummary';
@@ -34,15 +33,19 @@ function Cart() {
   const totals = calcCartTotals(items, { promoCode });
 
   return (
-    <Container className={styles.page}>
+    <Container className="pt-6 pb-16">
       <Breadcrumbs
         items={[{ label: t('breadcrumb.home'), to: PATHS.HOME }, { label: t('breadcrumb.cart') }]}
       />
 
-      <header className={styles.header}>
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-ink pt-6 pb-4">
         <div>
-          <h1 className={styles.title}>{t('title')}</h1>
-          <p className={styles.count}>{t('itemCount', { count })}</p>
+          <h1 className="text-title-page leading-title-page font-semibold tracking-title-page">
+            {t('title')}
+          </h1>
+          <p className="font-mono text-mono-label text-text-muted uppercase">
+            {t('itemCount', { count })}
+          </p>
         </div>
         {items.length > 0 && (
           <Button variant="danger" onClick={() => dispatch(clearCart())}>
@@ -58,8 +61,8 @@ function Cart() {
           action={<Button to={PATHS.PRODUCTS}>{t('empty.button')}</Button>}
         />
       ) : (
-        <div className={styles.layout}>
-          <div className={styles.main}>
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] items-start gap-8 xl:grid-cols-[minmax(0,1fr)_384px]">
+          <div className="flex min-w-0 flex-col gap-6">
             <div>
               {items.map((item) => (
                 <CartLine
@@ -73,7 +76,7 @@ function Cart() {
               ))}
             </div>
 
-            <Link to={PATHS.PRODUCTS} className={styles.continue}>
+            <Link to={PATHS.PRODUCTS} className="self-start font-semibold">
               {t('continueShopping')}
             </Link>
 

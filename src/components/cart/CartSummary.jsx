@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
-import styles from './CartSummary.module.css';
 import { formatPrice } from '../../utils/formatPrice';
+
+// Free shipping in green, a discount in red.
+const TONES = { success: 'text-success', sale: 'text-sale' };
 
 /** Totals box of the cart and checkout. totals comes from calcCartTotals; children sit above the rows. */
 function CartSummary({ totals, action, note, children }) {
@@ -18,25 +20,30 @@ function CartSummary({ totals, action, note, children }) {
   ].filter(Boolean);
 
   return (
-    <aside className={styles.summary} aria-labelledby="cart-summary-title">
-      <h2 id="cart-summary-title" className={styles.title}>
+    <aside
+      className="flex flex-col gap-3.5 rounded-lg border border-ink bg-surface p-6 xl:sticky xl:top-6"
+      aria-labelledby="cart-summary-title"
+    >
+      <h2 id="cart-summary-title" className="text-[18px]">
         {t('summary.title')}
       </h2>
       {children}
-      <dl className={styles.rows}>
+      <dl className="flex flex-col gap-2.5 border-t border-line pt-3.5 text-ui">
         {rows.map((row) => (
-          <div key={row.id} className={styles[row.tone]}>
+          <div key={row.id} className="flex justify-between gap-3">
             <dt>{t(`summary.${row.id}`)}</dt>
-            <dd>{row.value}</dd>
+            <dd className={TONES[row.tone]}>{row.value}</dd>
           </div>
         ))}
       </dl>
-      <div className={styles.total}>
+      <div className="flex items-baseline justify-between gap-3 border-t border-ink pt-3.5 font-semibold">
         <span>{t('summary.total')}</span>
-        <strong className={styles.amount}>{money(totals.total)}</strong>
+        <strong className="text-price-total leading-price-total font-semibold">
+          {money(totals.total)}
+        </strong>
       </div>
       {action}
-      {note && <p className={styles.note}>{note}</p>}
+      {note && <p className="text-caption text-text-muted">{note}</p>}
     </aside>
   );
 }

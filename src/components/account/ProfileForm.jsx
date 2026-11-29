@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 
 import AccountSection from './AccountSection';
-import styles from './ProfileForm.module.css';
 import { useForm } from '../../hooks/useForm';
 import { updateProfile } from '../../redux/authSlice';
 import { validateProfile } from '../../utils/validation';
@@ -37,7 +36,11 @@ function ProfileForm({ user }) {
       title={t('profile.title')}
       message={savedValues === form.values && t('profile.saved')}
     >
-      <form className={styles.form} onSubmit={form.handleSubmit(handleSave)} noValidate>
+      <form
+        className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2"
+        onSubmit={form.handleSubmit(handleSave)}
+        noValidate
+      >
         <Input {...fieldProps('fullName')} autoComplete="name" />
         <Input {...fieldProps('phone')} type="tel" autoComplete="tel" />
         <Input
@@ -47,7 +50,7 @@ function ProfileForm({ user }) {
           value={user.email}
           disabled
         />
-        <div className={styles.actions}>
+        <div className="md:col-span-full">
           <Button type="submit">{t('common:actions.save')}</Button>
         </div>
       </form>

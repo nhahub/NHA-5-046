@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
-import styles from './PromoCode.module.css';
 import { applyPromo, removePromo, selectPromoCode } from '../../redux/cartSlice';
 import { calcPromo } from '../../utils/cartTotals';
 import Button from '../ui/Button';
@@ -29,7 +28,7 @@ function PromoCode({ subtotal }) {
 
   if (applied) {
     return (
-      <div className={styles.applied}>
+      <div className="flex items-center justify-between gap-2 text-small text-success">
         <span>{t('promo.applied', { code: applied })}</span>
         <Button variant="danger" onClick={() => dispatch(removePromo())}>
           {t('common:actions.remove')}
@@ -39,7 +38,7 @@ function PromoCode({ subtotal }) {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form className="grid grid-cols-[minmax(0,1fr)_auto] gap-2" onSubmit={handleSubmit} noValidate>
       <Input
         id="promo-code"
         label={t('promo.label')}
@@ -51,7 +50,12 @@ function PromoCode({ subtotal }) {
           setError('');
         }}
       />
-      <Button type="submit" variant="dark">
+      {/* Lines the button up with the field, under the label: 46px high (! wins over the size class). */}
+      <Button
+        type="submit"
+        variant="dark"
+        className="mt-[calc(var(--text-small)*var(--leading-body)+6px)] h-11.5!"
+      >
         {t('promo.apply')}
       </Button>
     </form>

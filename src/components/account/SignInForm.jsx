@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 
 import DemoCredentials from './DemoCredentials';
-import styles from './SignInForm.module.css';
 import { useForm } from '../../hooks/useForm';
 import { signIn } from '../../redux/authSlice';
 import { DEMO_ACCOUNT } from '../../utils/demoAccounts';
@@ -27,9 +26,12 @@ function SignInForm() {
 
   return (
     <>
-      <form className={styles.form} onSubmit={form.handleSubmit(handleSignIn)} noValidate>
+      <form className="flex flex-col gap-4.5" onSubmit={form.handleSubmit(handleSignIn)} noValidate>
         {refused === form.values && (
-          <p className={styles.refused} role="alert">
+          <p
+            className="rounded-md border border-sale bg-sale-50 px-4 py-3 text-small font-medium text-sale"
+            role="alert"
+          >
             {t('errors.invalidCredentials')}
           </p>
         )}

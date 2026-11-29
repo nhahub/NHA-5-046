@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './AccessorySuggestions.module.css';
 import api from '../../utils/api';
 import { formatPrice } from '../../utils/formatPrice';
 import Button from '../ui/Button';
@@ -50,18 +49,23 @@ function AccessorySuggestions({ excludeIds, onAdd }) {
   if (suggestions.length === 0) return null;
 
   return (
-    <section className={styles.section}>
+    <section className="flex flex-col gap-5">
       <SectionHeader title={t('accessories.title')} size="sm" />
-      <ul className={styles.grid}>
+      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 xl:grid-cols-4">
         {suggestions.map((accessory) => (
-          <li key={accessory.id} className={styles.tile}>
-            <span className={styles.category}>
+          <li
+            key={accessory.id}
+            className="flex min-w-0 flex-col gap-2 rounded-lg border border-line p-3.5"
+          >
+            <span className="font-mono text-mono-xs text-text-muted uppercase">
               {t(`accessories.category.${accessory.category}`)}
             </span>
-            <span className={styles.name}>
+            <span className="text-ui leading-[1.3] font-semibold">
               <bdi>{accessory.name}</bdi>
             </span>
-            <span className={styles.price}>{formatPrice(accessory.price, i18n.language)}</span>
+            <span className="mt-auto text-body font-semibold">
+              {formatPrice(accessory.price, i18n.language)}
+            </span>
             <Button variant="outline" size="sm" onClick={() => onAdd(accessory)}>
               {t('accessories.add')}
             </Button>

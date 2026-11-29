@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 
-import styles from './ProductOptions.module.css';
 import { formatPrice } from '../../utils/formatPrice';
 import ChoiceList from '../ui/ChoiceList';
 import OptionCards from '../ui/OptionCards';
@@ -17,7 +16,7 @@ function ProductOptions({ options, selection, onChange }) {
     }));
 
   return (
-    <div className={styles.options}>
+    <div className="flex flex-col gap-5">
       {Object.keys(options).map((group) => {
         const Choices = group === 'warranty' ? ChoiceList : OptionCards;
         return (

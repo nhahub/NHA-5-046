@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './ProductSpecsTabs.module.css';
 import api from '../../utils/api';
 import { formatProductSpecs } from '../../utils/formatSpecs';
 import EmptyState from '../ui/EmptyState';
@@ -14,11 +13,14 @@ function SpecsPanel({ specs }) {
   const { t } = useTranslation('catalog');
 
   return (
-    <dl className={styles.specsGrid}>
+    <dl className="grid grid-cols-[minmax(0,1fr)] gap-x-10 md:grid-cols-2">
       {formatProductSpecs(specs, t).map(({ key, label, value }) => (
-        <div key={key} className={styles.specRow}>
-          <dt className={styles.specLabel}>{label}</dt>
-          <dd className={styles.specValue}>
+        <div
+          key={key}
+          className="grid grid-cols-[140px_minmax(0,1fr)] gap-4 border-b border-line-soft py-3 text-small"
+        >
+          <dt className="font-mono text-mono-label text-text-muted uppercase">{label}</dt>
+          <dd className="font-medium">
             <bdi>{value}</bdi>
           </dd>
         </div>
@@ -29,7 +31,7 @@ function SpecsPanel({ specs }) {
 
 function BoxPanel({ items }) {
   return (
-    <ul className={styles.boxList}>
+    <ul className="m-0 flex flex-col gap-3 ps-5 text-text-body">
       {items.map((item) => (
         <li key={item}>
           <bdi>{item}</bdi>
@@ -82,13 +84,13 @@ function ReviewsPanel({ productId }) {
   }
 
   return (
-    <ul className={styles.reviewsList}>
+    <ul className="m-0 flex list-none flex-col gap-4 p-0">
       {reviews.map((review) => (
-        <li key={review.id} className={styles.reviewItem}>
-          <div className={styles.reviewHead}>
+        <li key={review.id} className="rounded-md border border-line p-4 text-text-body">
+          <div className="mb-2 flex items-start justify-between gap-4">
             <div>
-              <h3 className={styles.reviewTitle}>{review.title}</h3>
-              <p className={styles.reviewAuthor}>
+              <h3 className="text-card-title leading-card-title text-ink">{review.title}</h3>
+              <p className="text-small text-text-muted">
                 {review.userName} · {review.city}
               </p>
             </div>
@@ -107,7 +109,7 @@ function ProductSpecsTabs({ product }) {
   const [tab, setTab] = useState('specs');
 
   return (
-    <section className={styles.section}>
+    <section className="mt-12">
       <Tabs
         label={t('productDetails.tabs.label')}
         items={[
@@ -121,7 +123,7 @@ function ProductSpecsTabs({ product }) {
         value={tab}
         onChange={setTab}
       >
-        <div className={styles.panel}>
+        <div className="pt-6">
           {tab === 'specs' && <SpecsPanel specs={product.specs} />}
           {tab === 'inTheBox' && <BoxPanel items={product.inTheBox} />}
           {tab === 'reviews' && <ReviewsPanel productId={product.id} />}

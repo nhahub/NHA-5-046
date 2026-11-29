@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-import styles from './AccountLayout.module.css';
 import { PATHS } from '../../constants/routes';
 import { selectCurrentUser, signOut } from '../../redux/authSlice';
 import AccountNav from '../ui/AccountNav';
@@ -23,13 +22,15 @@ function AccountLayout({ title, meta, children }) {
   };
 
   return (
-    <Container className={styles.page}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>{title}</h1>
-        {meta && <p className={styles.meta}>{meta}</p>}
+    <Container className="pt-8 pb-16">
+      <header className="mb-6 flex flex-col gap-2">
+        <h1 className="text-title-account leading-title-account font-semibold tracking-title-account">
+          {title}
+        </h1>
+        {meta && <p className="font-mono text-mono-label text-text-muted uppercase">{meta}</p>}
       </header>
-      <div className={styles.layout}>
-        <div className={styles.side}>
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 xl:grid-cols-[240px_minmax(0,1fr)] xl:gap-x-12">
+        <div>
           <AccountNav
             links={[
               { to: PATHS.ACCOUNT, label: t('nav.account'), end: true },
@@ -38,12 +39,12 @@ function AccountLayout({ title, meta, children }) {
             ]}
           />
           {user && (
-            <Button variant="danger" className={styles.signOut} onClick={handleSignOut}>
+            <Button variant="danger" className="mt-3" onClick={handleSignOut}>
               {t('nav.signOut')}
             </Button>
           )}
         </div>
-        <div className={styles.content}>{children}</div>
+        <div className="flex min-w-0 flex-col gap-12">{children}</div>
       </div>
     </Container>
   );

@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 
 import AccountSection from './AccountSection';
-import styles from './NotificationSettings.module.css';
 import { updateProfile } from '../../redux/authSlice';
 import Toggle from '../ui/Toggle';
 
@@ -24,7 +23,7 @@ function NotificationSettings({ notifications }) {
     <AccountSection title={t('notifications.title')} message={message}>
       <div>
         {Object.keys(DEFAULTS).map((name) => (
-          <div key={name} className={styles.row}>
+          <div key={name} className="border-b border-line py-4 first:pt-0">
             <Toggle
               id={`notification-${name}`}
               label={t(`notifications.${name}.label`)}

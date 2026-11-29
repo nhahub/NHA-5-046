@@ -5,7 +5,6 @@ import { useSearchParams } from 'react-router-dom';
 import ProductCard from './ProductCard';
 import ProductFilters from './ProductFilters';
 import { GridSkeleton, ProductGrid } from './ProductGrid';
-import styles from './ProductListing.module.css';
 import { useCatalogFilters } from '../../hooks/useCatalogFilters';
 import { useProductCardActions } from '../../hooks/useProductCardActions';
 import api from '../../utils/api';
@@ -79,15 +78,13 @@ function ProductListing({ title, emptyTitle, emptyText, emptyAction }) {
 
   return (
     <>
-      <header className={styles.header}>
-        <h1 className={styles.title}>{title}</h1>
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-title-page leading-title-page font-semibold tracking-title-page">
+          {title}
+        </h1>
 
-        <div className={styles.controls}>
-          <Button
-            variant="outline"
-            className={styles.filtersButton}
-            onClick={() => setDrawerOpen(true)}
-          >
+        <div className="flex items-center gap-3">
+          <Button variant="outline" className="xl:hidden" onClick={() => setDrawerOpen(true)}>
             {activeCount > 0
               ? t('filters.buttonCount', { count: activeCount })
               : t('filters.title')}
@@ -101,12 +98,12 @@ function ProductListing({ title, emptyTitle, emptyText, emptyAction }) {
         </div>
       </header>
 
-      <div className={styles.layout}>
-        <aside className={styles.sidebar} aria-label={t('filters.title')}>
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 xl:grid-cols-[264px_minmax(0,1fr)]">
+        <aside className="hidden xl:block" aria-label={t('filters.title')}>
           {filterPanel}
         </aside>
 
-        <div className={styles.main}>
+        <div className="min-w-0">
           {/* The old list stays on screen while "Load more" or a new filter loads. */}
           {loading && !products ? (
             <GridSkeleton />

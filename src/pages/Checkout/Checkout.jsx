@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-import styles from './Checkout.module.css';
 import Breadcrumbs from '../../components/ui/Breadcrumbs';
 import Button from '../../components/ui/Button';
 import Container from '../../components/ui/Container';
@@ -15,6 +14,27 @@ import { buildOrder } from '../../utils/buildOrder';
 import { canPayCash } from '../../utils/canPayCash';
 import { formatPrice } from '../../utils/formatPrice';
 import { validateShipping } from '../../utils/validateShipping';
+
+// The form box and the summary box. Their h2 keeps 20px below it.
+const BOX =
+  'rounded-lg border border-line bg-surface p-6 max-[601px]:p-4 [&_h2]:mx-0 [&_h2]:mt-0 [&_h2]:mb-5';
+
+// Shipping fields: label above its control; on phones an invalid control gets a red border.
+const FORM = [
+  'grid gap-4',
+  '[&_label]:grid [&_label]:gap-2 [&_label]:font-semibold',
+  '[&_:is(input,select,textarea)]:w-full [&_:is(input,select,textarea)]:rounded-md [&_:is(input,select,textarea)]:border [&_:is(input,select,textarea)]:border-line [&_:is(input,select,textarea)]:bg-surface [&_:is(input,select,textarea)]:p-3 [&_:is(input,select,textarea)]:text-text',
+  '[&_:is(input,select)]:min-h-12 [&_textarea]:min-h-25 [&_textarea]:resize-y',
+  'max-[601px]:[&_[aria-invalid=true]]:border-[#dc2626]',
+].join(' ');
+
+// A delivery or payment choice: the text takes the free space, a note below it.
+const OPTION =
+  'mb-3 flex items-center justify-between gap-3 rounded-md border border-line p-4 [&_input]:accent-blue [&_small]:mt-1 [&_small]:block [&_small]:text-text-muted [&_span]:flex-1';
+
+// Styled on phones only (up to 600px); wider screens show the browser button.
+const CONTINUE =
+  'max-[601px]:mt-5 max-[601px]:min-h-12 max-[601px]:w-full max-[601px]:cursor-pointer max-[601px]:rounded-md max-[601px]:border-none max-[601px]:bg-blue max-[601px]:p-3 max-[601px]:font-semibold max-[601px]:text-on-blue max-[601px]:hover:opacity-90';
 
 function Checkout() {
   const { t, i18n } = useTranslation('checkout');
@@ -81,7 +101,7 @@ function Checkout() {
 
   if (items.length === 0) {
     return (
-      <main className={styles.page}>
+      <main className="px-0 py-8 max-[601px]:pt-5">
         <Container>
           <h1>{t('empty.title')}</h1>
           <p>{t('empty.description')}</p>
@@ -92,10 +112,14 @@ function Checkout() {
   }
 
   const renderError = (field) =>
-    errors[field] && <small className={styles.error}>{t(errors[field])}</small>;
+    errors[field] && (
+      <small className="max-[601px]:text-ui max-[601px]:font-normal max-[601px]:text-[#dc2626]">
+        {t(errors[field])}
+      </small>
+    );
 
   return (
-    <main className={styles.page}>
+    <main className="px-0 py-8 max-[601px]:pt-5">
       <Container>
         <Breadcrumbs
           items={[
@@ -105,15 +129,15 @@ function Checkout() {
           ]}
         />
 
-        <h1 className={styles.title}>{t('title')}</h1>
+        <h1 className="my-6 [font-size:inherit]">{t('title')}</h1>
 
         {!orderPlaced ? (
-          <div className={styles.layout}>
-            <section className={styles.formSection}>
+          <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(280px,1fr)] items-start gap-8 max-[901px]:grid-cols-[1fr]">
+            <section className={BOX}>
               <form onSubmit={handleSubmit}>
                 <h2>{t('shipping.title')}</h2>
 
-                <div className={styles.form}>
+                <div className={FORM}>
                   <label>
                     {t('shipping.fullName')}
                     <input
@@ -163,10 +187,10 @@ function Checkout() {
                   </label>
                 </div>
 
-                <div className={styles.delivery}>
+                <div className="mt-8">
                   <h2>{t('delivery.title')}</h2>
 
-                  <label className={styles.deliveryOption}>
+                  <label className={`${OPTION} cursor-pointer`}>
                     <input
                       type="radio"
                       name="delivery"
@@ -178,7 +202,7 @@ function Checkout() {
                   </label>
 
                   <label
-                    className={`${styles.deliveryOption} ${!expressAvailable ? styles.disabled : ''}`}
+                    className={`${OPTION} ${!expressAvailable ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
                   >
                     <input
                       type="radio"
@@ -197,10 +221,10 @@ function Checkout() {
                   </label>
                 </div>
 
-                <div className={styles.payment}>
+                <div className="mt-8">
                   <h2>{t('payment.title')}</h2>
 
-                  <label className={styles.paymentOption}>
+                  <label className={`${OPTION} cursor-pointer`}>
                     <input
                       type="radio"
                       name="payment"
@@ -212,7 +236,7 @@ function Checkout() {
                   </label>
 
                   <label
-                    className={`${styles.paymentOption} ${!cashAvailable ? styles.disabled : ''}`}
+                    className={`${OPTION} ${!cashAvailable ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
                   >
                     <input
                       type="radio"
@@ -229,19 +253,23 @@ function Checkout() {
                   </label>
                 </div>
 
-                {isValid && <p className={styles.success}>{t('shipping.valid')}</p>}
+                {isValid && (
+                  <p className="max-[601px]:mt-4 max-[601px]:text-[#16a34a]">
+                    {t('shipping.valid')}
+                  </p>
+                )}
 
-                <button type="submit" className={styles.continueButton} disabled={isPlacingOrder}>
+                <button type="submit" className={CONTINUE} disabled={isPlacingOrder}>
                   {isPlacingOrder ? t('processing') : t('placeOrder')}
                 </button>
               </form>
             </section>
 
-            <aside className={styles.summary}>
+            <aside className={`${BOX} sticky top-6 max-[901px]:static`}>
               <h2>{t('summary.title')}</h2>
 
               {items.map((item) => (
-                <div className={styles.summaryItem} key={item.key}>
+                <div className="flex justify-between gap-3 py-3 text-ui" key={item.key}>
                   <span>
                     {item.name} × {item.quantity}
                   </span>
@@ -249,38 +277,38 @@ function Checkout() {
                 </div>
               ))}
 
-              <div className={styles.summaryRow}>
+              <div className="flex justify-between gap-3 border-t border-line py-3">
                 <span>{t('summary.subtotal')}</span>
                 <strong>{money(totals.products)}</strong>
               </div>
 
               {totals.warranty > 0 && (
-                <div className={styles.summaryRow}>
+                <div className="flex justify-between gap-3 border-t border-line py-3">
                   <span>{t('summary.warranty')}</span>
                   <strong>{money(totals.warranty)}</strong>
                 </div>
               )}
 
-              <div className={styles.summaryRow}>
+              <div className="flex justify-between gap-3 border-t border-line py-3">
                 <span>{t('summary.shipping')}</span>
                 <strong>{money(totals.shipping)}</strong>
               </div>
 
               {totals.discount > 0 && (
-                <div className={styles.summaryRow}>
+                <div className="flex justify-between gap-3 border-t border-line py-3">
                   <span>{t('summary.discount')}</span>
                   <strong>-{money(totals.discount)}</strong>
                 </div>
               )}
 
-              <div className={styles.total}>
+              <div className="mt-3 flex justify-between gap-3 border-t-2 border-line py-3 text-h3">
                 <span>{t('summary.total')}</span>
                 <strong>{money(totals.total)}</strong>
               </div>
             </aside>
           </div>
         ) : (
-          <p className={styles.successMessage}>{t('success')}</p>
+          <p className="p-8 text-center text-h3 font-semibold text-success">{t('success')}</p>
         )}
       </Container>
     </main>

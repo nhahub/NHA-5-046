@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 
-import styles from './OrderFilters.module.css';
 import { countOrders, ORDER_FILTER_KEYS } from '../../utils/orders';
 import Input from '../ui/Input';
 import SegmentedControl from '../ui/SegmentedControl';
@@ -10,7 +9,7 @@ function OrderFilters({ orders, filter, query, onFilterChange, onQueryChange }) 
   const { t } = useTranslation('orders');
 
   return (
-    <div className={styles.filters}>
+    <div className="flex flex-col gap-4">
       <Input
         id="order-search"
         type="search"

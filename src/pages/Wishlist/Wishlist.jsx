@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
-import styles from './Wishlist.module.css';
 import WishlistCard from './WishlistCard';
 import AccountLayout from '../../components/account/AccountLayout';
 import Button from '../../components/ui/Button';
@@ -13,6 +12,9 @@ import { PATHS } from '../../constants/routes';
 import { useProductCardActions } from '../../hooks/useProductCardActions';
 import { selectWishlistItems, setPriceAlert } from '../../redux/wishlistSlice';
 import api from '../../utils/api';
+
+// One column on phones, two from the tablet width, three on desktop.
+const GRID = 'm-0 grid list-none grid-cols-[minmax(0,1fr)] gap-5 p-0 md:grid-cols-2 xl:grid-cols-3';
 
 function Wishlist() {
   const { t } = useTranslation('wishlist');
@@ -60,7 +62,7 @@ function Wishlist() {
           action={<Button to={PATHS.PRODUCTS}>{t('empty.action')}</Button>}
         />
       ) : loading ? (
-        <div className={styles.grid} aria-busy="true">
+        <div className={GRID} aria-busy="true">
           {ids.map((id) => (
             <Skeleton key={id} height={440} />
           ))}
@@ -68,7 +70,7 @@ function Wishlist() {
       ) : error ? (
         <ErrorState onRetry={() => setReload((count) => count + 1)} />
       ) : (
-        <ul className={styles.grid}>
+        <ul className={GRID}>
           {items.map((saved) => {
             const product = products.find(({ id }) => id === saved.productId);
             return (

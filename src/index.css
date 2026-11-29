@@ -255,17 +255,6 @@
     outline-offset: 2px;
   }
 
-  /* Hides content visually but keeps it for screen readers (Tailwind's sr-only does the same). */
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

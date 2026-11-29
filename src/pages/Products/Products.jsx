@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 
-import styles from './Products.module.css';
 import CategoryNav from '../../components/products/CategoryNav';
 import ProductListing from '../../components/products/ProductListing';
 import Container from '../../components/ui/Container';
@@ -15,7 +14,7 @@ function Products() {
   return (
     <>
       <CategoryNav />
-      <Container className={styles.page}>
+      <Container className="pt-8 pb-16">
         <ProductListing
           title={category ? t(`categories.${category.key}`) : t('products.title')}
           emptyTitle={t('products.emptyTitle')}

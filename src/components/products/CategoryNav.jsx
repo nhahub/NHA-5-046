@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 
-import styles from './CategoryNav.module.css';
 import { CATEGORIES } from '../../constants/categories';
 import { categoryPath, PATHS } from '../../constants/routes';
 import Container from '../ui/Container';
+
+// Store links turn blue on hover; Deals stays red.
+const LINK = 'flex h-full items-center aria-[current=page]:shadow-nav';
 
 /** Category row of the store: every link opens the catalog, and the open one is marked. */
 function CategoryNav() {
@@ -19,20 +21,20 @@ function CategoryNav() {
   ];
 
   return (
-    <nav className={styles.nav} aria-label={t('categories.label')}>
-      <Container className={styles.row}>
+    <nav className="border-b border-line" aria-label={t('categories.label')}>
+      <Container className="flex h-12 items-center gap-7 overflow-x-auto text-ui font-medium whitespace-nowrap">
         {links.map(({ key, to }) => (
           <Link
             key={key}
             to={to}
-            className={[styles.link, key === 'deals' && styles.deals].filter(Boolean).join(' ')}
+            className={`${LINK} ${key === 'deals' ? 'text-sale hover:text-sale' : 'text-ink hover:text-blue-hover'}`}
             aria-current={key === current ? 'page' : undefined}
           >
             {t(`categories.${key}`)}
           </Link>
         ))}
-        <Link to={PATHS.FINDER} className={[styles.link, styles.finder].join(' ')}>
-          <span className={styles.mark} aria-hidden="true" />
+        <Link to={PATHS.FINDER} className={`${LINK} ms-auto gap-2 text-ink hover:text-blue-hover`}>
+          <span className="size-2 bg-gold" aria-hidden="true" />
           {t('categories.finder')}
         </Link>
       </Container>

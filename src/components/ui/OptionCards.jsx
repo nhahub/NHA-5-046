@@ -18,7 +18,7 @@ function OptionCards({ legend, options = [], value, onChange, name }) {
           <label key={option.value} className={CARD}>
             <input
               type="radio"
-              className="visually-hidden"
+              className="sr-only"
               name={name ?? autoName}
               value={option.value}
               checked={option.value === value}

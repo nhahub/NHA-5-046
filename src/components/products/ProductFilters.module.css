@@ -1,9 +1,0 @@
-.priceRow {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.stockRow {
-  padding-block: 18px;
-}

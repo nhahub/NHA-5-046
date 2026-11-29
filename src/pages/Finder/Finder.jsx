@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './Finder.module.css';
 import Breadcrumbs from '../../components/ui/Breadcrumbs';
 import Button from '../../components/ui/Button';
 import Container from '../../components/ui/Container';
@@ -29,6 +28,18 @@ const SCREEN_OPTIONS = [
   { value: '17', label: 'questions.screen.options.17' },
   { value: 'any', label: 'questions.screen.options.any' },
 ];
+
+// Page title row; its h1 is the page title and the p under it is muted.
+const HEADER =
+  'flex flex-wrap items-center justify-between gap-4 border-b border-ink pt-6 pb-4 [&_h1]:text-title-page [&_h1]:leading-title-page [&_h1]:font-semibold [&_h1]:tracking-title-page [&_p]:m-0 [&_p]:text-text-muted';
+
+// One question: its labels are bold; the budget field is at most 200px wide.
+const QUESTION =
+  'flex flex-col gap-3 [&_:is(label,legend)]:text-ui [&_:is(label,legend)]:font-semibold [&_input[type=number]]:w-full [&_input[type=number]]:max-w-50 [&_input[type=number]]:rounded-md [&_input[type=number]]:border [&_input[type=number]]:border-line-strong [&_input[type=number]]:p-3';
+
+// An answer: an outlined chip that turns blue on hover; full width on phones.
+const OPTION =
+  'flex cursor-pointer items-center gap-2 rounded-md border border-line px-4 py-3 transition-[border-color,background] duration-200 hover:border-blue hover:bg-surface-subtle max-[601px]:w-full max-[601px]:justify-center [&_input[type=radio]]:accent-blue';
 
 function Finder() {
   const { t } = useTranslation('finder');
@@ -79,7 +90,7 @@ function Finder() {
 
   if (step === 'questions') {
     return (
-      <Container className={styles.page}>
+      <Container className="max-w-200! pt-6 pb-16">
         <Breadcrumbs
           items={[
             { label: t('breadcrumb.home'), to: PATHS.HOME },
@@ -87,13 +98,13 @@ function Finder() {
           ]}
         />
 
-        <header className={styles.header}>
+        <header className={HEADER}>
           <h1>{t('title')}</h1>
           <p>{t('subtitle')}</p>
         </header>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.question}>
+        <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-8">
+          <div className={QUESTION}>
             <label htmlFor="budget">{t('questions.budget.label')}</label>
             <input
               id="budget"
@@ -104,14 +115,14 @@ function Finder() {
               min="0"
               step="1000"
             />
-            <span className={styles.help}>{t('questions.budget.help')}</span>
+            <span className="text-small text-text-muted">{t('questions.budget.help')}</span>
           </div>
 
-          <div className={styles.question}>
+          <div className={QUESTION}>
             <legend>{t('questions.usage.label')}</legend>
-            <div className={styles.options}>
+            <div className="flex flex-wrap gap-3 max-[601px]:flex-col">
               {USAGE_OPTIONS.map((opt) => (
-                <label key={opt.value} className={styles.option}>
+                <label key={opt.value} className={OPTION}>
                   <input
                     type="radio"
                     name="usage"
@@ -125,11 +136,11 @@ function Finder() {
             </div>
           </div>
 
-          <div className={styles.question}>
+          <div className={QUESTION}>
             <legend>{t('questions.portability.label')}</legend>
-            <div className={styles.options}>
+            <div className="flex flex-wrap gap-3 max-[601px]:flex-col">
               {PORTABILITY_OPTIONS.map((opt) => (
-                <label key={opt.value} className={styles.option}>
+                <label key={opt.value} className={OPTION}>
                   <input
                     type="radio"
                     name="portability"
@@ -143,11 +154,11 @@ function Finder() {
             </div>
           </div>
 
-          <div className={styles.question}>
+          <div className={QUESTION}>
             <legend>{t('questions.screen.label')}</legend>
-            <div className={styles.options}>
+            <div className="flex flex-wrap gap-3 max-[601px]:flex-col">
               {SCREEN_OPTIONS.map((opt) => (
-                <label key={opt.value} className={styles.option}>
+                <label key={opt.value} className={OPTION}>
                   <input
                     type="radio"
                     name="screen"
@@ -161,13 +172,7 @@ function Finder() {
             </div>
           </div>
 
-          <Button
-            type="submit"
-            size="xl"
-            fullWidth
-            className={styles.submitButton}
-            disabled={isLoading}
-          >
+          <Button type="submit" size="xl" fullWidth className="mt-4" disabled={isLoading}>
             {isLoading ? 'Loading...' : t('button.find')}
           </Button>
         </form>
@@ -176,12 +181,12 @@ function Finder() {
   }
 
   return (
-    <Container className={styles.page}>
+    <Container className="max-w-200! pt-6 pb-16">
       <Breadcrumbs
         items={[{ label: t('breadcrumb.home'), to: PATHS.HOME }, { label: t('breadcrumb.finder') }]}
       />
 
-      <header className={styles.header}>
+      <header className={HEADER}>
         <h1>{t('results.title')}</h1>
         <Button variant="outline" onClick={handleReset}>
           {t('button.reset')}
@@ -189,30 +194,43 @@ function Finder() {
       </header>
 
       {results.length === 0 ? (
-        <div className={styles.empty}>
+        <div className="p-12 text-center text-text-muted [&_p]:mb-6">
           <p>{t('results.empty')}</p>
           <Button variant="outline" onClick={handleReset}>
             {t('button.reset')}
           </Button>
         </div>
       ) : (
-        <div className={styles.resultsGrid}>
+        <div className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
           {results.map(({ product, score, reasons }) => (
-            <article key={product.id} className={styles.resultCard}>
-              <div className={styles.resultCardInner}>
-                <img src={product.images?.[0]} alt={product.name} className={styles.resultImage} />
-                <div className={styles.resultContent}>
-                  <span className={styles.resultBrand}>{product.brand}</span>
-                  <h3 className={styles.resultName}>{product.name}</h3>
-                  <p className={styles.resultScore}>Score: {score}</p>
-                  <div className={styles.resultReasons}>
+            <article key={product.id} className="min-w-0">
+              <div className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface">
+                <img
+                  src={product.images?.[0]}
+                  alt={product.name}
+                  className="h-45 w-full rounded-md bg-surface-media object-contain"
+                />
+                <div className="flex flex-1 flex-col gap-3 p-4">
+                  <span className="font-mono text-mono-label text-text-muted uppercase">
+                    {product.brand}
+                  </span>
+                  <h3 className="m-0 text-card-title leading-card-title font-semibold">
+                    {product.name}
+                  </h3>
+                  <p className="m-0 text-small font-semibold text-blue">Score: {score}</p>
+                  <div className="flex flex-wrap gap-2">
                     {reasons.map((reason) => (
-                      <span key={reason} className={styles.reasonBadge}>
+                      <span
+                        key={reason}
+                        className="rounded-full px-2 py-0.5 text-caption text-blue"
+                      >
                         {t(`results.reasons.${reason}`)}
                       </span>
                     ))}
                   </div>
-                  <div className={styles.resultPrice}>{product.price.toLocaleString()} EGP</div>
+                  <div className="text-price-line font-semibold text-ink">
+                    {product.price.toLocaleString()} EGP
+                  </div>
                   <Button to={`/products/${product.id}`} size="lg" fullWidth>
                     View Details
                   </Button>

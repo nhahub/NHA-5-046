@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 
-import styles from './Auth.module.css';
 import { redirectPath } from './redirectPath';
 import CreateAccountForm from '../../components/account/CreateAccountForm';
 import SignInForm from '../../components/account/SignInForm';
@@ -21,10 +20,10 @@ function Auth() {
   if (user) return <Navigate to={redirectPath(location.state)} replace />;
 
   return (
-    <div className={styles.split}>
+    <div className="grid grid-cols-[minmax(0,1fr)] xl:-mb-18 xl:min-h-[calc(100vh-36px-72px)] xl:grid-cols-[5fr_6fr]">
       <WelcomePanel />
-      <div className={styles.side}>
-        <div className={styles.column}>
+      <div className="px-4 pt-8 md:px-8 md:pt-12 xl:pt-14 xl:pb-18">
+        <div className="mx-auto flex max-w-110 flex-col gap-6">
           <SegmentedControl
             fullWidth
             ariaLabel={t('mode.label')}
@@ -41,8 +40,8 @@ function Auth() {
             }
           />
           <div>
-            <h1 className={styles.title}>{t(`${mode}.title`)}</h1>
-            <p className={styles.text}>{t(`${mode}.text`)}</p>
+            <h1 className="text-[28px] tracking-h2">{t(`${mode}.title`)}</h1>
+            <p className="mt-1.5 text-text-muted">{t(`${mode}.text`)}</p>
           </div>
           {mode === 'register' ? <CreateAccountForm /> : <SignInForm />}
         </div>
