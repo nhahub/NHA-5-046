@@ -1,6 +1,17 @@
 # WorkTech
 
-A laptop e-commerce storefront built with React (DEPI Round 5 graduation project).
+**Better Tech. Brighter Future.**
+
+A laptop store built with React: browse 40 laptops, filter them by real specifications, compare up
+to three, find one with the Laptop Finder, and go through a simulated checkout. English and Arabic
+(right-to-left), on phone, tablet and desktop.
+
+DEPI Round 5 graduation project, React Front-End track, group ALX5_SWD2_S1.
+
+| Document                             | What is in it                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| [PROJECT_GUIDE.md](PROJECT_GUIDE.md) | How the project is built and why: structure, data flow, mock API, Redux, routing, languages |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Colours, type, spacing and every UI component                                               |
 
 ## Tech stack
 
@@ -11,6 +22,7 @@ A laptop e-commerce storefront built with React (DEPI Round 5 graduation project
 | Routing      | React Router                                     |
 | State        | Redux Toolkit, React Redux                       |
 | HTTP         | Axios                                            |
+| Styling      | Tailwind CSS 4                                   |
 | i18n         | i18next, react-i18next (English / Arabic)        |
 | Testing      | Vitest, Testing Library, jsdom                   |
 | Code quality | ESLint, Prettier, Husky, lint-staged, commitlint |
@@ -31,18 +43,22 @@ npm ci
 cp .env.example .env   # Windows PowerShell: copy .env.example .env
 ```
 
-Run the app and the mock API in two terminals:
+Run the mock API and the app in two terminals:
 
 ```bash
-npm run dev   # the store at http://localhost:5173
 npm run api   # the mock API at http://localhost:3001
+npm run dev   # the store at http://localhost:5173
 ```
+
+To sign in, use the demo account shown on the sign-in page, or create a new account. Accounts are
+saved in your browser only.
 
 ## Scripts
 
 | Script                  | Description                         |
 | ----------------------- | ----------------------------------- |
 | `npm run dev`           | Start the dev server                |
+| `npm run api`           | Start the mock API on port 3001     |
 | `npm run build`         | Build for production into `dist`    |
 | `npm run preview`       | Preview the production build        |
 | `npm run lint`          | Lint the project (0 warnings)       |
@@ -52,30 +68,49 @@ npm run api   # the mock API at http://localhost:3001
 | `npm run test`          | Run tests in watch mode             |
 | `npm run test:run`      | Run tests once                      |
 | `npm run test:coverage` | Run tests once with coverage report |
-| `npm run api`           | Start the mock API on port 3001     |
+
+## Project structure
+
+```text
+src/
+├── main.jsx        # BrowserRouter, Redux Provider, i18n, styles
+├── App.jsx         # all routes
+├── index.css       # Tailwind and the design tokens
+├── components/     # Layout, ui kit, products, cart, account, orders
+├── pages/          # one folder per page
+├── redux/          # store and the cart, wishlist, compare, auth slices
+├── hooks/          # shared hooks
+├── utils/          # api.js (Axios), prices, totals, filters …
+├── constants/      # routes and business rules
+└── i18n/           # English and Arabic text
+```
+
+Details in [PROJECT_GUIDE.md](PROJECT_GUIDE.md#4-folder-structure).
 
 ## Contributing
 
 ### Branches
 
-- `main`: always deployable.
-- `develop`: integration branch; open pull requests against it.
-- `feature/<scope>-<short-name>`: one branch per task, e.g. `feature/cart-add-item`.
+- `main`: always deployable; updated from `develop` at milestones.
+- `develop`: integration, the default branch.
+- One branch per team member, named after them (`salem`, `asmaa`, `wasim`, `zein`, `abdelrahman`,
+  `fares`). Merge `develop` into your branch every morning and push only to your own branch.
 
 ### Pull requests
 
-- Open a pull request into `develop` and fill in the template.
-- At least one teammate must review and approve before merging.
+- Open a pull request from your branch into `develop` when the team lead asks, and fill in the template.
+- The team lead reviews and merges.
 - Lint, format check, tests and build must pass. They run automatically before every `git push`.
 
 ### Commit messages
 
-We use [Conventional Commits](https://www.conventionalcommits.org/):
+We use [Conventional Commits](https://www.conventionalcommits.org/) with a scope and a body that
+says what changed and why:
 
 ```text
-feat(cart): add quantity selector
-fix(auth): redirect to login when the token expires
-docs: explain the branch naming rules
+feat(cart): add the quantity selector
+
+The cart line can now change the quantity, up to the stock and at most 5.
 ```
 
 Git hooks are installed by `npm ci`:

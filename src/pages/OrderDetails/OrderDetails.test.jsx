@@ -2,17 +2,13 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 
-import { renderWithProviders } from '@/test/renderWithProviders';
-import { authReducer } from '@features/auth';
-import { useGetOrderQuery, useUpdateOrderStatusMutation } from '@features/orders';
+import OrderDetails from './OrderDetails';
+import authReducer from '../../redux/authSlice';
+import { renderWithProviders } from '../../test/renderWithProviders';
+import { waitForData } from '../../test/waitForData';
+import api from '../../utils/api';
 
-import OrderDetails from '.';
-
-vi.mock('../../features/orders/api/ordersApi', () => ({
-  ordersApi: {},
-  useGetOrderQuery: vi.fn(),
-  useUpdateOrderStatusMutation: vi.fn(),
-}));
+vi.mock('../../utils/api', () => ({ default: { get: vi.fn(), patch: vi.fn() } }));
 
 const placed = {
   id: 'WT-10005',
@@ -46,10 +42,10 @@ const placed = {
   payment: { method: 'cod' },
   totals: { subtotal: 79579, shipping: 0, discount: 0, total: 79579 },
 };
-const updateStatus = vi.fn();
-
-function renderOrder(result) {
-  useGetOrderQuery.mockReturnValue({ isLoading: false, isError: false, ...result });
+// order: what GET /orders/WT-10005 answers; an Error means the request failed.
+async function renderOrder(order) {
+  if (order instanceof Error) api.get.mockRejectedValue(order);
+  else api.get.mockResolvedValue({ data: order });
   renderWithProviders(
     <Routes>
       <Route path="/orders/:id" element={<OrderDetails />} />
@@ -60,16 +56,18 @@ function renderOrder(result) {
       preloadedState: { auth: { userId: 'demo-user-1', accounts: [] } },
     },
   );
+  await waitForData();
 }
 
 beforeEach(() => {
-  updateStatus.mockReset();
-  useUpdateOrderStatusMutation.mockReturnValue([updateStatus, {}]);
+  api.get.mockReset();
+  api.patch.mockReset();
 });
 
-it('shows the items, the address, the payment and the total', () => {
-  renderOrder({ data: placed });
+it('shows the items, the address, the payment and the total', async () => {
+  await renderOrder(placed);
 
+  expect(api.get).toHaveBeenCalledWith('/orders/WT-10005');
   expect(screen.getByRole('link', { name: 'Zenbook 14 OLED' })).toHaveAttribute(
     'href',
     '/products/asus-zenbook-14',
@@ -80,44 +78,60 @@ it('shows the items, the address, the payment and the total', () => {
   expect(screen.getByRole('complementary')).toHaveTextContent('79,579 EGP');
 });
 
-it('marks the current step', () => {
-  renderOrder({ data: { ...placed, status: 'shipped' } });
+it('marks the current step', async () => {
+  await renderOrder({ ...placed, status: 'shipped' });
 
   expect(screen.getByRole('listitem', { current: 'step' })).toHaveTextContent('With courier');
 });
 
 it('cancels a placed order after it asks', async () => {
-  renderOrder({ data: placed });
+  api.patch.mockResolvedValue({ data: { ...placed, status: 'cancelled' } });
+  await renderOrder(placed);
 
   await userEvent.click(screen.getByRole('button', { name: 'Cancel order' }));
-  expect(updateStatus).not.toHaveBeenCalled();
+  expect(api.patch).not.toHaveBeenCalled();
   await userEvent.click(screen.getByRole('button', { name: 'Yes, cancel it' }));
 
-  expect(updateStatus).toHaveBeenCalledWith({ id: 'WT-10005', status: 'cancelled' });
+  expect(api.patch).toHaveBeenCalledWith('/orders/WT-10005', { status: 'cancelled' });
+  expect(screen.queryByRole('button', { name: 'Cancel order' })).not.toBeInTheDocument();
 });
 
 it.each(['processing', 'shipped', 'delivered', 'cancelled'])(
   'cannot cancel a %s order',
-  (status) => {
-    renderOrder({ data: { ...placed, status } });
+  async (status) => {
+    await renderOrder({ ...placed, status });
 
     expect(screen.queryByRole('button', { name: 'Cancel order' })).not.toBeInTheDocument();
   },
 );
 
-it('says when cancelling failed', () => {
-  useUpdateOrderStatusMutation.mockReturnValue([updateStatus, { isError: true }]);
-  renderOrder({ data: placed });
+it('says when cancelling failed', async () => {
+  api.patch.mockRejectedValue(new Error('Network Error'));
+  await renderOrder(placed);
+
+  await userEvent.click(screen.getByRole('button', { name: 'Cancel order' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Yes, cancel it' }));
 
   expect(screen.getByRole('alert')).toHaveTextContent('The order was not cancelled. Try again.');
 });
 
 it.each([
-  ['missing', { isError: true, error: { status: 404 } }],
-  ["another user's", { data: { ...placed, userId: 'someone-else' } }],
-])('hides a %s order', (name, result) => {
-  renderOrder(result);
+  ['missing', Object.assign(new Error('Not found'), { response: { status: 404 } })],
+  ["another user's", { ...placed, userId: 'someone-else' }],
+])('hides a %s order', async (name, order) => {
+  await renderOrder(order);
 
   expect(screen.getByRole('heading', { name: 'Order not found' })).toBeInTheDocument();
   expect(screen.queryByText('Marwan Tarek')).not.toBeInTheDocument();
+});
+
+it('offers to try again when the order did not load', async () => {
+  await renderOrder(new Error('Network Error'));
+
+  expect(screen.getByRole('alert')).toBeInTheDocument();
+  api.get.mockResolvedValue({ data: placed });
+  await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  await waitForData();
+
+  expect(screen.getByText('16 El Tayaran St')).toBeInTheDocument();
 });

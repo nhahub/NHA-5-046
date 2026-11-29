@@ -1,19 +1,16 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { renderWithProviders } from '@/test/renderWithProviders';
-import { authReducer } from '@features/auth';
-import { cartReducer } from '@features/cart';
-import { useGetProductsByIdsQuery } from '@features/catalog';
-import { compareReducer } from '@features/compare';
-import { wishlistReducer } from '@features/wishlist';
+import Wishlist from './Wishlist';
+import authReducer from '../../redux/authSlice';
+import cartReducer from '../../redux/cartSlice';
+import compareReducer from '../../redux/compareSlice';
+import wishlistReducer from '../../redux/wishlistSlice';
+import { renderWithProviders } from '../../test/renderWithProviders';
+import { waitForData } from '../../test/waitForData';
+import api from '../../utils/api';
 
-import Wishlist from '.';
-
-vi.mock('../../features/catalog/api/catalogApi', () => ({
-  catalogApi: {},
-  useGetProductsByIdsQuery: vi.fn(),
-}));
+vi.mock('../../utils/api', () => ({ default: { get: vi.fn() } }));
 
 const product = (id, price) => ({
   id,
@@ -35,9 +32,10 @@ const saved = (productId, savedPrice) => ({
   priceAlert: false,
 });
 
-function renderWishlist(items, products) {
-  useGetProductsByIdsQuery.mockReturnValue({ data: products, isLoading: false });
-  return renderWithProviders(<Wishlist />, {
+async function renderWishlist(items, products) {
+  api.get.mockReset();
+  api.get.mockResolvedValue({ data: products });
+  const view = renderWithProviders(<Wishlist />, {
     route: '/wishlist',
     reducer: {
       auth: authReducer,
@@ -47,17 +45,19 @@ function renderWishlist(items, products) {
     },
     preloadedState: { wishlist: { items } },
   });
+  await waitForData();
+  return view;
 }
 
-it('does not ask the server when nothing is saved', () => {
-  renderWishlist([], undefined);
+it('does not ask the server when nothing is saved', async () => {
+  await renderWishlist([], undefined);
 
-  expect(useGetProductsByIdsQuery).toHaveBeenCalledWith([], { skip: true });
+  expect(api.get).not.toHaveBeenCalled();
   expect(screen.getByRole('link', { name: 'Browse laptops' })).toBeInTheDocument();
 });
 
-it('shows the price drop only when the price is lower than the saved one', () => {
-  renderWishlist(
+it('shows the price drop only when the price is lower than the saved one', async () => {
+  await renderWishlist(
     [saved('Zenbook', 80000), saved('Legion', 50000)],
     [product('Legion', 52000), product('Zenbook', 76999)],
   );
@@ -67,7 +67,7 @@ it('shows the price drop only when the price is lower than the saved one', () =>
 });
 
 it('turns the price alert on and off', async () => {
-  const { store } = renderWishlist([saved('Zenbook', 80000)], [product('Zenbook', 76999)]);
+  const { store } = await renderWishlist([saved('Zenbook', 80000)], [product('Zenbook', 76999)]);
   const alert = screen.getByRole('switch', { name: 'Price alert' });
 
   await userEvent.click(alert);
@@ -77,7 +77,7 @@ it('turns the price alert on and off', async () => {
 });
 
 it('removes a laptop at once', async () => {
-  renderWishlist([saved('Zenbook', 80000)], [product('Zenbook', 76999)]);
+  await renderWishlist([saved('Zenbook', 80000)], [product('Zenbook', 76999)]);
 
   await userEvent.click(screen.getByRole('button', { name: 'Save to wishlist' }));
 

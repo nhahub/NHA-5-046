@@ -1,0 +1,26 @@
+{
+  "breadcrumb": {
+    "home": "Home",
+    "compare": "Compare"
+  },
+  "title": "Compare Laptops",
+  "empty": {
+    "title": "No products to compare",
+    "description": "Add products to compare from the product pages.",
+    "button": "Browse Products"
+  },
+  "actions": {
+    "remove": "Remove",
+    "clear": "Clear all"
+  },
+  "specs": {
+    "cpu": "CPU",
+    "ram": "RAM",
+    "storage": "Storage",
+    "gpu": "GPU",
+    "screen": "Screen",
+    "weight": "Weight",
+    "battery": "Battery",
+    "os": "OS"
+  }
+}

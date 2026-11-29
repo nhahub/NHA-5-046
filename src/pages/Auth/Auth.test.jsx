@@ -2,11 +2,11 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes, useLocation } from 'react-router-dom';
 
-import { renderWithProviders } from '@/test/renderWithProviders';
-import { authReducer, RequireAuth } from '@features/auth';
-import i18n from '@services/i18n';
-
-import Auth from '.';
+import Auth from './Auth';
+import RequireAuth from '../../components/account/RequireAuth';
+import i18n from '../../i18n/i18n';
+import authReducer from '../../redux/authSlice';
+import { renderWithProviders } from '../../test/renderWithProviders';
 
 function Page() {
   const { pathname, search } = useLocation();
