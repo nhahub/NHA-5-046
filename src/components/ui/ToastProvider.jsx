@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import Toast from './Toast';
-import styles from './Toast.module.css';
 import { ToastContext } from '../../hooks/useToast';
 
 /** Holds the live region of the toasts. A new toast replaces the one on screen. */
@@ -24,7 +23,10 @@ function ToastProvider({ children, duration = 4000 }) {
   return (
     <ToastContext.Provider value={context}>
       {children}
-      <div className={styles.region} role="status">
+      <div
+        className="pointer-events-none fixed inset-x-4 bottom-4 z-60 flex justify-end"
+        role="status"
+      >
         {toast && <Toast title={toast.title} tone={toast.tone} />}
       </div>
     </ToastContext.Provider>

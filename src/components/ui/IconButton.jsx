@@ -1,12 +1,17 @@
 import Icon from './Icon';
-import styles from './IconButton.module.css';
+
+// Pressed: gold for most toggles; the heart (wishlist) stays white and turns red instead.
+const PRESSED = {
+  default: 'aria-pressed:border-ink aria-pressed:bg-gold-50',
+  heart: 'aria-pressed:border-line aria-pressed:bg-surface aria-pressed:text-sale',
+};
 
 /** Square icon-only button. `label` is required: it is the only name screen readers get. */
 function IconButton({ icon, label, pressed, size = 'md', className, ...rest }) {
   const classes = [
-    styles.iconButton,
-    size === 'sm' && styles.sm,
-    icon === 'heart' && styles.heart,
+    'inline-flex flex-none items-center justify-center rounded-md border border-line bg-surface text-ink cursor-pointer',
+    size === 'sm' ? 'size-10' : 'size-11',
+    icon === 'heart' ? PRESSED.heart : PRESSED.default,
     className,
   ]
     .filter(Boolean)

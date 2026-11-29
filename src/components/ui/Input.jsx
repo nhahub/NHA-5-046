@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
+import { controlClasses } from './controlClasses';
 import Field from './Field';
-import fieldStyles from './Field.module.css';
 import { describedBy } from '../../utils/describedBy';
 
 /**
@@ -24,9 +24,7 @@ const Input = forwardRef(function Input(
       <input
         ref={ref}
         id={id}
-        className={[fieldStyles.control, size === 'lg' && fieldStyles.large]
-          .filter(Boolean)
-          .join(' ')}
+        className={controlClasses(size)}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, { hint, error })}
         {...rest}

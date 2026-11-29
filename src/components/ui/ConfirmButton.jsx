@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Button from './Button';
-import styles from './ConfirmButton.module.css';
 
 /** A danger action that asks first. `name` is what screen readers hear when `label` is not enough. */
 function ConfirmButton({
@@ -25,7 +24,11 @@ function ConfirmButton({
   }
 
   return (
-    <span className={styles.confirm} role="group" aria-label={question}>
+    <span
+      className="inline-flex flex-wrap items-center gap-x-4 gap-y-1 text-small"
+      role="group"
+      aria-label={question}
+    >
       <span>{question}</span>
       <Button variant="danger" loading={loading} disabled={loading} onClick={onConfirm}>
         {confirmLabel}

@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
-import styles from './Navbar.module.css';
 import logo from '../../assets/worktech-logo.jpg';
 import { PATHS } from '../../constants/routes';
 import { selectCurrentUser } from '../../redux/authSlice';
@@ -10,6 +9,11 @@ import { selectCartCount } from '../../redux/cartSlice';
 import { selectCompareCount } from '../../redux/compareSlice';
 import Container from '../ui/Container';
 import Icon from '../ui/Icon';
+
+// Shown from the tablet width; turn blue on hover like every store link.
+const LINK =
+  'hidden h-11 items-center gap-2 px-3 text-ui font-medium text-ink hover:text-blue-hover md:inline-flex';
+const COUNT = 'font-mono text-caption text-text-muted';
 
 /**
  * Store header: promo bar, logo, main links and the cart.
@@ -24,55 +28,67 @@ function Navbar() {
   const toggleLanguage = () => i18n.changeLanguage(i18n.language === 'ar' ? 'en' : 'ar');
 
   return (
-    <header className={styles.header}>
-      <div className={styles.topbar}>
-        <Container className={styles.topbarInner}>
-          <span className={styles.promo}>{t('promo')}</span>
-          <nav className={styles.utility} aria-label={t('nav.help')}>
-            <Link to={PATHS.ORDERS}>{t('nav.trackOrder')}</Link>
-            <Link to={PATHS.FAQ}>{t('nav.help')}</Link>
-            <button type="button" className={styles.language} onClick={toggleLanguage}>
+    <header className="border-b border-line bg-surface">
+      <div className="bg-ink text-caption text-on-ink">
+        <Container className="flex min-h-9 items-center justify-between gap-4">
+          <span className="font-mono tracking-[0.02em]">{t('promo')}</span>
+          <nav className="hidden gap-5 md:inline-flex" aria-label={t('nav.help')}>
+            <Link to={PATHS.ORDERS} className="text-on-ink hover:text-blue-hover">
+              {t('nav.trackOrder')}
+            </Link>
+            <Link to={PATHS.FAQ} className="text-on-ink hover:text-blue-hover">
+              {t('nav.help')}
+            </Link>
+            <button
+              type="button"
+              className="cursor-pointer border-0 bg-transparent p-0 text-on-ink"
+              onClick={toggleLanguage}
+            >
               {t('language.switchTo')}
             </button>
           </nav>
         </Container>
       </div>
 
-      <Container className={styles.main}>
-        <Link to={PATHS.HOME} className={styles.logo} aria-label={t('common:app.name')}>
-          <img src={logo} alt="" />
-          <span className={styles.wordmark} aria-hidden="true">
-            <span className={styles.work}>work</span>
-            <span className={styles.tech}>TECH</span>
+      <Container className="flex items-center justify-between gap-8 py-3.5">
+        <Link
+          to={PATHS.HOME}
+          className="inline-flex items-center gap-2.5"
+          aria-label={t('common:app.name')}
+        >
+          <img src={logo} alt="" className="size-11 object-contain" />
+          <span className="text-h3 font-bold tracking-[-0.02em]" aria-hidden="true">
+            <span className="text-red">work</span>
+            <span className="text-blue">TECH</span>
           </span>
         </Link>
 
-        <nav className={styles.actions} aria-label={t('common:app.name')}>
-          <Link to={PATHS.PRODUCTS} className={styles.link}>
+        <nav className="flex items-center gap-1" aria-label={t('common:app.name')}>
+          <Link to={PATHS.PRODUCTS} className={LINK}>
             {t('nav.allLaptops')}
           </Link>
-          <Link to={PATHS.COMPARE} className={styles.link}>
+          <Link to={PATHS.COMPARE} className={LINK}>
             <Icon name="compare" />
-            {t('nav.compare')} <span className={styles.count}>({compareCount})</span>
+            {t('nav.compare')} <span className={COUNT}>({compareCount})</span>
           </Link>
-          <Link to={PATHS.WISHLIST} className={styles.link} aria-label={t('nav.wishlist')}>
+          <Link to={PATHS.WISHLIST} className={LINK} aria-label={t('nav.wishlist')}>
             <Icon name="heart" />
           </Link>
           <Link
             to={user ? PATHS.ACCOUNT : PATHS.AUTH}
-            className={styles.link}
+            className={LINK}
             aria-label={user ? t('nav.account') : t('nav.signIn')}
           >
             <Icon name="user" />
           </Link>
           <Link
             to={PATHS.CART}
-            className={styles.cart}
+            className="inline-flex h-11 items-center gap-2 rounded-md bg-ink px-3.5 text-ui font-medium text-surface hover:text-surface"
             aria-label={t('nav.cartWithCount', { count: cartCount })}
           >
             <Icon name="cart" size={18} strokeWidth={1.8} />
-            <span className={styles.cartLabel}>{t('nav.cart')}</span>
-            <span className={styles.count}>{cartCount}</span>
+            <span className="hidden md:inline-flex">{t('nav.cart')}</span>
+            <span className={COUNT}>{cartCount}</span>
           </Link>
         </nav>
       </Container>

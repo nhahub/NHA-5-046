@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
+import { controlClasses } from './controlClasses';
 import Field from './Field';
-import fieldStyles from './Field.module.css';
 import { describedBy } from '../../utils/describedBy';
 
 /**
@@ -16,7 +16,7 @@ const Select = forwardRef(function Select(
     <select
       ref={ref}
       id={id}
-      className={fieldStyles.control}
+      className={controlClasses()}
       aria-invalid={error ? true : undefined}
       aria-describedby={describedBy(id, { hint, error })}
       {...rest}

@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router-dom';
 
 import Footer from './Footer';
-import styles from './Layout.module.css';
 import Navbar from './Navbar';
 
 /** Frame of every page: skip link, navbar, the page, footer. */
@@ -17,12 +16,15 @@ function Layout() {
   }, [pathname]);
 
   return (
-    <div className={styles.layout}>
-      <a href="#main" className={styles.skipLink}>
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#main"
+        className="absolute start-4 -top-25 z-100 rounded-md bg-ink px-4 py-2 text-surface hover:text-blue-hover focus:top-2 focus:text-surface"
+      >
         {t('skipToContent')}
       </a>
       <Navbar />
-      <main id="main" className={styles.main} tabIndex={-1}>
+      <main id="main" className="flex-1" tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />

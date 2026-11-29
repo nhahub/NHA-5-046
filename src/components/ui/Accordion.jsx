@@ -1,7 +1,5 @@
 import { useId, useState } from 'react';
 
-import styles from './Accordion.module.css';
-
 /** Questions that open their answers. items: [{ id, title, content, category? }] */
 function Accordion({ items = [], allowMultiple = false, defaultOpenIds = [] }) {
   const [openIds, setOpenIds] = useState(
@@ -23,20 +21,24 @@ function Accordion({ items = [], allowMultiple = false, defaultOpenIds = [] }) {
         const panelId = `${baseId}-panel-${id}`;
 
         return (
-          <div key={id} className={styles.item}>
+          <div key={id} className="border-b border-line">
             <button
               id={buttonId}
               type="button"
-              className={styles.button}
+              className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent px-0 py-4 text-start text-ink"
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => toggle(id)}
             >
-              <span className={styles.question}>
-                {category && <span className={styles.category}>{category}</span>}
-                <span className={styles.title}>{title}</span>
+              <span className="flex items-baseline gap-3.5">
+                {category && (
+                  <span className="hidden w-21 flex-none font-mono text-mono-xs text-text-muted uppercase md:inline">
+                    {category}
+                  </span>
+                )}
+                <span className="text-lead font-semibold">{title}</span>
               </span>
-              <span className={styles.sign} aria-hidden="true">
+              <span className="w-6 flex-none text-center font-mono text-h3" aria-hidden="true">
                 {isOpen ? '−' : '+'}
               </span>
             </button>
@@ -44,7 +46,12 @@ function Accordion({ items = [], allowMultiple = false, defaultOpenIds = [] }) {
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              className={[styles.answer, category && styles.indented].filter(Boolean).join(' ')}
+              className={[
+                'pb-4.5 text-body leading-[1.7] text-text-body md:pe-10 md:pb-5',
+                category && 'md:ps-24.5',
+              ]
+                .filter(Boolean)
+                .join(' ')}
               hidden={!isOpen}
             >
               {content}

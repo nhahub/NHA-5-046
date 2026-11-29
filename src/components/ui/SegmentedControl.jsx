@@ -1,6 +1,26 @@
 import { useRef } from 'react';
 
-import styles from './SegmentedControl.module.css';
+// joined: one bar split by lines. chips: separate outlined buttons that wrap.
+const GROUP = {
+  joined: 'overflow-hidden rounded-md border border-line-strong',
+  chips: 'flex-wrap gap-2',
+};
+
+function segmentClasses(variant, active, fullWidth, index) {
+  const shape =
+    variant === 'chips'
+      ? `rounded-sm border ${active ? 'border-ink' : 'border-line-strong'}`
+      : index === 0
+        ? 'border-0'
+        : 'border-y-0 border-e-0 border-s border-line-strong';
+
+  return [
+    'cursor-pointer px-3.5 text-small font-medium whitespace-nowrap focus-visible:-outline-offset-2',
+    fullWidth ? 'h-11 flex-1' : 'h-9',
+    active ? 'bg-ink text-surface' : 'bg-surface text-ink',
+    shape,
+  ].join(' ');
+}
 
 /** One choice from two to five short options. options: [{ value, label, count? }]. variant: joined | chips */
 function SegmentedControl({
@@ -31,7 +51,9 @@ function SegmentedControl({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className={[styles[variant], fullWidth && styles.fullWidth].filter(Boolean).join(' ')}
+      className={[fullWidth || variant === 'chips' ? 'flex' : 'inline-flex', GROUP[variant]].join(
+        ' ',
+      )}
     >
       {options.map((opt, idx) => {
         const active = opt.value === value;
@@ -44,12 +66,14 @@ function SegmentedControl({
             role="radio"
             aria-checked={active}
             tabIndex={active ? 0 : -1}
-            className={`${styles.segment} ${active ? styles.active : ''}`}
+            className={segmentClasses(variant, active, fullWidth, idx)}
             onClick={() => onChange(opt.value)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
           >
             {opt.label}
-            {opt.count !== undefined && <span className={styles.count}>{opt.count}</span>}
+            {opt.count !== undefined && (
+              <span className="ms-1 font-mono text-mono-xs">{opt.count}</span>
+            )}
           </button>
         );
       })}

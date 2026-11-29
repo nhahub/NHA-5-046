@@ -2,7 +2,6 @@ import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
-import styles from './Drawer.module.css';
 import IconButton from './IconButton';
 
 /**
@@ -42,22 +41,24 @@ function Drawer({ open, onClose, title, head, side = 'end', footer, children }) 
   if (!open) return null;
 
   return createPortal(
-    <div className={styles.root}>
-      <div className={styles.scrim} onClick={onClose} aria-hidden="true" />
+    <div className="fixed inset-0 z-50">
+      <div className="absolute inset-0 bg-overlay" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
-        className={`${styles.panel} ${styles[side]}`}
+        className={`absolute inset-y-0 flex w-[min(360px,88vw)] flex-col bg-surface shadow-overlay focus:outline-none ${side === 'start' ? 'start-0' : 'end-0'}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
       >
-        <div className={styles.head}>
+        <div className="flex min-h-16 items-center justify-between gap-3 border-b border-ink px-4 text-lead font-semibold">
           <span id={titleId}>{head ?? title}</span>
           <IconButton icon="close" label={t('actions.close')} onClick={onClose} />
         </div>
-        <div className={styles.body}>{children}</div>
-        {footer && <div className={styles.foot}>{footer}</div>}
+        <div className="flex-1 overflow-y-auto px-4">{children}</div>
+        {footer && (
+          <div className="flex gap-2 border-t border-line px-4 py-3 *:flex-1">{footer}</div>
+        )}
       </div>
     </div>,
     document.body,
