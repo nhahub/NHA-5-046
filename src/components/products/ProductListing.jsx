@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 
+import CompareBar from './CompareBar';
 import ProductCard from './ProductCard';
 import ProductFilters from './ProductFilters';
 import { GridSkeleton, ProductGrid } from './ProductGrid';
@@ -142,6 +143,7 @@ function ProductListing({ title, emptyTitle, emptyText, emptyAction }) {
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title={t('filters.title')}>
         {filterPanel}
       </Drawer>
+      <CompareBar />
     </>
   );
 }

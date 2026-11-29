@@ -3,8 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
 import ProductInfo from './ProductInfo';
+import CompareBar from '../../components/products/CompareBar';
 import ProductGallery from '../../components/products/ProductGallery';
+import ProductReviews from '../../components/products/ProductReviews';
 import ProductSpecsTabs from '../../components/products/ProductSpecsTabs';
+import SimilarLaptops from '../../components/products/SimilarLaptops';
 import Breadcrumbs from '../../components/ui/Breadcrumbs';
 import Button from '../../components/ui/Button';
 import Container from '../../components/ui/Container';
@@ -109,6 +112,9 @@ function ProductDetails() {
           <ProductInfo product={product} />
         </div>
         <ProductSpecsTabs product={product} />
+        <ProductReviews key={product.id} productId={product.id} />
+        <SimilarLaptops currentProduct={product} />
+        <CompareBar />
       </Fragment>
     </Container>
   );

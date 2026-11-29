@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
@@ -21,16 +21,41 @@ const review = {
   rating: 5,
   title: 'Great screen',
   body: 'The OLED screen is amazing.',
+  config: '16GB · 512GB',
+  date: '2026-09-14',
+  helpful: 12,
+  verified: true,
 };
 
-// GET /products/:id answers the laptop (or 404); GET /reviews answers its reviews.
+const similarLaptop = {
+  id: 'msi-prestige-13',
+  brand: 'MSI',
+  name: 'MSI Prestige 13 AI Evo',
+  price: 75000,
+  oldPrice: null,
+  images: [],
+  rating: 4.5,
+  reviewsCount: 4,
+  stock: 8,
+  valueScore: 84,
+  tags: ['ultrabook'],
+  specs: { cpu: 'Intel Core Ultra 7 155H', ram: 16, storage: 512, gpu: 'Intel Arc' },
+};
+
+// GET /products/:id answers the laptop (or 404), GET /reviews its reviews,
+// GET /products the list for Similar laptops.
 function answer(product) {
   api.get.mockImplementation((url) => {
     if (url === '/reviews') return Promise.resolve({ data: [review] });
+    if (url === '/products')
+      return Promise.resolve({ data: [product, similarLaptop].filter(Boolean) });
     if (product) return Promise.resolve({ data: product });
     return Promise.reject(Object.assign(new Error('Not found'), { response: { status: 404 } }));
   });
 }
+
+// The laptop's own button; the Similar laptops cards below it have one each too.
+const addToCart = () => screen.getAllByRole('button', { name: 'Add to cart' })[0];
 
 const sampleLaptop = {
   id: 'asus-zenbook-14',
@@ -44,6 +69,7 @@ const sampleLaptop = {
   reviewsCount: 5,
   stock: 10,
   valueScore: 86,
+  tags: ['ultrabook', 'oled'],
   specs: {
     cpu: 'Intel Core Ultra 7 255H',
     ram: 16,
@@ -129,7 +155,7 @@ describe('ProductDetails page', () => {
     const { store } = await renderProductRoute('/products/asus-zenbook-14');
 
     // Add default 16 GB configuration
-    await userEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+    await userEvent.click(addToCart());
 
     // Select 32 GB (+5,500 EGP -> 82,499 EGP)
     await userEvent.click(screen.getByRole('radio', { name: /32 GB/ }));
@@ -138,7 +164,7 @@ describe('ProductDetails page', () => {
     expect(screen.getByTestId('location').textContent).toContain('memory=32+GB');
 
     // Add 32 GB configuration -> creates a second line in cart
-    await userEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+    await userEvent.click(addToCart());
 
     const cartItems = selectCartItems(store.getState());
     expect(cartItems).toHaveLength(2);
@@ -156,7 +182,7 @@ describe('ProductDetails page', () => {
     expect(screen.getByText('85,599 EGP')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('radio', { name: /1 TB/ }));
-    await userEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+    await userEvent.click(addToCart());
 
     expect(selectCartItems(store.getState())[0]).toMatchObject({
       options: { memory: '32 GB', storage: '1 TB', warranty: '2 years' },
@@ -183,14 +209,31 @@ describe('ProductDetails page', () => {
     await renderProductRoute('/products/asus-zenbook-14');
     expect(screen.getByText('1.2 kg')).toBeInTheDocument();
     expect(screen.queryByText('GPU VRAM')).not.toBeInTheDocument();
-    expect(api.get).not.toHaveBeenCalledWith('/reviews', expect.anything());
+    // Only the Customer reviews section has asked for the reviews so far; the tab loads them when opened.
+    expect(api.get.mock.calls.filter(([url]) => url === '/reviews')).toHaveLength(1);
 
     await userEvent.click(screen.getByRole('tab', { name: 'In the box' }));
     expect(screen.getByText('65 W power adapter')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('tab', { name: 'Reviews (5)' }));
     await waitForData();
-    expect(screen.getByText('Great screen')).toBeInTheDocument();
+    expect(within(screen.getByRole('tabpanel')).getByText('Great screen')).toBeInTheDocument();
+  });
+
+  it('renders customer reviews, increments Helpful once per visitor, and shows similar laptops', async () => {
+    await renderProductRoute('/products/asus-zenbook-14');
+
+    expect(screen.getByRole('heading', { name: 'Customer reviews' })).toBeInTheDocument();
+    expect(screen.getByText('Verified purchase')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Helpful (12)' }));
+    expect(screen.getByRole('button', { name: 'Helpful (13)' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Helpful (13)' }));
+    expect(screen.getByRole('button', { name: 'Helpful (13)' })).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { name: 'Similar laptops' })).toBeInTheDocument();
+    expect(screen.getByText('MSI Prestige 13 AI Evo')).toBeInTheDocument();
   });
 
   it('adds configured item and navigates to checkout on Buy now', async () => {

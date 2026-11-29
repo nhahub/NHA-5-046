@@ -128,5 +128,31 @@
     "under-30000": "Under 30,000 EGP",
     "deals": "Deals",
     "finder": "Laptop Finder"
+  },
+  "reviews": {
+    "title": "Customer reviews",
+    "outOfFive": "/ 5 · {{count}} reviews",
+    "starLabel": "{{stars}}★",
+    "recommendNote": "{{percent}}% of reviewers recommend this laptop.",
+    "verified": "Verified purchase",
+    "helpful": "Helpful ({{count}})",
+    "showAll": "Show all {{count}} reviews",
+    "jumpToSection": "View all reviews",
+    "sort": {
+      "label": "Sort reviews",
+      "newest": "Most recent",
+      "rating": "Highest rated",
+      "helpful": "Most helpful"
+    }
+  },
+  "similar": {
+    "title": "Similar laptops"
+  },
+  "compareBar": {
+    "ariaLabel": "Laptop comparison ({{count}} of {{max}} selected)",
+    "label": "Compare",
+    "removeItem": "Remove {{name}}",
+    "clear": "Clear",
+    "compareNow": "Compare now →"
   }
 }

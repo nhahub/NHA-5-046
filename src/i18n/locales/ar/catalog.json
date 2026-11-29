@@ -128,5 +128,31 @@
     "under-30000": "أقل من 30,000 جنيه",
     "deals": "العروض",
     "finder": "مساعد الاختيار"
+  },
+  "reviews": {
+    "title": "تقييمات العملاء",
+    "outOfFive": "/ 5 · {{count}} تقييم",
+    "starLabel": "{{stars}}★",
+    "recommendNote": "{{percent}}% من المقيّمين يوصون بهذا الجهاز.",
+    "verified": "شراء موثق",
+    "helpful": "مفيد ({{count}})",
+    "showAll": "عرض كل التقييمات ({{count}})",
+    "jumpToSection": "عرض كل التقييمات",
+    "sort": {
+      "label": "ترتيب التقييمات",
+      "newest": "الأحدث",
+      "rating": "الأعلى تقييماً",
+      "helpful": "الأكثر إفادة"
+    }
+  },
+  "similar": {
+    "title": "أجهزة مشابهة"
+  },
+  "compareBar": {
+    "ariaLabel": "مقارنة اللابتوبات (تم اختيار {{count}} من {{max}})",
+    "label": "مقارنة",
+    "removeItem": "إزالة {{name}}",
+    "clear": "مسح",
+    "compareNow": "قارن الآن ←"
   }
 }
