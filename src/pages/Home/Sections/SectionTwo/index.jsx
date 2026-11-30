@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Title } from '@shared/components/ui';
+import Title from '../../../../components/ui/Title';
 
 const tabs = ['All', 'Gaming', 'Business', 'Ultrabooks'];
 
