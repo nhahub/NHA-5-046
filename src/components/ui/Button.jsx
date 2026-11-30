@@ -18,9 +18,8 @@ const ARIA_DISABLED =
 const DISABLED_LIGHT =
   'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-disabled';
 
-// Each variant sets its own border colour: two colour classes on one element would clash.
 const VARIANTS = {
-  primary: `border-transparent bg-blue text-on-blue hover:bg-blue-hover hover:text-on-blue ${DISABLED}`,
+  primary: `border-transparent bg-(image:--navy-blue-gradient) text-on-blue  hover:brightness-120 hover:shadow-md hover:scale-100.9 transition duration-200 ease-out hover:text-on-blue ${DISABLED}`,
   dark: `border-transparent bg-ink text-surface hover:bg-ink-hover hover:text-surface ${DISABLED}`,
   outline: `border-ink bg-surface text-ink hover:bg-surface-subtle hover:text-ink ${DISABLED_LIGHT}`,
   quiet: `border-line-strong bg-surface text-ink hover:border-ink hover:text-ink ${DISABLED_LIGHT}`,
@@ -30,18 +29,10 @@ const VARIANTS = {
   danger: `border-transparent h-auto min-h-8 p-0 bg-transparent text-small text-sale ${DISABLED}`,
 };
 
-// Text-only variants set their own height, padding and size.
 const TEXT_ONLY = ['link', 'danger'];
 
-// These have no hover colour of their own, so as links they take the store link hover.
 const LINK_HOVER = ['inverse', 'link', 'danger'];
 
-/**
- * The store's button. Pass `to` to render a router link styled as a button (navigation),
- * otherwise it is a <button> (an action).
- * variant: primary | dark | outline | quiet | gold | inverse | link | danger
- * size: sm (40) | md (44) | lg (48) | xl (52)
- */
 function Button({
   variant = 'primary',
   size = 'md',

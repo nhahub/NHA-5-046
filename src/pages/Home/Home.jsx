@@ -1,5 +1,5 @@
-import HeroSection from './HeroSection';
 import CategoryNav from '../../components/products/CategoryNav';
+import HeroSection from '../Home/Sections/HeroSection';
 
 function Home() {
   return (

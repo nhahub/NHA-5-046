@@ -1,7 +1,8 @@
 // import { Link } from 'react-router-dom';
-import Arrow from '@shared/assets/brand/Arrow.svg';
-import heroLaptop from '@shared/assets/brand/heroLaptop.png';
-import { Title, Buttons } from '@shared/components/ui';
+import heroLaptop from '../../../../../public/images/products/heroLaptop.png';
+import Arrow from '../../../../assets/Arrow.svg';
+import Buttons from '../../../../components/ui/Buttons';
+import Title from '../../../../components/ui/Title';
 
 function Hero() {
   return (
@@ -26,32 +27,29 @@ function Hero() {
             <Buttons btnTitle="Browse Laptops" btnStyle=" text-[16px] w-50 h-15" icon={Arrow} />
             <div>
               <button className=" text-[16px]  flex items-center justify-center gap-2 font-semibold rounded-lg w-50 h-15  cursor-pointer border border-(--color-ink) whitespace-nowrap hover:bg-(--color-ink) hover:text-(--color-surface) transition duration-500 ease-in-out">
-                <div className="w-2 h-2 bg-amber-400"></div>
+                <div className="w-2 h-2 bg-(--color-gold)"></div>
                 Open Laptop Finder
               </button>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 border-t border-(--color-line) ">
+          <div className="grid grid-cols-3 border-t border-(--color-line) pt-5 ">
             <div className="flex gap-2">
               <div className="flex flex-col pt-4">
-                <h2 className="text-( --color-ink) font-semibold text-[26px]">36</h2>
+                <h2 className="text-(--color-ink) font-semibold text-[26px]">36</h2>
                 <p className="text-(--color-text-muted) font-sans text-[13px]">
                   months, longest installment plan
                 </p>
               </div>
-              <span className="h-20 w-px bg-(--color-line)"></span>
             </div>
             <div className="flex flex-col  pt-4">
-              <h2 className="text-( --color-ink) font-semibold text-[26px]">3</h2>
+              <h2 className="text-(--color-ink) font-semibold text-[26px]">3</h2>
               <p className="text-(--color-text-muted) font-sans text-[13px]">
                 laptops per comparison
               </p>
             </div>
             <div className="flex">
-              <span className="h-20 w-px bg-(--color-line) mr-5"></span>
-
               <div className="flex flex-col  pt-4">
-                <h2 className="text-( --color-ink) font-semibold text-[26px]">1,000</h2>
+                <h2 className="text-(--color-ink) font-semibold text-[26px]">1,000</h2>
                 <p className="text-(--color-text-muted) font-sans text-[13px]">
                   EGP free-delivery threshold
                 </p>

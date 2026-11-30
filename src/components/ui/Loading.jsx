@@ -1,9 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
-// Three dots that rise in turn; each starts a little earlier than the next.
 const DOT = 'inline-block size-3 animate-dot-wave rounded-full';
 
-/** "Loading" with three moving dots. Data views use Skeleton instead (DESIGN_SYSTEM.md §8). */
 function Loading() {
   const { t } = useTranslation();
 
