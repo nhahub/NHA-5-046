@@ -1,8 +1,10 @@
-// import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+
 import heroLaptop from '../../../../../public/images/products/heroLaptop.png';
 import Arrow from '../../../../assets/Arrow.svg';
 import Buttons from '../../../../components/ui/Buttons';
 import Title from '../../../../components/ui/Title';
+import { PATHS } from '../../../../constants/routes';
 
 function Hero() {
   return (
@@ -24,12 +26,16 @@ function Hero() {
             </p>
           </div>
           <div className="my-[24px] flex items-center gap-3">
-            <Buttons btnTitle="Browse Laptops" btnStyle=" text-[16px] w-50 h-15" icon={Arrow} />
+            <Link to={PATHS.PRODUCTS}>
+              <Buttons btnTitle="Browse Laptops" btnStyle=" text-[16px] w-50 h-15" icon={Arrow} />
+            </Link>
             <div>
-              <button className=" text-[16px]  flex items-center justify-center gap-2 font-semibold rounded-lg w-50 h-15  cursor-pointer border border-(--color-ink) whitespace-nowrap hover:bg-(--color-ink) hover:text-(--color-surface) transition duration-500 ease-in-out">
-                <div className="w-2 h-2 bg-(--color-gold)"></div>
-                Open Laptop Finder
-              </button>
+              <Link to={PATHS.FINDER}>
+                <button className=" text-[16px]  flex items-center justify-center gap-2 font-semibold rounded-lg w-50 h-15  cursor-pointer border border-(--color-ink) whitespace-nowrap hover:bg-(--color-ink) hover:text-(--color-surface) transition duration-500 ease-in-out">
+                  <div className="w-2 h-2 bg-(--color-gold)"></div>
+                  Open Laptop Finder
+                </button>
+              </Link>
             </div>
           </div>
           <div className="grid grid-cols-3 border-t border-(--color-line) pt-5 ">
