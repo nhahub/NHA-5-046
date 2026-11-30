@@ -1,4 +1,5 @@
 import SectionOne from './Sections/SectionOne';
+import SectionSix from './Sections/SectionSix';
 import SectionTwo from './Sections/SectionTwo';
 import CategoryNav from '../../components/products/CategoryNav';
 import HeroSection from '../Home/Sections/HeroSection';
@@ -12,6 +13,7 @@ function Home() {
       <SectionTwo />
 
       <h1>Home</h1>
+      <SectionSix />
     </section>
   );
 }
