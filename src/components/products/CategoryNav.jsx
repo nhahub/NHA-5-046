@@ -5,7 +5,6 @@ import { CATEGORIES } from '../../constants/categories';
 import { categoryPath, PATHS } from '../../constants/routes';
 import Container from '../ui/Container';
 
-// Store links turn blue on hover; Deals stays red.
 const LINK = 'flex h-full items-center aria-[current=page]:shadow-nav';
 
 function CategoryNav() {
