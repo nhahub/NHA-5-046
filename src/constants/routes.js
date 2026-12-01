@@ -1,4 +1,3 @@
-// Every route of the store. Build links with these, never with hand-written strings.
 export const PATHS = {
   HOME: '/',
   PRODUCTS: '/products',

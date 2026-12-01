@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 
-// joined: one bar split by lines. chips: separate outlined buttons that wrap.
 const GROUP = {
   joined: 'overflow-hidden rounded-md border border-line-strong',
   chips: 'flex-wrap gap-2',

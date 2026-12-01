@@ -29,7 +29,8 @@ function Navbar() {
   const toggleLanguage = () => i18n.changeLanguage(i18n.language === 'ar' ? 'en' : 'ar');
 
   return (
-    <header className="border-b border-line bg-surface">
+    <>
+      {' '}
       <div className="flex h-9.25 items-center justify-between gap-10 bg-ink text-caption text-on-ink">
         {/* The promo repeats 5 times and slides; screen readers hear it once. */}
         <div className="overflow-hidden">
@@ -66,50 +67,51 @@ function Navbar() {
           </nav>
         </div>
       </div>
-
-      <Container className="flex items-center justify-between gap-8 py-3.5">
-        <Link
-          to={PATHS.HOME}
-          className="inline-flex items-center gap-2.5"
-          aria-label={t('common:app.name')}
-        >
-          <img src={logo} alt="" className="size-11 object-contain" />
-          <span className="text-h3 font-bold tracking-[-0.02em]" aria-hidden="true">
-            <span className="text-red">work</span>
-            <span className="text-blue">TECH</span>
-          </span>
-        </Link>
-
-        <nav className="flex items-center gap-1" aria-label={t('common:app.name')}>
-          <Link to={PATHS.PRODUCTS} className={LINK}>
-            {t('nav.allLaptops')}
-          </Link>
-          <Link to={PATHS.COMPARE} className={LINK}>
-            <Icon name="compare" />
-            {t('nav.compare')} <span className={COUNT}>({compareCount})</span>
-          </Link>
-          <Link to={PATHS.WISHLIST} className={LINK} aria-label={t('nav.wishlist')}>
-            <Icon name="heart" />
-          </Link>
+      <header className="border-b border-line bg-surface sticky top-0 z-20">
+        <Container className="flex items-center justify-between gap-8 py-3.5 ">
           <Link
-            to={user ? PATHS.ACCOUNT : PATHS.AUTH}
-            className={LINK}
-            aria-label={user ? t('nav.account') : t('nav.signIn')}
+            to={PATHS.HOME}
+            className="inline-flex items-center gap-2.5"
+            aria-label={t('common:app.name')}
           >
-            <Icon name="user" />
+            <img src={logo} alt="" className="size-11 object-contain" />
+            <span className="text-h3 font-bold tracking-[-0.02em]" aria-hidden="true">
+              <span className="text-red">work</span>
+              <span className="text-blue">TECH</span>
+            </span>
           </Link>
-          <Link
-            to={PATHS.CART}
-            className="inline-flex h-11 items-center gap-2 rounded-md bg-ink px-3.5 text-ui font-medium text-surface hover:text-surface"
-            aria-label={t('nav.cartWithCount', { count: cartCount })}
-          >
-            <Icon name="cart" size={18} strokeWidth={1.8} />
-            <span className="hidden md:inline-flex">{t('nav.cart')}</span>
-            <span className={COUNT}>{cartCount}</span>
-          </Link>
-        </nav>
-      </Container>
-    </header>
+
+          <nav className="flex items-center gap-1" aria-label={t('common:app.name')}>
+            <Link to={PATHS.PRODUCTS} className={LINK}>
+              {t('nav.allLaptops')}
+            </Link>
+            <Link to={PATHS.COMPARE} className={LINK}>
+              <Icon name="compare" />
+              {t('nav.compare')} <span className={COUNT}>({compareCount})</span>
+            </Link>
+            <Link to={PATHS.WISHLIST} className={LINK} aria-label={t('nav.wishlist')}>
+              <Icon name="heart" />
+            </Link>
+            <Link
+              to={user ? PATHS.ACCOUNT : PATHS.AUTH}
+              className={LINK}
+              aria-label={user ? t('nav.account') : t('nav.signIn')}
+            >
+              <Icon name="user" />
+            </Link>
+            <Link
+              to={PATHS.CART}
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-ink px-3.5 text-ui font-medium text-surface hover:text-surface"
+              aria-label={t('nav.cartWithCount', { count: cartCount })}
+            >
+              <Icon name="cart" size={18} strokeWidth={1.8} />
+              <span className="hidden md:inline-flex">{t('nav.cart')}</span>
+              <span className={COUNT}>{cartCount}</span>
+            </Link>
+          </nav>
+        </Container>
+      </header>
+    </>
   );
 }
 

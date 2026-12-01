@@ -1,18 +1,17 @@
-import { useTranslation } from 'react-i18next';
+﻿import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 
 import { CATEGORIES } from '../../constants/categories';
 import { categoryPath, PATHS } from '../../constants/routes';
 import Container from '../ui/Container';
 
-// Store links turn blue on hover; Deals stays red.
 const LINK = 'flex h-full items-center aria-[current=page]:shadow-nav';
 
-/** Category row of the store: every link opens the catalog, and the open one is marked. */
 function CategoryNav() {
   const { t } = useTranslation('catalog');
   const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
+
   const current = pathname === PATHS.PRODUCTS ? (searchParams.get('category') ?? 'all') : null;
 
   const links = [
