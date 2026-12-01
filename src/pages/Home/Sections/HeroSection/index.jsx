@@ -9,7 +9,7 @@ import { PATHS } from '../../../../constants/routes';
 function Hero() {
   return (
     <section>
-      <div className="flex items-center gap-6 mx-20 my-[57px]">
+      <div className="flex flex-col lg:flex-row xl:flex-row items-center gap-6 mx-20 my-[57px]">
         <div className="flex-1 min-w-0">
           <div>
             <p className="text-(--color-text-muted) text-[12px] whitespace-pre">{`WORK TECH  /  LAPTOPS`}</p>

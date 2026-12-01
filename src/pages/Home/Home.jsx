@@ -1,4 +1,5 @@
 import SectionEight from './Sections/SectionEight';
+import SectionFive from './Sections/SectionFive';
 import SectionFour from './Sections/SectionFour';
 import SectionOne from './Sections/SectionOne';
 import SectionSeven from './Sections/SectionSeven';
@@ -16,9 +17,8 @@ function Home() {
       <SectionOne />
       <SectionTwo />
       <SectionThree />
-
-      <h1>Home</h1>
       <SectionFour />
+      <SectionFive />
       <SectionSix />
       <SectionSeven />
       <SectionEight />
