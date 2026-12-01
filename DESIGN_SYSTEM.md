@@ -43,14 +43,15 @@ Tailwind's default palette is removed, so only these names exist.
 
 ### Brand
 
-| Token  | Value     | Use                                                         |
-| ------ | --------- | ----------------------------------------------------------- |
-| `red`  | `#d1040b` | "work" in the wordmark only                                 |
-| `blue` | `#0264cf` | "TECH" in the wordmark, primary actions, links              |
-| `gold` | `#f7a909` | Stars, the Laptop Finder mark, gold buttons (with ink text) |
-| `sky`  | `#32b5fd` | Illustration accents                                        |
-| `ink`  | `#0b1526` | Text, rules, dark surfaces                                  |
-| `navy` | `#0b3a75` | Screen of the laptop drawing                                |
+| Token                  | Value                       | Use                                                                        |
+| ---------------------- | --------------------------- | -------------------------------------------------------------------------- |
+| `red`                  | `#d1040b`                   | "work" in the wordmark only                                                |
+| `blue`                 | `#0264cf`                   | "TECH" in the wordmark, links                                              |
+| `gold`                 | `#f7a909`                   | Stars, the Laptop Finder mark, gold buttons (with ink text)                |
+| `sky`                  | `#32b5fd`                   | Illustration accents                                                       |
+| `ink`                  | `#0b1526`                   | Text, rules, dark surfaces                                                 |
+| `navy`                 | `#0b3a75`                   | Screen of the laptop drawing                                               |
+| `--navy-blue-gradient` | `#09234a` → `#3362e5`, 135° | Primary buttons: `bg-(image:--navy-blue-gradient)`, hover `brightness-120` |
 
 ### Text
 
@@ -76,14 +77,14 @@ Tailwind's default palette is removed, so only these names exist.
 
 ### Interaction
 
-| Token        | Value     | Use                             |
-| ------------ | --------- | ------------------------------- |
-| `blue-hover` | `#0050af` | Hover of blue buttons and links |
-| `ink-hover`  | `#1f2b40` | Hover of dark buttons           |
-| `gold-hover` | `#e59c05` | Hover of gold buttons           |
-| `on-blue`    | `#ffffff` | Text on blue                    |
-| `star-off`   | `#d6dbe3` | Empty stars, empty value bar    |
-| `toggle-off` | `#aeb7c4` | Toggle track when off           |
+| Token        | Value     | Use                          |
+| ------------ | --------- | ---------------------------- |
+| `blue-hover` | `#0050af` | Hover of links               |
+| `ink-hover`  | `#1f2b40` | Hover of dark buttons        |
+| `gold-hover` | `#e59c05` | Hover of gold buttons        |
+| `on-blue`    | `#ffffff` | Text on blue                 |
+| `star-off`   | `#d6dbe3` | Empty stars, empty value bar |
+| `toggle-off` | `#aeb7c4` | Toggle track when off        |
 
 ### Status
 
@@ -257,11 +258,11 @@ never restyle their insides.
 
 ### Actions
 
-| Component       | Props                                                                                                                                             | Notes                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `Button`        | `variant`: primary · dark · outline · quiet · gold · inverse · link · danger; `size`: sm 40 · md 44 · lg 48 · xl 52; `fullWidth`, `loading`, `to` | With `to` it is a router link (navigation), without it a `<button>` (action). `loading` shows a spinner and disables it. |
-| `IconButton`    | `icon`, `label` (required), `pressed`, `size`: sm · md                                                                                            | Square icon button; `pressed` shows the toggle state (gold, or a red heart for the wishlist).                            |
-| `ConfirmButton` | `label`, `question`, `confirmLabel`, `onConfirm`, `loading`                                                                                       | A danger action that asks first (cancel order, clear cart).                                                              |
+| Component       | Props                                                                                                                                             | Notes                                                                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Button`        | `variant`: primary · dark · outline · quiet · gold · inverse · link · danger; `size`: sm 40 · md 44 · lg 48 · xl 52; `fullWidth`, `loading`, `to` | Primary is the navy gradient. With `to` it is a router link (navigation), without it a `<button>` (action). `loading` shows a spinner and disables it. |
+| `IconButton`    | `icon`, `label` (required), `pressed`, `size`: sm · md                                                                                            | Square icon button; `pressed` shows the toggle state (gold, or a red heart for the wishlist).                                                          |
+| `ConfirmButton` | `label`, `question`, `confirmLabel`, `onConfirm`, `loading`                                                                                       | A danger action that asks first (cancel order, clear cart).                                                                                            |
 
 ### Forms
 

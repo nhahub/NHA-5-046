@@ -14,7 +14,7 @@ import IconButton from '../ui/IconButton';
 const CLEAR =
   'border-surface/24! bg-transparent! text-surface! hover:bg-surface-subtle! hover:text-ink!';
 const COMPARE =
-  'border-gold! bg-gold! font-semibold text-ink! hover:bg-blue-hover! hover:text-on-blue! disabled:border-transparent! disabled:bg-disabled! disabled:text-surface!';
+  'border-gold! bg-gold! bg-none! font-semibold text-ink! hover:bg-blue-hover! hover:text-on-blue! disabled:border-transparent! disabled:bg-disabled! disabled:text-surface!';
 
 /** Fixed bar at the bottom while laptops are picked for Compare: their names, Clear and Compare now. */
 function CompareBar() {

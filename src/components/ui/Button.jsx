@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-md border font-semibold leading-none whitespace-nowrap no-underline cursor-pointer transition-[background-color,border-color,color] duration-150';
+  'inline-flex items-center justify-center gap-2 rounded-md border font-semibold leading-none whitespace-nowrap no-underline cursor-pointer transition-[background-color,border-color,color,filter] duration-150';
 
 const SIZES = {
   sm: 'h-10 px-3.5 text-small',
@@ -18,9 +18,13 @@ const ARIA_DISABLED =
 const DISABLED_LIGHT =
   'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-disabled';
 
+// Primary is the navy gradient (Asmaa's Home button). It is a background image: it starts under
+// the border (or its far edge repeats there), and the disabled grey must also remove it.
+const PRIMARY = `border-transparent bg-(image:--navy-blue-gradient) bg-origin-border text-on-blue hover:brightness-120 hover:text-on-blue disabled:bg-none disabled:brightness-100 aria-disabled:bg-none aria-disabled:brightness-100 ${DISABLED}`;
+
 // Each variant sets its own border colour: two colour classes on one element would clash.
 const VARIANTS = {
-  primary: `border-transparent bg-blue text-on-blue hover:bg-blue-hover hover:text-on-blue ${DISABLED}`,
+  primary: PRIMARY,
   dark: `border-transparent bg-ink text-surface hover:bg-ink-hover hover:text-surface ${DISABLED}`,
   outline: `border-ink bg-surface text-ink hover:bg-surface-subtle hover:text-ink ${DISABLED_LIGHT}`,
   quiet: `border-line-strong bg-surface text-ink hover:border-ink hover:text-ink ${DISABLED_LIGHT}`,

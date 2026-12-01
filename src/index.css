@@ -27,7 +27,7 @@
   --breakpoint-md: 834px;
   --breakpoint-xl: 1200px;
 
-  /* Home buttons only: the navy gradient of the hero (bg-(image:--navy-blue-gradient)). */
+  /* Primary buttons: the navy gradient (bg-(image:--navy-blue-gradient)). */
   --navy-blue-gradient: linear-gradient(
     135deg,
     #09234a 0%,
