@@ -2,12 +2,6 @@ import { useState } from 'react';
 
 const allTouched = (values) => Object.fromEntries(Object.keys(values).map((name) => [name, true]));
 
-/**
- * Form values with errors that show after a field is left, or on submit.
- * validate(values) returns { field: errorCode }; the component translates the code.
- *   const form = useForm({ initialValues: { email: '' }, validate });
- *   <form onSubmit={form.handleSubmit(save)}><Input {...form.field('email')} error={…form.errorOf('email')} />
- */
 export function useForm({ initialValues, validate }) {
   const [values, setValues] = useState(initialValues);
   const [touched, setTouched] = useState({});

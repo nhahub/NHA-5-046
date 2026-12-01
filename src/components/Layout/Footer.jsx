@@ -6,7 +6,6 @@ import Container from '../ui/Container';
 
 const LINK = 'text-on-ink hover:text-blue-hover';
 
-/** Compact footer. The full four-column footer of Home and the catalog is added next. */
 function Footer() {
   const { t } = useTranslation('layout');
 

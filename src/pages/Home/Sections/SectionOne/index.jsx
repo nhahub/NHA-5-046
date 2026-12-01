@@ -56,12 +56,12 @@ function SectionOne() {
             >
               {details?.image && (
                 <div>
-                  <img alt={key} src={details.image} className="h-28 w-full object-contain" />
+                  <img alt={key} src={details.image} className="h-32 w-full object-contain" />
                 </div>
               )}
-              <div>
+              <div className="flex flex-col justify-between my-4">
                 <h3 className="text-sm font-semibold text-(--color-ink) pb-1">{key}</h3>
-                <p>{details.description}</p>
+                <p className="text-text-muted text-[13px]">{details.description}</p>
               </div>
             </Link>
           );

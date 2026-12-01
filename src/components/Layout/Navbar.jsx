@@ -10,16 +10,11 @@ import { selectCompareCount } from '../../redux/compareSlice';
 import Container from '../ui/Container';
 import Icon from '../ui/Icon';
 
-// Shown from the tablet width; turn blue on hover like every store link.
 const LINK =
   'hidden h-11 items-center gap-2 px-3 text-ui font-medium text-ink hover:text-blue-hover md:inline-flex';
 const PROMO_COPIES = [0, 1, 2, 3, 4];
 const COUNT = 'font-mono text-caption text-text-muted';
 
-/**
- * Store header: promo bar, logo, main links and the cart.
- * Search, the category row and the mobile menu are added next (see the Header component of the Design System).
- */
 function Navbar() {
   const { t, i18n } = useTranslation('layout');
   const cartCount = useSelector(selectCartCount);
@@ -30,9 +25,7 @@ function Navbar() {
 
   return (
     <>
-      {' '}
       <div className="flex h-9.25 items-center justify-between gap-10 bg-ink text-caption text-on-ink">
-        {/* The promo repeats 5 times and slides; screen readers hear it once. */}
         <div className="overflow-hidden">
           <div className="flex animate-marquee gap-10">
             {PROMO_COPIES.map((copy) => (

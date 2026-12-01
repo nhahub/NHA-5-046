@@ -1,4 +1,3 @@
-// Categories of the store navigation. params go to json-server with the other catalog params.
 export const CATEGORIES = [
   { key: 'gaming', params: { tags_like: 'gaming' } },
   { key: 'business', params: { tags_like: 'business' } },
