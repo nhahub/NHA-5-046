@@ -12,7 +12,7 @@ function Hero() {
       <div className="flex flex-col lg:flex-row xl:flex-row items-center gap-6 mx-20 my-[57px]">
         <div className="flex-1 min-w-0">
           <div>
-            <p className="text-(--color-text-muted) text-[12px] whitespace-pre">{`WORK TECH  /  LAPTOPS`}</p>
+            <h1 className="text-on-ink-muted text-[12px] font-arabic whitespace-pre">{`WORK TECH  /  LAPTOPS`}</h1>
           </div>
           <div>
             <Title
