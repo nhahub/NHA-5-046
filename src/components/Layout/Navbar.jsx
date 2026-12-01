@@ -15,7 +15,6 @@ const LINK =
   'hidden h-11 items-center gap-2 px-3 text-ui font-medium text-ink hover:text-blue-hover md:inline-flex';
 const PROMO_COPIES = [0, 1, 2, 3, 4];
 const COUNT = 'font-mono text-caption text-text-muted';
-
 /**
  * Store header: promo bar, logo, main links and the cart.
  * Search, the category row and the mobile menu are added next (see the Header component of the Design System).
@@ -105,7 +104,7 @@ function Navbar() {
             >
               <Icon name="cart" size={18} strokeWidth={1.8} />
               <span className="hidden md:inline-flex">{t('nav.cart')}</span>
-              <span className={COUNT}>{cartCount}</span>
+              <span className="font-mono text-ui font-semibold text-surface">{cartCount}</span>{' '}
             </Link>
           </nav>
         </Container>
