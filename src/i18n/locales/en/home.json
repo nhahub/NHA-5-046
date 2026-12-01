@@ -60,6 +60,8 @@
     "title": "Price drops, once a week",
     "text": "One email on Thursdays. Unsubscribe from any email.",
     "placeholder": "you@example.com",
-    "subscribe": "Subscribe"
+    "subscribe": "Subscribe",
+    "label": "Email address",
+    "done": "Thanks, you are on the list. The first email comes on Thursday."
   }
 }

@@ -1,10 +1,10 @@
+import HeroSection from './Sections/HeroSection';
 import SectionEight from './Sections/SectionEight';
 import SectionOne from './Sections/SectionOne';
 import SectionSeven from './Sections/SectionSeven';
 import SectionSix from './Sections/SectionSix';
 import SectionTwo from './Sections/SectionTwo';
 import CategoryNav from '../../components/products/CategoryNav';
-import HeroSection from '../Home/Sections/HeroSection';
 
 function Home() {
   return (
@@ -13,8 +13,6 @@ function Home() {
       <HeroSection />
       <SectionOne />
       <SectionTwo />
-
-      <h1>Home</h1>
       <SectionSix />
       <SectionSeven />
       <SectionEight />
