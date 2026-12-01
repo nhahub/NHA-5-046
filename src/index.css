@@ -8,13 +8,13 @@
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
-@import 'tailwindcss';
-@plugin "daisyui";
 
 /* RTL: `rtl:` styles apply inside <html dir="rtl"> (Arabic). */
 @custom-variant rtl (&:where([dir='rtl'], [dir='rtl'] *));
 
+/* `static`: every token is always a CSS variable, so inline styles and SVGs can use var(--color-ink). */
 @theme static {
+  /* Only our tokens: Tailwind's default palette, sizes and breakpoints are removed. */
   --color-*: initial;
   --text-*: initial;
   --leading-*: initial;
@@ -23,10 +23,11 @@
   --shadow-*: initial;
   --breakpoint-*: initial;
 
+  /* Breakpoints, mobile first: md = tablet, xl = desktop (Figma frames at 1440). */
   --breakpoint-md: 834px;
   --breakpoint-xl: 1200px;
 
-  /* Color */
+  /* Primary buttons: the navy gradient (bg-(image:--navy-blue-gradient)). */
   --navy-blue-gradient: linear-gradient(
     135deg,
     #09234a 0%,
@@ -35,6 +36,8 @@
     #1641b7 80%,
     #3362e5 100%
   );
+
+  /* Color */
   --color-ink: #0b1526;
   --color-text: var(--color-ink);
   --color-text-body: #3d4757;

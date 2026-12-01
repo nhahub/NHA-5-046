@@ -1,53 +1,47 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import gaming from '../../../../../public/images/products/asus-tuf-f16-1.jpg';
-import business from '../../../../../public/images/products/asus-vivobook-15-1.jpg';
-import ultrabook from '../../../../../public/images/products/asus-zenbook-14-1.jpg';
-import twoInOne from '../../../../../public/images/products/dell-inspiron-14-7440-2in1-1.jpg';
-import under30k from '../../../../../public/images/products/lenovo-ideapad-slim-3-15irh10-83k101eued-1.jpg';
 import Arrow from '../../../../assets/Arrow.svg';
+import Container from '../../../../components/ui/Container';
 import Title from '../../../../components/ui/Title';
 import { CATEGORIES } from '../../../../constants/categories';
 import { categoryPath, PATHS } from '../../../../constants/routes';
 
 function SectionOne() {
+  const { t } = useTranslation('home');
   const CATEGORY_DETAILS = {
     gaming: {
-      image: gaming,
-      description: 'RTX graphics, 144 Hz and up',
+      image: '/images/products/asus-tuf-f16-1.jpg',
     },
     business: {
-      image: business,
-      description: 'Durable builds, vPro options',
+      image: '/images/products/asus-vivobook-15-1.jpg',
     },
     ultrabooks: {
-      image: ultrabook,
-      description: 'Under 1.4 kg, all-day battery',
+      image: '/images/products/asus-zenbook-14-1.jpg',
     },
     'two-in-one': {
-      image: twoInOne,
-      description: 'Touch, pen and tablet mode',
+      image: '/images/products/dell-inspiron-14-7440-2in1-1.jpg',
     },
     'under-30000': {
-      image: under30k,
-      description: 'Solid picks for study',
+      image: '/images/products/lenovo-ideapad-slim-3-15irh10-83k101eued-1.jpg',
     },
   };
   const homeCategories = CATEGORIES.filter(({ key }) => key !== 'deals');
   return (
-    <section className="mx-[80px]">
+    <Container as="section">
       <div className="flex justify-between items-center">
         <div>
-          <Title title="Shop By Use" style="text-[30px] mt-[92px] mb-[19px]" />
+          <Title as="h2" title={t('shopByUse.title')} style="text-[30px] mt-[92px] mb-[19px]" />
         </div>
         <div className="flex justify-center items-center gap-2">
-          <Link to={PATHS.PRODUCTS}>All Categories</Link>
-          <img alt="" src={Arrow} />
+          <Link to={PATHS.PRODUCTS}>{t('shopByUse.all')}</Link>
+          <img alt="" src={Arrow} className="rtl:-scale-x-100" />
         </div>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 border-t border-t-(--color-line-strong) border-b border-b-(--color-line-soft) ">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 border-t border-t-(--color-line-strong) border-b border-b-(--color-line-soft) ">
         {homeCategories.map(({ key }) => {
           const details = CATEGORY_DETAILS[key];
+          const name = t(`catalog:categories.${key}`);
           return (
             <Link
               key={key}
@@ -56,18 +50,18 @@ function SectionOne() {
             >
               {details?.image && (
                 <div>
-                  <img alt={key} src={details.image} className="h-28 w-full object-contain" />
+                  <img alt="" src={details.image} className="h-28 w-full object-contain" />
                 </div>
               )}
               <div>
-                <h3 className="text-sm font-semibold text-(--color-ink) pb-1">{key}</h3>
-                <p>{details.description}</p>
+                <h3 className="text-ui font-semibold text-(--color-ink) pb-1">{name}</h3>
+                <p>{t(`shopByUse.descriptions.${key}`)}</p>
               </div>
             </Link>
           );
         })}
       </div>
-    </section>
+    </Container>
   );
 }
 

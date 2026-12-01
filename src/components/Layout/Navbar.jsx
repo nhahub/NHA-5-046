@@ -30,7 +30,6 @@ function Navbar() {
 
   return (
     <>
-      {' '}
       <div className="flex h-9.25 items-center justify-between gap-10 bg-ink text-caption text-on-ink">
         {/* The promo repeats 5 times and slides; screen readers hear it once. */}
         <div className="overflow-hidden">

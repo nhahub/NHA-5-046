@@ -17,10 +17,12 @@ import EmptyState from '../ui/EmptyState';
 import ErrorState from '../ui/ErrorState';
 import Select from '../ui/Select';
 
+/** The laptops of the current URL with sort, filters and load more. Used by Products and Search. */
 function ProductListing({ title, emptyTitle, emptyText, emptyAction }) {
   const { t } = useTranslation('catalog');
   const [searchParams] = useSearchParams();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // The filters, sort and page live in the URL: every change of the URL loads the list again.
   const query = searchParams.toString();
   const [products, setProducts] = useState(null);
   const [total, setTotal] = useState(0);
