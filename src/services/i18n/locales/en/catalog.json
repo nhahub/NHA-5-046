@@ -4,7 +4,8 @@
     "outOfStock": "Out of stock",
     "onlyLeft": "Only {{count}} left",
     "saveToWishlist": "Save to wishlist",
-    "addToCompare": "Add to comparison"
+    "addToCompare": "Add to comparison",
+    "addedToCart": "Added to cart successfully"
   },
   "products": {
     "title": "Laptops",

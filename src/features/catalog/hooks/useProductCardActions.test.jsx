@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { cartReducer, selectCartCount, selectCartItems } from '@features/cart';
 import { compareReducer, selectCompareIds } from '@features/compare';
 import { selectWishlistItems, wishlistReducer } from '@features/wishlist';
+import { ToastProvider } from '@shared/components/ui';
 
 import { useProductCardActions } from './useProductCardActions';
 
@@ -44,7 +45,11 @@ function createWrapper(preloadedState) {
   });
 
   function Wrapper({ children }) {
-    return <Provider store={store}>{children}</Provider>;
+    return (
+      <Provider store={store}>
+        <ToastProvider>{children}</ToastProvider>
+      </Provider>
+    );
   }
 
   return { store, Wrapper };
@@ -131,5 +136,39 @@ describe('useProductCardActions', () => {
       result.current(sampleProduct).onToggleCompare();
     });
     expect(selectCompareIds(store.getState())).toEqual([]);
+  });
+
+  it('does not add or toast when product is out of stock', () => {
+    const { store, Wrapper } = createWrapper();
+    const { result } = renderHook(() => useProductCardActions(), { wrapper: Wrapper });
+
+    let added;
+    act(() => {
+      added = result.current({ ...sampleProduct, stock: 0 }).onAddToCart();
+    });
+
+    expect(added).toBe(false);
+    expect(selectCartCount(store.getState())).toBe(0);
+  });
+
+  it('prevents adding beyond the item stock quantity limit', () => {
+    const { store, Wrapper } = createWrapper();
+    const { result } = renderHook(() => useProductCardActions(), { wrapper: Wrapper });
+
+    act(() => {
+      for (let i = 0; i < 5; i++) {
+        result.current(sampleProduct).onAddToCart();
+      }
+    });
+
+    expect(selectCartCount(store.getState())).toBe(5);
+
+    let addedMore;
+    act(() => {
+      addedMore = result.current(sampleProduct).onAddToCart();
+    });
+
+    expect(addedMore).toBe(false);
+    expect(selectCartCount(store.getState())).toBe(5);
   });
 });

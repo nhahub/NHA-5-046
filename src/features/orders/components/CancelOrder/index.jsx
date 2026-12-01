@@ -12,7 +12,7 @@ function CancelOrder({ order }) {
   const { t } = useTranslation('orders');
   const [updateStatus, { isLoading, isError }] = useUpdateOrderStatusMutation();
 
-  if (!CANCELLABLE_STATUSES.includes(order.status)) return null;
+  if (!order?.status || !CANCELLABLE_STATUSES.includes(order.status)) return null;
 
   return (
     <div>

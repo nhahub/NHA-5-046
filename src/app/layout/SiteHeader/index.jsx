@@ -70,9 +70,15 @@ function SiteHeader() {
             className={styles.cart}
             aria-label={t('nav.cartWithCount', { count: cartCount })}
           >
-            <Icon name="cart" size={18} strokeWidth={1.8} />
+            <span className={styles.cartIconWrapper}>
+              <Icon name="cart" size={18} strokeWidth={1.8} />
+              {cartCount > 0 && (
+                <span className={styles.badge} aria-hidden="true" data-testid="cart-badge">
+                  {cartCount > 99 ? '99+' : cartCount}
+                </span>
+              )}
+            </span>
             <span className={styles.cartLabel}>{t('nav.cart')}</span>
-            <span className={styles.count}>{cartCount}</span>
           </Link>
         </nav>
       </Container>

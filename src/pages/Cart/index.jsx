@@ -6,11 +6,13 @@ import {
   AccessorySuggestions,
   addItem,
   calcCartTotals,
+  cartItemKey,
   CartLine,
   CartSummary,
   clearCart,
   FreeShippingProgress,
   PromoCode,
+  quantityLimit,
   removeItem,
   selectCartCount,
   selectCartItems,
@@ -18,13 +20,14 @@ import {
   setQuantity,
   toCartItem,
 } from '@features/cart';
-import { Breadcrumbs, Button, Container, EmptyState } from '@shared/components/ui';
+import { Breadcrumbs, Button, Container, EmptyState, useToast } from '@shared/components/ui';
 import { PATHS } from '@shared/constants';
 
 import styles from './Cart.module.css';
 
 function Cart() {
   const { t } = useTranslation('cart');
+  const toast = useToast();
   const dispatch = useDispatch();
   const items = useSelector(selectCartItems);
   const count = useSelector(selectCartCount);
@@ -79,7 +82,17 @@ function Cart() {
 
             <AccessorySuggestions
               excludeIds={items.map((item) => item.productId)}
-              onAdd={(accessory) => dispatch(addItem(toCartItem(accessory)))}
+              onAdd={(accessory) => {
+                if (!accessory || accessory.stock <= 0) return;
+                const key = cartItemKey(accessory.id, null);
+                const existing = items.find((item) => item.key === key);
+                if (existing && existing.quantity >= quantityLimit(accessory.stock)) return;
+                dispatch(addItem(toCartItem(accessory)));
+                toast.show({
+                  title: t('addedToCart', 'Added to cart successfully'),
+                  tone: 'success',
+                });
+              }}
             />
           </div>
 

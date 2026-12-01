@@ -4,7 +4,8 @@
     "outOfStock": "نفدت الكمية",
     "onlyLeft": "متبقٍ {{count}} فقط",
     "saveToWishlist": "أضف إلى المفضلة",
-    "addToCompare": "أضف إلى المقارنة"
+    "addToCompare": "أضف إلى المقارنة",
+    "addedToCart": "تمت الإضافة إلى السلة بنجاح"
   },
   "products": {
     "title": "اللابتوبات",

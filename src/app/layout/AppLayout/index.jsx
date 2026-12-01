@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
 
-import { Container, Skeleton } from '@shared/components/ui';
+import { Container, Skeleton, ToastProvider } from '@shared/components/ui';
 
 import SiteFooter from '../SiteFooter';
 import SiteHeader from '../SiteHeader';
@@ -25,19 +25,21 @@ function AppLayout() {
   const { t } = useTranslation('layout');
 
   return (
-    <div className={styles.layout}>
-      <a href="#main" className={styles.skipLink}>
-        {t('skipToContent')}
-      </a>
-      <SiteHeader />
-      <main id="main" className={styles.main} tabIndex={-1}>
-        <Suspense fallback={<PageLoading />}>
-          <Outlet />
-        </Suspense>
-      </main>
-      <SiteFooter />
-      <ScrollRestoration />
-    </div>
+    <ToastProvider>
+      <div className={styles.layout}>
+        <a href="#main" className={styles.skipLink}>
+          {t('skipToContent')}
+        </a>
+        <SiteHeader />
+        <main id="main" className={styles.main} tabIndex={-1}>
+          <Suspense fallback={<PageLoading />}>
+            <Outlet />
+          </Suspense>
+        </main>
+        <SiteFooter />
+        <ScrollRestoration />
+      </div>
+    </ToastProvider>
   );
 }
 

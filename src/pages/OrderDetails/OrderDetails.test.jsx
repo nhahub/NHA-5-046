@@ -96,7 +96,7 @@ it('cancels a placed order after it asks', async () => {
   expect(updateStatus).toHaveBeenCalledWith({ id: 'WT-10005', status: 'cancelled' });
 });
 
-it.each(['processing', 'shipped', 'delivered', 'cancelled'])(
+it.each(['processing', 'shipped', 'delivered', 'cancelled', 'unknown'])(
   'cannot cancel a %s order',
   (status) => {
     renderOrder({ data: { ...placed, status } });
