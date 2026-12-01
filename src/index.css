@@ -8,8 +8,6 @@
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
-@import 'tailwindcss';
-@plugin "daisyui";
 
 /* RTL: `rtl:` styles apply inside <html dir="rtl"> (Arabic). */
 @custom-variant rtl (&:where([dir='rtl'], [dir='rtl'] *));
@@ -26,7 +24,7 @@
   --breakpoint-md: 834px;
   --breakpoint-xl: 1200px;
 
-  /* Color */
+  /* Home buttons only: the navy gradient of the hero (bg-(image:--navy-blue-gradient)). */
   --navy-blue-gradient: linear-gradient(
     135deg,
     #09234a 0%,
@@ -35,6 +33,8 @@
     #1641b7 80%,
     #3362e5 100%
   );
+
+  /* Color */
   --color-ink: #0b1526;
   --color-text: var(--color-ink);
   --color-text-body: #3d4757;
