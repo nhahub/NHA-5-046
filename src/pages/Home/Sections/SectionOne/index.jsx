@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import gaming from '../../../../../public/images/products/asus-tuf-f16-1.jpg';
@@ -11,26 +12,22 @@ import { CATEGORIES } from '../../../../constants/categories';
 import { categoryPath, PATHS } from '../../../../constants/routes';
 
 function SectionOne() {
+  const { t } = useTranslation('home');
   const CATEGORY_DETAILS = {
     gaming: {
       image: gaming,
-      description: 'RTX graphics, 144 Hz and up',
     },
     business: {
       image: business,
-      description: 'Durable builds, vPro options',
     },
     ultrabooks: {
       image: ultrabook,
-      description: 'Under 1.4 kg, all-day battery',
     },
     'two-in-one': {
       image: twoInOne,
-      description: 'Touch, pen and tablet mode',
     },
     'under-30000': {
       image: under30k,
-      description: 'Solid picks for study',
     },
   };
   const homeCategories = CATEGORIES.filter(({ key }) => key !== 'deals');
@@ -38,16 +35,17 @@ function SectionOne() {
     <section className="mx-[80px]">
       <div className="flex justify-between items-center">
         <div>
-          <Title title="Shop By Use" style="text-[30px] mt-[92px] mb-[19px]" />
+          <Title title={t('shopByUse.title')} style="text-[30px] mt-[92px] mb-[19px]" />
         </div>
         <div className="flex justify-center items-center gap-2">
-          <Link to={PATHS.PRODUCTS}>All Categories</Link>
+          <Link to={PATHS.PRODUCTS}>{t('shopByUse.all')}</Link>
           <img alt="" src={Arrow} />
         </div>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 border-t border-t-(--color-line-strong) border-b border-b-(--color-line-soft) ">
         {homeCategories.map(({ key }) => {
           const details = CATEGORY_DETAILS[key];
+          const name = t(`catalog:categories.${key}`);
           return (
             <Link
               key={key}
@@ -56,12 +54,12 @@ function SectionOne() {
             >
               {details?.image && (
                 <div>
-                  <img alt={key} src={details.image} className="h-28 w-full object-contain" />
+                  <img alt={name} src={details.image} className="h-28 w-full object-contain" />
                 </div>
               )}
               <div>
-                <h3 className="text-sm font-semibold text-(--color-ink) pb-1">{key}</h3>
-                <p>{details.description}</p>
+                <h3 className="text-sm font-semibold text-(--color-ink) pb-1">{name}</h3>
+                <p>{t(`shopByUse.descriptions.${key}`)}</p>
               </div>
             </Link>
           );

@@ -25,10 +25,10 @@ function SectionTwo() {
   const tabItems = useMemo(() => {
     const categoryTabs = CATEGORIES.filter((c) => FEATURED_KEYS.includes(c.key)).map((c) => ({
       id: c.key,
-      label: t(`featured.tabs.${c.key}`, c.key),
+      label: t(`catalog:categories.${c.key}`),
     }));
 
-    return [{ id: 'all', label: t('featured.tabs.all', 'All') }, ...categoryTabs];
+    return [{ id: 'all', label: t('featured.all') }, ...categoryTabs];
   }, [t]);
 
   useEffect(() => {
@@ -69,13 +69,13 @@ function SectionTwo() {
         <div></div>
       </div>
       <Tabs
-        label={t('featured.tabsLabel', 'Featured categories')}
+        label={t('featured.tabsLabel')}
         items={tabItems}
         value={activeTab}
         onChange={setActiveTab}
       >
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <Title title={t('featured.title', 'Featured this week')} style="text-[30px]" />
+          <Title title={t('featured.title')} style="text-[30px]" />
         </div>
 
         {loading && !products ? (
@@ -87,10 +87,7 @@ function SectionTwo() {
         ) : error ? (
           <ErrorState onRetry={() => setReload((count) => count + 1)} />
         ) : !products || products.length === 0 ? (
-          <EmptyState
-            title={t('featured.emptyTitle', 'No products found')}
-            text={t('featured.emptyText', 'Try switching to another tab.')}
-          />
+          <EmptyState title={t('featured.emptyTitle')} text={t('featured.emptyText')} />
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4">
             {products.map((product) => (

@@ -2,6 +2,64 @@
   "hero": {
     "eyebrow": "WORK TECH  /  LAPTOPS",
     "title": "Laptops, specified properly.",
-    "text": "Every listing shows the full spec sheet, a value score and the real monthly installment. Compare up to three side by side, or let the Finder narrow it down for you."
+    "text": "Every listing shows the full spec sheet, a value score and the real monthly installment. Compare up to three side by side, or let the Finder narrow it down for you.",
+    "browse": "Browse Laptops",
+    "finder": "Open Laptop Finder",
+    "imageAlt": "Lenovo LOQ laptop",
+    "stats": {
+      "months": "months, longest installment plan",
+      "compare": "laptops per comparison",
+      "delivery": "EGP free-delivery threshold"
+    }
+  },
+  "shopByUse": {
+    "title": "Shop By Use",
+    "all": "All Categories",
+    "descriptions": {
+      "gaming": "RTX graphics, 144 Hz and up",
+      "business": "Durable builds, vPro options",
+      "ultrabooks": "Under 1.4 kg, all-day battery",
+      "two-in-one": "Touch, pen and tablet mode",
+      "under-30000": "Solid picks for study"
+    }
+  },
+  "featured": {
+    "tabsLabel": "Featured categories",
+    "title": "Featured this week",
+    "all": "All",
+    "emptyTitle": "No products found",
+    "emptyText": "Try switching to another tab."
+  },
+  "howWeSell": {
+    "title": "How we sell laptops",
+    "specs": {
+      "eyebrow": "SPEC SHEET",
+      "title": "Full specs on every listing",
+      "text": "Processor model, RAM type, storage, panel and ports. No “high performance” without the numbers behind it."
+    },
+    "compare": {
+      "eyebrow": "COMPARE",
+      "title": "Three side by side",
+      "text": "Rows line up spec by spec, and the stronger value in each row is marked."
+    },
+    "installments": {
+      "eyebrow": "INSTALLMENTS",
+      "title": "The monthly figure, upfront",
+      "text": "Plans from 6 to 36 months, shown under every price before you reach checkout."
+    },
+    "delivery": {
+      "eyebrow": "DELIVERY",
+      "title": "Free over {{amount}}",
+      "text": "Tracked from the moment you order. Express next-day option in Cairo and Giza."
+    }
+  },
+  "brands": {
+    "label": "BRANDS WE STOCK"
+  },
+  "newsletter": {
+    "title": "Price drops, once a week",
+    "text": "One email on Thursdays. Unsubscribe from any email.",
+    "placeholder": "you@example.com",
+    "subscribe": "Subscribe"
   }
 }
