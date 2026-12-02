@@ -1,0 +1,342 @@
+/*
+ * WorkTech styles: Tailwind CSS with our design tokens.
+ * Source of truth: the WorkTech Design System (DESIGN_SYSTEM.md). Change a value there first, then here.
+ *
+ * Tailwind's own reset (preflight) is not loaded: the base layer below is our reset,
+ * so every element keeps exactly the defaults the design was built on.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* RTL: `rtl:` styles apply inside <html dir="rtl"> (Arabic). */
+@custom-variant rtl (&:where([dir='rtl'], [dir='rtl'] *));
+
+/* `static`: every token is always a CSS variable, so inline styles and SVGs can use var(--color-ink). */
+@theme static {
+  /* Only our tokens: Tailwind's default palette, sizes and breakpoints are removed. */
+  --color-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+
+  /* Breakpoints, mobile first: md = tablet, xl = desktop (Figma frames at 1440). */
+  --breakpoint-md: 834px;
+  --breakpoint-xl: 1200px;
+
+  /* Primary buttons: the navy gradient (bg-(image:--navy-blue-gradient)). */
+  --navy-blue-gradient: linear-gradient(
+    135deg,
+    #09234a 0%,
+    #103975 40%,
+    #203d8f 60%,
+    #1641b7 80%,
+    #3362e5 100%
+  );
+
+  /* Color */
+  --color-ink: #0b1526;
+  --color-text: var(--color-ink);
+  --color-text-body: #3d4757;
+  --color-text-muted: #556070;
+  --color-disabled: #9aa6b6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f6f7f9;
+  --color-surface-media: #f2f4f7;
+  --color-highlight: #f3f8fe;
+  --color-line: #e4e7ec;
+  --color-line-soft: #eef0f3;
+  --color-line-strong: #c9d1dc;
+  --color-star-off: #d6dbe3;
+  --color-toggle-off: #aeb7c4;
+  --color-blue: #0264cf;
+  --color-blue-hover: #0050af;
+  --color-ink-hover: #1f2b40;
+  --color-gold-hover: #e59c05;
+  --color-on-blue: #ffffff;
+  --color-red: #d1040b;
+  --color-sale: #c1030a;
+  --color-sale-50: #fdecec;
+  --color-gold: #f7a909;
+  --color-gold-soft: #f7c65c;
+  --color-gold-50: #fff4db;
+  --color-gold-ink: #6b4600;
+  --color-value: #8a5a00;
+  --color-success: #146c3a;
+  --color-success-50: #e7f4ec;
+  --color-neutral-50: var(--color-line-soft);
+  --color-sky: #32b5fd;
+  --color-navy: #0b3a75;
+  --color-on-ink: #c9d1dc;
+  --color-on-ink-strong: #dce3ec;
+  --color-on-ink-muted: #8d99ab;
+  --color-ink-line: #243041;
+  --color-ink-border: #3a4659;
+  --color-overlay: rgba(11, 21, 38, 0.48);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Font families */
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'IBM Plex Sans', Tahoma, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Type scale. text-<style> is the size, leading-<style> its line height,
+   * tracking-<style> its letter spacing; weight is font-normal / font-medium / font-semibold. */
+  --text-display: 60px;
+  --leading-display: 1.05;
+  --tracking-display: -0.03em;
+  --text-title-help: 48px;
+  --leading-title-help: 1.1;
+  --tracking-title-help: -0.03em;
+  --text-title-finder: 44px;
+  --leading-title-finder: 1.12;
+  --tracking-title-finder: -0.02em;
+  --text-title-page: 40px;
+  --leading-title-page: 1.15;
+  --tracking-title-page: -0.02em;
+  --text-title-account: 36px;
+  --leading-title-account: 1.15;
+  --tracking-title-account: -0.02em;
+  --text-title-product: 34px;
+  --leading-title-product: 1.15;
+  --tracking-title-product: -0.02em;
+  --text-promo: 40px;
+  --leading-promo: 1.1;
+  --tracking-promo: -0.02em;
+  --text-h2: 30px;
+  --leading-h2: 1.2;
+  --tracking-h2: -0.02em;
+  --text-h2-sm: 24px;
+  --leading-h2-sm: 1.25;
+  --tracking-h2-sm: -0.02em;
+  --text-h3: 20px;
+  --leading-h3: 1.3;
+  --text-card-title: 16px;
+  --leading-card-title: 1.3;
+  --text-lead: 17px;
+  --leading-lead: 1.6;
+  --text-body: 15px;
+  --leading-body: 1.6;
+  --text-ui: 14px;
+  --leading-ui: 1.5;
+  --text-small: 13px;
+  --leading-small: 1.5;
+  --text-caption: 12px;
+  --leading-caption: 1.5;
+  --text-mono-label: 12px;
+  --leading-mono-label: 1.5;
+  --text-mono-xs: 11px;
+  --leading-mono-xs: 1.4;
+  --text-stat: 26px;
+  --leading-stat: 1.2;
+  --text-code: 13px;
+  --leading-code: 1.5;
+  --text-price-xl: 32px;
+  --leading-price-xl: 1.15;
+  --tracking-price-xl: -0.01em;
+  --text-price-total: 26px;
+  --leading-price-total: 1.2;
+  --text-price: 19px;
+  --leading-price: 1.3;
+  --text-price-line: 17px;
+  --leading-price-line: 1.3;
+  --text-price-old: 12px;
+  --leading-price-old: 1.3;
+
+  /* Spacing: Tailwind's 4px step, so p-4 = 16px and gap-6 = 24px. */
+  --spacing: 4px;
+
+  /* Radius: 3 badges, 4 chips, 6 controls, 8 cards. */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+
+  /* Rings and the one overlay shadow (no drop shadows anywhere else). */
+  --shadow-selected: inset 0 0 0 1px #0b1526;
+  --shadow-tab: inset 0 -3px 0 #0b1526;
+  --shadow-nav: inset 0 -2px 0 #0b1526;
+  --shadow-side: inset 3px 0 0 #0b1526;
+  --shadow-value: inset 3px 0 0 #0264cf;
+  --shadow-overlay: 0 16px 40px rgba(11, 21, 38, 0.16);
+
+  /* Widths: max-w-page is the page column; checkout and Finder are narrow, Order success slim. */
+  --container-page: 1280px;
+  --container-narrow: 1180px;
+  --container-slim: 1080px;
+
+  /* Motion */
+  --animate-spin: spin 0.8s linear infinite;
+  --animate-shimmer: shimmer 1.4s infinite;
+
+  --animate-marquee: marquee 20s linear infinite;
+  --animate-dot-wave: dot-wave 0.9s infinite ease-in-out;
+  --animate-toast-in: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-toast-out: toast-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+  --animate-badge-pop: badge-pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Toast: rises in, and sinks out just before it is removed. */
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes toast-out {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+  }
+
+  /* Cart badge: pops each time the count changes. */
+  @keyframes badge-pop {
+    from {
+      transform: scale(0.6);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* Top bar: the promo text slides along without end. */
+  @keyframes marquee {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  /* Loading: three dots rise in turn. */
+  @keyframes dot-wave {
+    0%,
+    80%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.6;
+    }
+    40% {
+      transform: translateY(-6px);
+      opacity: 1;
+    }
+  }
+
+  /* Skeleton: a light band sweeps across the placeholder. */
+  @keyframes shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* Element defaults and accessibility helpers (our reset). */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text);
+    background: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  [dir='rtl'] body {
+    font-family: var(--font-arabic);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  ul[role='list'],
+  ol[role='list'] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: var(--color-blue);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-blue-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

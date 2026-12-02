@@ -3,10 +3,10 @@ import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 
-import { ToastProvider } from '@shared/components/ui';
+import ToastProvider from '../components/ui/ToastProvider';
 
 /**
- * Renders a component with a router and, when `reducer` is given, a Redux store.
+ * Renders a component with a router, the toasts and, when `reducer` is given, a Redux store.
  *   renderWithProviders(<CartPage />, { reducer: { cart: cartReducer }, route: '/cart' })
  */
 export function renderWithProviders(ui, { reducer, preloadedState, route = '/' } = {}) {
