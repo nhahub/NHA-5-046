@@ -50,12 +50,12 @@ function SectionOne() {
             >
               {details?.image && (
                 <div>
-                  <img alt="" src={details.image} className="h-28 w-full object-contain" />
+                  <img alt="" src={details.image} className="h-32 w-full object-contain" />
                 </div>
               )}
-              <div>
+              <div className="flex flex-col justify-between my-4">
                 <h3 className="text-ui font-semibold text-(--color-ink) pb-1">{name}</h3>
-                <p>{t(`shopByUse.descriptions.${key}`)}</p>
+                <p className="text-text-muted text-[13px]">{t(`shopByUse.descriptions.${key}`)}</p>
               </div>
             </Link>
           );
