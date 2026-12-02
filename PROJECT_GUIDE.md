@@ -106,7 +106,7 @@ Work_Tech/
 │   │   └── orders/         # order card, items, status badge, cancel
 │   ├── pages/              # one folder per page: Home, Products, Cart, Checkout …
 │   ├── redux/              # store, persistence, and the 4 slices
-│   ├── hooks/              # useForm, useCatalogFilters, useCheckout, useProductCardActions
+│   ├── hooks/              # useForm, useCatalogFilters, useCheckout, useProductCardActions, useAddToCart
 │   ├── utils/              # api.js, formatPrice, cartTotals, catalogParams, scoreLaptops …
 │   ├── constants/          # routes, business numbers, order statuses, categories
 │   ├── i18n/               # i18n.js + locales/en/*.json and locales/ar/*.json
@@ -442,7 +442,6 @@ Honest list of what is not done yet:
 - **Checkout is simulated.** "Place order" waits a second and shows Order success; it does not
   `POST /orders`, so a new order does not appear in My orders.
 - 6 of the 122 photos named in `db.json` are not in `public/images/` yet; a flat laptop drawing is shown instead.
-- Toasts (`ToastProvider`) exist in the UI kit but are not mounted yet.
 - Every browser tab is titled "WorkTech"; there is no favicon yet.
 - Compare, Checkout, Finder and Order success have style bugs that are listed and waiting for their owner.
 

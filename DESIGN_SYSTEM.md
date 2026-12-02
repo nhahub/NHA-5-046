@@ -308,13 +308,13 @@ never restyle their insides.
 
 ### Feedback
 
-| Component    | Props                                | Notes                                                              |
-| ------------ | ------------------------------------ | ------------------------------------------------------------------ |
-| `Skeleton`   | `width`, `height`, `radius`          | Grey shape with a light sweep, in the shape of the content.        |
-| `EmptyState` | `eyebrow`, `title`, `text`, `action` | Something loaded and is empty.                                     |
-| `ErrorState` | `title`, `text`, `onRetry`           | Something failed; "Try again" loads it again.                      |
-| `Toast`      | `title`, `tone`: success · error     | Short confirmation, through `useToast()`.                          |
-| `Loading`    | none                                 | "Loading" with three moving dots. Data views use Skeleton instead. |
+| Component    | Props                                | Notes                                                                                                                                                                           |
+| ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Skeleton`   | `width`, `height`, `radius`          | Grey shape with a light sweep, in the shape of the content.                                                                                                                     |
+| `EmptyState` | `eyebrow`, `title`, `text`, `action` | Something loaded and is empty.                                                                                                                                                  |
+| `ErrorState` | `title`, `text`, `onRetry`           | Something failed; "Try again" loads it again.                                                                                                                                   |
+| `Toast`      | `title`, `tone`: success · error     | Short confirmation, through `useToast()`: green check or red cross, rises in at the bottom (above the compare bar), 3.5 s. Adding to the cart uses it through `useAddToCart()`. |
+| `Loading`    | none                                 | "Loading" with three moving dots. Data views use Skeleton instead.                                                                                                              |
 
 ---
 

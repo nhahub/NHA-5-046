@@ -16,6 +16,16 @@ const LINK =
 const PROMO_COPIES = [0, 1, 2, 3, 4];
 const COUNT = 'font-mono text-caption text-text-muted';
 
+// Dark cart button, a little lighter on hover. relative: the badge sits on its corner.
+const CART =
+  'relative inline-flex h-11 items-center gap-2 rounded-md bg-ink px-3.5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-ink-hover hover:text-surface';
+// Gold count on the button's top-end corner, clear of the icon and the label.
+// The white ring cuts it out of the button edge.
+const BADGE =
+  'absolute -end-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1.25 font-mono text-caption leading-none font-bold text-ink ring-2 ring-surface motion-safe:animate-badge-pop';
+// The badge shows 99+ above this.
+const MAX_BADGE = 99;
+
 /**
  * Store header: promo bar, logo, main links and the cart.
  * Search, the category row and the mobile menu are added next (see the Header component of the Design System).
@@ -100,12 +110,17 @@ function Navbar() {
             </Link>
             <Link
               to={PATHS.CART}
-              className="inline-flex h-11 items-center gap-2 rounded-md bg-ink px-3.5 text-ui font-medium text-surface hover:text-surface"
+              className={CART}
               aria-label={t('nav.cartWithCount', { count: cartCount })}
             >
               <Icon name="cart" size={18} strokeWidth={1.8} />
               <span className="hidden md:inline-flex">{t('nav.cart')}</span>
-              <span className={COUNT}>{cartCount}</span>
+              {cartCount > 0 && (
+                // A new key replays the pop each time the count changes.
+                <span key={cartCount} className={BADGE} aria-hidden="true">
+                  {cartCount > MAX_BADGE ? `${MAX_BADGE}+` : cartCount}
+                </span>
+              )}
             </Link>
           </nav>
         </Container>

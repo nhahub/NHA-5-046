@@ -1,3 +1,4 @@
+import { cartItemKey } from './cartTotals';
 import { priceWithOptions, resolveSelection } from './pricing';
 import { MAX_QTY_PER_ITEM } from '../constants/commerce';
 
@@ -30,4 +31,10 @@ export function toCartItem(
     quantity,
     stock: product.stock,
   };
+}
+
+/** True when the cart already holds the most units allowed of this line (BR-03). */
+export function isAtQuantityLimit(items, item) {
+  const line = items.find((entry) => entry.key === cartItemKey(item.productId, item.options));
+  return Boolean(line) && line.quantity >= quantityLimit(item.stock);
 }
