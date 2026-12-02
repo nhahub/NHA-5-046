@@ -30,6 +30,54 @@
     "emptyTitle": "No products found",
     "emptyText": "Try switching to another tab."
   },
+  "finder": {
+    "eyebrow": "LAPTOP FINDER",
+    "title": "Four questions.\nA short list that fits.",
+    "text": "Tell us what you do, what you can spend and how often you carry it. We rank laptops against those answers and show why each one made the list.",
+    "start": "Start the Finder",
+    "step": "QUESTION {{step}} / {{total}}",
+    "topic": "USAGE",
+    "question": "What will you mostly use it for?",
+    "uses": {
+      "study": {
+        "name": "Study",
+        "text": "Light, long battery"
+      },
+      "office": {
+        "name": "Office work",
+        "text": "Keyboard, webcam, build"
+      },
+      "gaming": {
+        "name": "Gaming",
+        "text": "Dedicated GPU, high refresh"
+      },
+      "design": {
+        "name": "Design & video",
+        "text": "Color-accurate panel"
+      },
+      "programming": {
+        "name": "Programming",
+        "text": "16GB+ RAM, fast SSD"
+      },
+      "everything": {
+        "name": "A bit of everything",
+        "text": "Balanced all-rounder"
+      }
+    }
+  },
+  "gamingWeek": {
+    "eyebrow": "GAMING WEEK",
+    "title": "Up to 20% off selected RTX laptops",
+    "days": "DAYS",
+    "hours": "HRS",
+    "minutes": "MIN",
+    "cta": "See the deals"
+  },
+  "deals": {
+    "label": "Gaming week deals",
+    "emptyTitle": "No deals right now",
+    "emptyText": "Check back soon for new offers."
+  },
   "howWeSell": {
     "title": "How we sell laptops",
     "specs": {

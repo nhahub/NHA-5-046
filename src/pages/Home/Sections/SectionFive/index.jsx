@@ -2,13 +2,20 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ProductCard from '../../../../components/products/ProductCard';
+import Container from '../../../../components/ui/Container';
 import EmptyState from '../../../../components/ui/EmptyState';
 import ErrorState from '../../../../components/ui/ErrorState';
 import Skeleton from '../../../../components/ui/Skeleton';
+import { findCategory } from '../../../../constants/categories';
 import { useProductCardActions } from '../../../../hooks/useProductCardActions';
 import api from '../../../../utils/api';
+
+const LIMIT = 4;
+// Gaming laptops on sale: the gaming and deals categories together.
+const DEAL_PARAMS = { ...findCategory('gaming').params, ...findCategory('deals').params };
+
+/** The Gaming week deals under the banner of SectionFour. */
 function SectionFive() {
-  const LIMIT = 4;
   const { t } = useTranslation('home');
   const [products, setProducts] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -24,17 +31,12 @@ function SectionFive() {
       setError(false);
 
       try {
-        const response = await api.get('/products');
+        const response = await api.get('/products', {
+          params: { ...DEAL_PARAMS, _limit: LIMIT },
+        });
 
         if (ignore) return;
-
-        const deals = Array.isArray(response.data)
-          ? response.data.filter(
-              (product) => product.oldPrice && Number(product.oldPrice) > Number(product.price),
-            )
-          : [];
-
-        setProducts(deals.slice(0, LIMIT));
+        setProducts(Array.isArray(response.data) ? response.data.slice(0, LIMIT) : []);
       } catch {
         if (!ignore) setError(true);
       } finally {
@@ -48,25 +50,21 @@ function SectionFive() {
       ignore = true;
     };
   }, [reload]);
-  return (
-    <section className="mx-20 mb-20">
-      <div className="mb-6"></div>
 
+  return (
+    <Container as="section" className="mt-4 mb-[72px]" aria-label={t('deals.label')}>
       {loading && !products ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: LIMIT }).map((_, idx) => (
-            <Skeleton key={idx} className="h-[420px] w-full rounded-lg" />
+            <Skeleton key={idx} height={420} radius="var(--radius-lg)" />
           ))}
         </div>
       ) : error ? (
         <ErrorState onRetry={() => setReload((count) => count + 1)} />
       ) : !products || products.length === 0 ? (
-        <EmptyState
-          title={t('deals.emptyTitle', 'No deals available')}
-          text={t('deals.emptyText', 'Check back later for special offers.')}
-        />
+        <EmptyState title={t('deals.emptyTitle')} text={t('deals.emptyText')} />
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {products.map((product) => (
             <ProductCard
               key={product.id}
@@ -77,7 +75,7 @@ function SectionFive() {
           ))}
         </div>
       )}
-    </section>
+    </Container>
   );
 }
 
