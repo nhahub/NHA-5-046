@@ -14,6 +14,13 @@ import ProductImage from '../ui/ProductImage';
 import Rating from '../ui/Rating';
 import ValueScore from '../ui/ValueScore';
 
+/**
+ * The laptop tile of every product grid (Home, Products, Search, Wishlist, 404).
+ * It only shows data and reports clicks: the caller connects cart, wishlist and compare.
+ *
+ * variant: catalog (default, with the rating row) | home (bigger, no rating row)
+ * tag: optional { label, tone } badge when there is no discount; defaults to the product's first tag
+ */
 function ProductCard({
   product,
   variant = 'catalog',

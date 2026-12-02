@@ -15,7 +15,7 @@ function CancelOrder({ order, onCancelled }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
 
-  if (!CANCELLABLE_STATUSES.includes(order.status)) return null;
+  if (!CANCELLABLE_STATUSES.includes(order?.status)) return null;
 
   const cancelOrder = async () => {
     setLoading(true);

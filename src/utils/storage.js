@@ -1,3 +1,4 @@
+// Safe localStorage access: private mode, full storage or bad JSON never break the app.
 const PREFIX = 'worktech:';
 
 export function loadState(key, fallback) {

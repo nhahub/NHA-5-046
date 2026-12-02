@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -14,7 +14,7 @@ import IconButton from '../ui/IconButton';
 const CLEAR =
   'border-surface/24! bg-transparent! text-surface! hover:bg-surface-subtle! hover:text-ink!';
 const COMPARE =
-  'border-gold! bg-gold! font-semibold text-ink! hover:bg-blue-hover! hover:text-on-blue! disabled:border-transparent! disabled:bg-disabled! disabled:text-surface!';
+  'border-gold! bg-gold! bg-none! font-semibold text-ink! hover:bg-blue-hover! hover:text-on-blue! disabled:border-transparent! disabled:bg-disabled! disabled:text-surface!';
 
 /** Fixed bar at the bottom while laptops are picked for Compare: their names, Clear and Compare now. */
 function CompareBar() {
@@ -24,6 +24,23 @@ function CompareBar() {
   // A text key, so the names load again only when the picked ids change.
   const idsKey = ids.join(',');
   const [products, setProducts] = useState([]);
+  const barRef = useRef(null);
+  const isOpen = ids.length > 0;
+
+  // Tell the toasts how tall the bar is (--compare-bar-height), so they appear above it.
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar || typeof ResizeObserver === 'undefined') return undefined;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() =>
+      root.style.setProperty('--compare-bar-height', `${bar.offsetHeight}px`),
+    );
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--compare-bar-height');
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     // json-server returns every product for an empty id list, so nothing is loaded then.
@@ -45,7 +62,7 @@ function CompareBar() {
     };
   }, [idsKey]);
 
-  if (ids.length === 0) return null;
+  if (!isOpen) return null;
 
   const productMap = new Map(products.map((item) => [item.id, item]));
   const selected = ids.map((id) => productMap.get(id) ?? { id, name: id });
@@ -53,6 +70,7 @@ function CompareBar() {
 
   return (
     <aside
+      ref={barRef}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-ink py-3 text-surface"
       aria-label={t('compareBar.ariaLabel', { count: ids.length, max: MAX_COMPARE_ITEMS })}
     >

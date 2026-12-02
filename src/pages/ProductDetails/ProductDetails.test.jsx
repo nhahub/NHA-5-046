@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ProductDetails from './ProductDetails';
+import ToastProvider from '../../components/ui/ToastProvider';
 import cartReducer, { selectCartItems } from '../../redux/cartSlice';
 import compareReducer from '../../redux/compareSlice';
 import wishlistReducer from '../../redux/wishlistSlice';
@@ -117,18 +118,20 @@ async function renderProductRoute(initialEntry = '/products/asus-zenbook-14') {
   render(
     <Provider store={store}>
       <MemoryRouter initialEntries={[initialEntry]}>
-        <Routes>
-          <Route
-            path="/products/:id"
-            element={
-              <>
-                <ProductDetails />
-                <LocationProbe />
-              </>
-            }
-          />
-          <Route path="/checkout" element={<LocationProbe />} />
-        </Routes>
+        <ToastProvider>
+          <Routes>
+            <Route
+              path="/products/:id"
+              element={
+                <>
+                  <ProductDetails />
+                  <LocationProbe />
+                </>
+              }
+            />
+            <Route path="/checkout" element={<LocationProbe />} />
+          </Routes>
+        </ToastProvider>
       </MemoryRouter>
     </Provider>,
   );

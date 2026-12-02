@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-md border font-semibold leading-none whitespace-nowrap no-underline cursor-pointer transition-[background-color,border-color,color] duration-150';
+  'inline-flex items-center justify-center gap-2 rounded-md border font-semibold leading-none whitespace-nowrap no-underline cursor-pointer transition-[background-color,border-color,color,filter] duration-150';
 
 const SIZES = {
   sm: 'h-10 px-3.5 text-small',
@@ -18,8 +18,13 @@ const ARIA_DISABLED =
 const DISABLED_LIGHT =
   'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-disabled';
 
+// Primary is the navy gradient (Asmaa's Home button). It is a background image: it starts under
+// the border (or its far edge repeats there), and the disabled grey must also remove it.
+const PRIMARY = `border-transparent bg-(image:--navy-blue-gradient) bg-origin-border text-on-blue hover:brightness-120 hover:text-on-blue disabled:bg-none disabled:brightness-100 aria-disabled:bg-none aria-disabled:brightness-100 ${DISABLED}`;
+
+// Each variant sets its own border colour: two colour classes on one element would clash.
 const VARIANTS = {
-  primary: `border-transparent bg-(image:--navy-blue-gradient) text-on-blue  hover:brightness-120 hover:shadow-md hover:scale-100.9 transition duration-200 ease-out hover:text-on-blue ${DISABLED}`,
+  primary: PRIMARY,
   dark: `border-transparent bg-ink text-surface hover:bg-ink-hover hover:text-surface ${DISABLED}`,
   outline: `border-ink bg-surface text-ink hover:bg-surface-subtle hover:text-ink ${DISABLED_LIGHT}`,
   quiet: `border-line-strong bg-surface text-ink hover:border-ink hover:text-ink ${DISABLED_LIGHT}`,
@@ -29,10 +34,18 @@ const VARIANTS = {
   danger: `border-transparent h-auto min-h-8 p-0 bg-transparent text-small text-sale ${DISABLED}`,
 };
 
+// Text-only variants set their own height, padding and size.
 const TEXT_ONLY = ['link', 'danger'];
 
+// These have no hover colour of their own, so as links they take the store link hover.
 const LINK_HOVER = ['inverse', 'link', 'danger'];
 
+/**
+ * The store's button. Pass `to` to render a router link styled as a button (navigation),
+ * otherwise it is a <button> (an action).
+ * variant: primary | dark | outline | quiet | gold | inverse | link | danger
+ * size: sm (40) | md (44) | lg (48) | xl (52)
+ */
 function Button({
   variant = 'primary',
   size = 'md',
