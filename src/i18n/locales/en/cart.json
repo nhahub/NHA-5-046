@@ -54,5 +54,9 @@
       "hub": "Hub",
       "charger": "Charger"
     }
+  },
+  "toast": {
+    "added": "Added to cart successfully",
+    "limit": "You already have the most units allowed of this item."
   }
 }

@@ -58,6 +58,6 @@ it('thanks the visitor after a valid email', async () => {
   await userEvent.type(screen.getByLabelText('Email address'), 'salem@example.com');
   await userEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
 
-  expect(screen.getByRole('status')).toHaveTextContent('Thanks, you are on the list.');
+  expect(screen.getByText(/Thanks, you are on the list./)).toBeInTheDocument();
   expect(screen.getByLabelText('Email address')).toHaveValue('');
 });

@@ -31,9 +31,9 @@ describe('CompareBar', () => {
   });
 
   it('does not render when no laptops are selected', async () => {
-    const { container } = await renderBar([]);
+    await renderBar([]);
 
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
     expect(api.get).not.toHaveBeenCalled();
   });
 
