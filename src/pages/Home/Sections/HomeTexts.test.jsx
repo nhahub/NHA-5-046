@@ -4,8 +4,10 @@ import { afterEach, expect, it } from 'vitest';
 
 import HeroSection from './HeroSection';
 import SectionEight from './SectionEight';
+import SectionFour from './SectionFour';
 import SectionOne from './SectionOne';
 import SectionSix from './SectionSix';
+import SectionThree from './SectionThree';
 import i18n from '../../../i18n/i18n';
 import { renderWithProviders } from '../../../test/renderWithProviders';
 
@@ -50,6 +52,44 @@ it('has the page h1 and two links, not buttons inside links', () => {
     '/finder',
   );
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+it('opens the Finder from the teaser, from its link and from every answer', () => {
+  renderWithProviders(<SectionThree />);
+
+  expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Four questions.');
+  expect(screen.getByRole('link', { name: /Start the Finder/ })).toHaveAttribute('href', '/finder');
+  const answers = screen.getAllByRole('listitem');
+  expect(answers).toHaveLength(6);
+  expect(screen.getByRole('link', { name: /Design & video/ })).toHaveAttribute('href', '/finder');
+  expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+it('shows the Finder teaser in Arabic with Arabic numerals', async () => {
+  await i18n.changeLanguage('ar');
+  renderWithProviders(<SectionThree />);
+
+  expect(screen.getByText('السؤال ١ / ٤')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /ابدأ مساعد الاختيار/ })).toBeInTheDocument();
+});
+
+it('links the Gaming week banner to the deals and shows the time left', async () => {
+  const { unmount } = renderWithProviders(<SectionFour />);
+  expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
+    'Up to 20% off selected RTX laptops',
+  );
+  expect(screen.getByText('02')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /See the deals/ })).toHaveAttribute(
+    'href',
+    '/products?category=deals',
+  );
+  expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  unmount();
+
+  await i18n.changeLanguage('ar');
+  renderWithProviders(<SectionFour />);
+  expect(screen.getByText('٠٢')).toBeInTheDocument();
+  expect(screen.getByText('يوم')).toBeInTheDocument();
 });
 
 it('thanks the visitor after a valid email', async () => {
