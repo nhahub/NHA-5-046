@@ -1,52 +1,144 @@
 {
-  "breadcrumb": {
-    "home": "Home",
-    "cart": "Cart",
-    "checkout": "Checkout"
-  },
   "title": "Checkout",
   "empty": {
     "title": "Your cart is empty",
     "description": "Add products to your cart before checkout.",
     "button": "Browse products"
   },
-  "shipping": {
-    "title": "Shipping information",
-    "fullName": "Full name",
-    "phone": "Mobile number",
-    "city": "City",
-    "selectCity": "Select your city",
-    "address": "Full address",
-    "valid": "Shipping information is valid."
+  "steps": {
+    "shipping": "Shipping",
+    "payment": "Payment",
+    "review": "Review"
   },
-  "cities": {
+  "sections": {
+    "contact": "01 / Contact",
+    "address": "02 / Delivery address",
+    "delivery": "03 / Delivery method",
+    "payment": "01 / Payment method",
+    "deliverTo": "01 / Deliver to",
+    "deliveryReview": "02 / Delivery",
+    "paymentReview": "03 / Payment"
+  },
+  "fields": {
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "phone": "Mobile number",
+    "phonePlaceholder": "01X XXXX XXXX",
+    "fullName": "Full name",
+    "governorate": "Governorate",
+    "area": "City / area",
+    "areaPlaceholder": "e.g. Nasr City",
+    "street": "Street",
+    "building": "Building no.",
+    "floor": "Floor / apartment",
+    "landmark": "Nearest landmark",
+    "optional": "(optional)"
+  },
+  "governorates": {
     "cairo": "Cairo",
     "giza": "Giza",
     "alexandria": "Alexandria",
-    "other": "Other"
+    "qalyubia": "Qalyubia",
+    "sharqia": "Sharqia",
+    "dakahlia": "Dakahlia",
+    "gharbia": "Gharbia",
+    "monufia": "Monufia",
+    "beheira": "Beheira",
+    "kafrElSheikh": "Kafr El Sheikh",
+    "damietta": "Damietta",
+    "portSaid": "Port Said",
+    "ismailia": "Ismailia",
+    "suez": "Suez",
+    "northSinai": "North Sinai",
+    "southSinai": "South Sinai",
+    "redSea": "Red Sea",
+    "matrouh": "Matrouh",
+    "faiyum": "Faiyum",
+    "beniSuef": "Beni Suef",
+    "minya": "Minya",
+    "asyut": "Asyut",
+    "newValley": "New Valley",
+    "sohag": "Sohag",
+    "qena": "Qena",
+    "luxor": "Luxor",
+    "aswan": "Aswan"
   },
   "delivery": {
-    "title": "Delivery method",
     "standard": "Standard delivery",
-    "express": "Express delivery",
-    "unavailable": "Available only in Cairo and Giza"
+    "standardNote": "2–4 working days · by {{date}}",
+    "standardTime": "2–4 working days",
+    "express": "Express",
+    "expressNote": "Next day in Cairo & Giza · {{date}}",
+    "expressTime": "next day",
+    "free": "FREE"
   },
   "payment": {
-    "title": "Payment method",
-    "card": "Credit / Debit Card",
-    "cash": "Cash on Delivery",
-    "cashUnavailable": "Cash on delivery not available for orders over 50,000 EGP"
+    "card": "Credit or debit card",
+    "cardNote": "Visa, Mastercard, Meeza",
+    "cardTag": "Card",
+    "installments": "Installments",
+    "installmentsNote": "6 to 36 months through our partner, approval at delivery",
+    "installmentsTag": "6–36 mo",
+    "cod": "Cash on delivery",
+    "codNote": "Orders under {{limit}} only",
+    "codUnavailable": "Not available for orders of {{limit}} or more",
+    "codTag": "COD",
+    "cardName": "Name on card",
+    "cardNumber": "Card number",
+    "cardNumberPlaceholder": "1234 5678 9012 3456",
+    "expiry": "Expiry",
+    "expiryPlaceholder": "MM / YY",
+    "cvv": "CVV",
+    "cvvPlaceholder": "3 digits",
+    "demoNote": "Demo store: no real payment is taken and card numbers are not saved."
   },
-  "summary": {
-    "title": "Order summary",
+  "review": {
+    "card": "Card ending {{last4}}",
+    "installments": "Installments, {{months}} months · {{monthly}} a month",
+    "agree": "I agree to the shipping, returns and warranty policies",
+    "placeOrder": "Place order · {{total}}",
+    "cancelNote": "You can cancel while the order is Placed."
+  },
+  "address": {
+    "line": "{{street}}, Building {{building}}, {{floor}}",
+    "landmark": "near {{landmark}}",
+    "city": "{{area}}, {{governorate}}",
+    "separator": ", "
+  },
+  "actions": {
+    "toPayment": "Continue to payment",
+    "toReview": "Continue to review",
+    "backToShipping": "← Back to shipping",
+    "edit": "Edit",
+    "editCart": "Edit cart"
+  },
+  "order": {
+    "title": "Your order",
+    "warranty": "+ {{label}} warranty",
+    "quantity": "× {{count}}",
     "subtotal": "Subtotal",
-    "warranty": "Extended warranty",
-    "shipping": "Shipping",
-    "discount": "Discount",
+    "promo": "Promo {{code}}",
+    "delivery": "Delivery",
     "total": "Total"
   },
-  "continue": "Continue",
-  "placeOrder": "Place Order",
-  "processing": "Processing...",
-  "success": "Order placed successfully!"
+  "errors": {
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "Enter a valid email, like name@example.com.",
+    "phoneRequired": "Enter your mobile number.",
+    "phoneInvalid": "Enter an Egyptian mobile number: 11 digits starting with 01.",
+    "fullNameRequired": "Enter the name of the person receiving the order.",
+    "fullNameLength": "The name must be 3 to 60 characters.",
+    "governorateRequired": "Choose a governorate.",
+    "areaRequired": "Enter the city or area.",
+    "streetRequired": "Enter the street.",
+    "buildingRequired": "Enter the building number.",
+    "floorRequired": "Enter the floor or apartment.",
+    "cardNameRequired": "Enter the name on the card.",
+    "cardNumberInvalid": "Enter the 16 digits of the card.",
+    "expiryInvalid": "Enter the expiry as MM / YY.",
+    "expiryPast": "This card has expired.",
+    "cvvInvalid": "Enter the 3 digits on the back of the card.",
+    "agree": "Accept the policies to place the order.",
+    "placeOrder": "We could not place your order. Check your connection and try again."
+  }
 }

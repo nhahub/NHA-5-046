@@ -1,52 +1,144 @@
 {
-  "breadcrumb": {
-    "home": "الرئيسية",
-    "cart": "السلة",
-    "checkout": "إتمام الطلب"
-  },
   "title": "إتمام الطلب",
   "empty": {
     "title": "سلتك فارغة",
     "description": "أضف منتجات إلى سلتك قبل إتمام الطلب.",
     "button": "تصفح المنتجات"
   },
-  "shipping": {
-    "title": "بيانات الشحن",
-    "fullName": "الاسم بالكامل",
-    "phone": "رقم الموبايل",
-    "city": "المحافظة",
-    "selectCity": "اختر المحافظة",
-    "address": "العنوان بالتفصيل",
-    "valid": "بيانات الشحن صحيحة."
+  "steps": {
+    "shipping": "الشحن",
+    "payment": "الدفع",
+    "review": "المراجعة"
   },
-  "cities": {
+  "sections": {
+    "contact": "01 / بيانات التواصل",
+    "address": "02 / عنوان التوصيل",
+    "delivery": "03 / طريقة التوصيل",
+    "payment": "01 / طريقة الدفع",
+    "deliverTo": "01 / التوصيل إلى",
+    "deliveryReview": "02 / التوصيل",
+    "paymentReview": "03 / الدفع"
+  },
+  "fields": {
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "you@example.com",
+    "phone": "رقم الموبايل",
+    "phonePlaceholder": "01X XXXX XXXX",
+    "fullName": "الاسم بالكامل",
+    "governorate": "المحافظة",
+    "area": "المدينة / المنطقة",
+    "areaPlaceholder": "مثال: مدينة نصر",
+    "street": "الشارع",
+    "building": "رقم العقار",
+    "floor": "الدور / الشقة",
+    "landmark": "أقرب علامة مميزة",
+    "optional": "(اختياري)"
+  },
+  "governorates": {
     "cairo": "القاهرة",
     "giza": "الجيزة",
     "alexandria": "الإسكندرية",
-    "other": "محافظة أخرى"
+    "qalyubia": "القليوبية",
+    "sharqia": "الشرقية",
+    "dakahlia": "الدقهلية",
+    "gharbia": "الغربية",
+    "monufia": "المنوفية",
+    "beheira": "البحيرة",
+    "kafrElSheikh": "كفر الشيخ",
+    "damietta": "دمياط",
+    "portSaid": "بورسعيد",
+    "ismailia": "الإسماعيلية",
+    "suez": "السويس",
+    "northSinai": "شمال سيناء",
+    "southSinai": "جنوب سيناء",
+    "redSea": "البحر الأحمر",
+    "matrouh": "مطروح",
+    "faiyum": "الفيوم",
+    "beniSuef": "بني سويف",
+    "minya": "المنيا",
+    "asyut": "أسيوط",
+    "newValley": "الوادي الجديد",
+    "sohag": "سوهاج",
+    "qena": "قنا",
+    "luxor": "الأقصر",
+    "aswan": "أسوان"
   },
   "delivery": {
-    "title": "طريقة التوصيل",
     "standard": "التوصيل العادي",
+    "standardNote": "من 2 إلى 4 أيام عمل · قبل {{date}}",
+    "standardTime": "من 2 إلى 4 أيام عمل",
     "express": "التوصيل السريع",
-    "unavailable": "متاح فقط في القاهرة والجيزة"
+    "expressNote": "في اليوم التالي في القاهرة والجيزة · {{date}}",
+    "expressTime": "في اليوم التالي",
+    "free": "مجاني"
   },
   "payment": {
-    "title": "طريقة الدفع",
-    "card": "بطاقة ائتمان / خصم",
-    "cash": "الدفع عند الاستلام",
-    "cashUnavailable": "الدفع عند الاستلام غير متاح للطلبات أكثر من 50,000 جنيه"
+    "card": "بطاقة ائتمان أو خصم",
+    "cardNote": "فيزا، ماستركارد، ميزة",
+    "cardTag": "بطاقة",
+    "installments": "التقسيط",
+    "installmentsNote": "من 6 إلى 36 شهرًا عن طريق شريكنا، والموافقة عند الاستلام",
+    "installmentsTag": "6–36 شهرًا",
+    "cod": "الدفع عند الاستلام",
+    "codNote": "للطلبات الأقل من {{limit}} فقط",
+    "codUnavailable": "غير متاح للطلبات من {{limit}} فأكثر",
+    "codTag": "عند الاستلام",
+    "cardName": "الاسم على البطاقة",
+    "cardNumber": "رقم البطاقة",
+    "cardNumberPlaceholder": "1234 5678 9012 3456",
+    "expiry": "تاريخ الانتهاء",
+    "expiryPlaceholder": "MM / YY",
+    "cvv": "رمز الأمان",
+    "cvvPlaceholder": "3 أرقام",
+    "demoNote": "متجر تجريبي: لا يتم تحصيل أي مبلغ ولا يتم حفظ أرقام البطاقات."
   },
-  "summary": {
-    "title": "ملخص الطلب",
-    "subtotal": "إجمالي المنتجات",
-    "warranty": "الضمان الإضافي",
-    "shipping": "الشحن",
-    "discount": "الخصم",
+  "review": {
+    "card": "بطاقة تنتهي بـ {{last4}}",
+    "installments": "تقسيط على {{months}} شهرًا · {{monthly}} شهريًا",
+    "agree": "أوافق على سياسات الشحن والاسترجاع والضمان",
+    "placeOrder": "تأكيد الطلب · {{total}}",
+    "cancelNote": "يمكنك إلغاء الطلب ما دامت حالته «تم الطلب»."
+  },
+  "address": {
+    "line": "{{street}}، عقار {{building}}، {{floor}}",
+    "landmark": "بالقرب من {{landmark}}",
+    "city": "{{area}}، {{governorate}}",
+    "separator": "، "
+  },
+  "actions": {
+    "toPayment": "المتابعة إلى الدفع",
+    "toReview": "المتابعة إلى المراجعة",
+    "backToShipping": "→ العودة إلى الشحن",
+    "edit": "تعديل",
+    "editCart": "تعديل السلة"
+  },
+  "order": {
+    "title": "طلبك",
+    "warranty": "+ ضمان {{label}}",
+    "quantity": "× {{count}}",
+    "subtotal": "المجموع الفرعي",
+    "promo": "كود الخصم {{code}}",
+    "delivery": "التوصيل",
     "total": "الإجمالي"
   },
-  "continue": "متابعة",
-  "placeOrder": "تأكيد الطلب",
-  "processing": "جاري المعالجة...",
-  "success": "تم تقديم الطلب بنجاح!"
+  "errors": {
+    "emailRequired": "أدخل بريدك الإلكتروني.",
+    "emailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا، مثل name@example.com.",
+    "phoneRequired": "أدخل رقم الموبايل.",
+    "phoneInvalid": "أدخل رقم موبايل مصريًا: 11 رقمًا يبدأ بـ 01.",
+    "fullNameRequired": "أدخل اسم مستلم الطلب.",
+    "fullNameLength": "يجب أن يكون الاسم من 3 إلى 60 حرفًا.",
+    "governorateRequired": "اختر المحافظة.",
+    "areaRequired": "أدخل المدينة أو المنطقة.",
+    "streetRequired": "أدخل الشارع.",
+    "buildingRequired": "أدخل رقم العقار.",
+    "floorRequired": "أدخل الدور أو الشقة.",
+    "cardNameRequired": "أدخل الاسم المكتوب على البطاقة.",
+    "cardNumberInvalid": "أدخل أرقام البطاقة الستة عشر.",
+    "expiryInvalid": "أدخل تاريخ الانتهاء بالشكل MM / YY.",
+    "expiryPast": "انتهت صلاحية هذه البطاقة.",
+    "cvvInvalid": "أدخل الأرقام الثلاثة على ظهر البطاقة.",
+    "agree": "وافق على السياسات لتأكيد الطلب.",
+    "placeOrder": "تعذر تأكيد طلبك. تحقق من الاتصال وحاول مرة أخرى."
+  }
 }

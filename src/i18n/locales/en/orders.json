@@ -32,7 +32,8 @@
   "payment": {
     "label": "Payment",
     "card": "Card",
-    "cod": "Cash on delivery"
+    "cod": "Cash on delivery",
+    "installments": "Installments"
   },
   "cancel": {
     "action": "Cancel order",

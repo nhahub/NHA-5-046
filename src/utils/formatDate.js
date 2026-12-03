@@ -8,3 +8,12 @@ export function formatDate(isoDate, lang = 'en') {
     year: 'numeric',
   }).format(new Date(isoDate));
 }
+
+/** formatDay(date) → "Thu 22 Oct" · in Arabic → "الخميس ٢٢ أكتوبر" (delivery estimates) */
+export function formatDay(date, lang = 'en') {
+  return new Intl.DateTimeFormat(LOCALES[lang] ?? LOCALES.en, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).format(new Date(date));
+}
