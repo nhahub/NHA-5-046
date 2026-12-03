@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import CompareTable from '../../components/compare/CompareTable';
+import { specsLine } from '../../components/products/specsLine';
 import Button from '../../components/ui/Button';
 import Container from '../../components/ui/Container';
 import EmptyState from '../../components/ui/EmptyState';
@@ -81,7 +82,7 @@ function Compare() {
         groups={groups}
         differencesOnly={differencesOnly}
         onRemove={(id) => dispatch(removeFromCompare(id))}
-        onAdd={(product) => addToCart(toCartItem(product))}
+        onAdd={(product) => addToCart(toCartItem(product, { specsLine: specsLine(product.specs) }))}
       />
     );
   }
