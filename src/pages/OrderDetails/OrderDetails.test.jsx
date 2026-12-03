@@ -96,7 +96,7 @@ it('cancels a placed order after it asks', async () => {
   expect(screen.queryByRole('button', { name: 'Cancel order' })).not.toBeInTheDocument();
 });
 
-it.each(['processing', 'shipped', 'delivered', 'cancelled'])(
+it.each(['processing', 'shipped', 'delivered', 'cancelled', 'unknown'])(
   'cannot cancel a %s order',
   async (status) => {
     await renderOrder({ ...placed, status });

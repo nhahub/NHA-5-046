@@ -1,76 +1,83 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import heroLaptop from '../../../../../public/images/products/heroLaptop.png';
 import Arrow from '../../../../assets/Arrow.svg';
 import Buttons from '../../../../components/ui/Buttons';
+import Container from '../../../../components/ui/Container';
 import Title from '../../../../components/ui/Title';
+import {
+  FREE_SHIPPING_THRESHOLD,
+  INSTALLMENT_PLANS,
+  MAX_COMPARE_ITEMS,
+} from '../../../../constants/commerce';
 import { PATHS } from '../../../../constants/routes';
+import { formatNumber } from '../../../../utils/formatPrice';
+
+const FINDER_LINK =
+  'flex h-15 w-50 cursor-pointer items-center justify-center gap-2 rounded-lg border border-(--color-ink) bg-surface text-[16px] font-semibold whitespace-nowrap text-ink transition duration-500 ease-in-out hover:bg-(--color-ink) hover:text-(--color-surface)';
+
+const STAT_NUMBER = 'text-[26px] leading-[1.2] font-semibold text-(--color-ink)';
+const STAT_LABEL = 'font-sans text-[13px] text-(--color-text-muted)';
 
 function Hero() {
+  const { t, i18n } = useTranslation('home');
+  const lang = i18n.language;
+
   return (
     <section>
-      <div className="flex flex-col lg:flex-row-reverse items-center gap-6 mx-20  my-14.25">
-        <div className="flex justify-center items-center flex-1 min-w-0 w-[635px] h-[528px] bg-[#f3f5f851] border-t-16 border-l-16 border-r border-b rounded border-[#e8ecf27c]">
-          <img src={heroLaptop} alt="ASUS Laptop" className="" />
-        </div>
-        <div className="flex-1 min-w-0">
+      <Container className="my-[57px] flex flex-col gap-6 xl:flex-row xl:items-center">
+        <div className="min-w-0 flex-1">
           <div>
-            <h1 className="text-on-ink-muted text-[12px] font-arabic whitespace-pre">{`WORK TECH  /  LAPTOPS`}</h1>
+            <p className="text-[12px] whitespace-pre text-(--color-text-muted)">
+              {t('hero.eyebrow')}
+            </p>
           </div>
           <div>
             <Title
-              title="Laptops, specified properly."
-              style="text-[60px] leading-[1.08] my-[23px]"
+              as="h1"
+              title={t('hero.title')}
+              style="text-title-page md:text-display leading-[1.08] my-[23px]"
             />
-            <p className="text-(--color-text-muted) text-[17px]">
-              Every listing shows the full spec sheet, a value score and the real monthly
-              installment. Compare up to three side by side, or let the Finder narrow it down for
-              you.
-            </p>
+            <p className="text-[17px] text-(--color-text-muted)">{t('hero.text')}</p>
           </div>
-          <div className="my-[24px] flex items-center gap-3">
-            <Link to={PATHS.PRODUCTS}>
-              <Buttons btnTitle="Browse Laptops" btnStyle=" text-[16px] w-50 h-15" icon={Arrow} />
+          <div className="my-[24px] flex flex-wrap items-center gap-3">
+            <Buttons
+              to={PATHS.PRODUCTS}
+              btnTitle={t('hero.browse')}
+              btnStyle="text-[16px] w-50 h-15"
+              icon={Arrow}
+            />
+            <Link to={PATHS.FINDER} className={FINDER_LINK}>
+              <span className="size-2 bg-(--color-gold)" aria-hidden="true"></span>
+              {t('hero.finder')}
             </Link>
-            <div>
-              <Link to={PATHS.FINDER}>
-                <button className=" text-[16px]  flex items-center justify-center gap-2 font-semibold rounded-lg w-50 h-15  cursor-pointer border border-(--color-ink) whitespace-nowrap hover:bg-(--color-ink) hover:text-(--color-surface) transition duration-500 ease-in-out">
-                  <div className="w-2 h-2 bg-(--color-gold)"></div>
-                  Open Laptop Finder
-                </button>
-              </Link>
-            </div>
           </div>
-          <div className="grid grid-cols-3 border-t border-(--color-line) mt-8 ">
-            <div className="flex gap-2">
-              <div className="flex flex-col ">
-                <h2 className="text-(--color-ink) font-semibold text-[26px] pt-6">36</h2>
-                <p className="text-(--color-text-muted) font-sans text-[13px]">
-                  months, longest installment plan
-                </p>
-              </div>
-            </div>
-            <div className="flex justify-center items-center border-x border-line">
-              <div className="flex flex-col ">
-                <h2 className="text-(--color-ink) font-semibold text-[26px] pt-6">3</h2>
-                <p className="text-(--color-text-muted) font-sans text-[13px]">
-                  laptops per comparison
-                </p>
-              </div>
-            </div>
 
-            <div className="flex">
-              <div className="flex flex-col  px-3">
-                <h2 className="text-(--color-ink) font-semibold text-[26px] pt-6">1,000</h2>
-                <p className="text-(--color-text-muted) font-sans text-[13px]">
-                  EGP free-delivery threshold
-                </p>
-              </div>
+          <div className="grid grid-cols-3 gap-4 border-t border-(--color-line) pt-5">
+            <div className="flex flex-col pt-4">
+              <p className={STAT_NUMBER}>{formatNumber(Math.max(...INSTALLMENT_PLANS), lang)}</p>
+              <p className={STAT_LABEL}>{t('hero.stats.months')}</p>
+            </div>
+            <div className="flex flex-col pt-4">
+              <p className={STAT_NUMBER}>{formatNumber(MAX_COMPARE_ITEMS, lang)}</p>
+              <p className={STAT_LABEL}>{t('hero.stats.compare')}</p>
+            </div>
+            <div className="flex flex-col pt-4">
+              <p className={STAT_NUMBER}>{formatNumber(FREE_SHIPPING_THRESHOLD, lang)}</p>
+              <p className={STAT_LABEL}>{t('hero.stats.delivery')}</p>
             </div>
           </div>
         </div>
-      </div>
-      <div className="h-px w-full bg-(--color-line) "></div>
+
+        <div className="flex h-80 w-full min-w-0 flex-1 items-center justify-center rounded border-t-16 border-r border-b border-l-16 border-[#e8ecf27c] bg-[#f3f5f851] md:h-[528px] xl:w-[635px]">
+          <img
+            src="/images/products/heroLaptop.png"
+            alt={t('hero.imageAlt')}
+            className="max-h-full object-contain"
+          />
+        </div>
+      </Container>
+      <div className="mt-[57px] h-px w-full bg-(--color-line)"></div>
     </section>
   );
 }

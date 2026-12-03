@@ -12,8 +12,8 @@ import Button from '../../components/ui/Button';
 import Container from '../../components/ui/Container';
 import EmptyState from '../../components/ui/EmptyState';
 import { PATHS } from '../../constants/routes';
+import { useAddToCart } from '../../hooks/useAddToCart';
 import {
-  addItem,
   clearCart,
   removeItem,
   selectCartCount,
@@ -27,6 +27,7 @@ import { calcCartTotals } from '../../utils/cartTotals';
 function Cart() {
   const { t } = useTranslation('cart');
   const dispatch = useDispatch();
+  const addToCart = useAddToCart();
   const items = useSelector(selectCartItems);
   const count = useSelector(selectCartCount);
   const promoCode = useSelector(selectPromoCode);
@@ -84,7 +85,7 @@ function Cart() {
 
             <AccessorySuggestions
               excludeIds={items.map((item) => item.productId)}
-              onAdd={(accessory) => dispatch(addItem(toCartItem(accessory)))}
+              onAdd={(accessory) => addToCart(toCartItem(accessory))}
             />
           </div>
 

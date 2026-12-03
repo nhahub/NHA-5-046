@@ -1,9 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { describe, expect, it } from 'vitest';
 
 import { useProductCardActions } from './useProductCardActions';
+import ToastProvider from '../components/ui/ToastProvider';
 import cartReducer, { selectCartCount, selectCartItems } from '../redux/cartSlice';
 import compareReducer, { selectCompareIds } from '../redux/compareSlice';
 import wishlistReducer, { selectWishlistItems } from '../redux/wishlistSlice';
@@ -43,7 +44,11 @@ function createWrapper(preloadedState) {
   });
 
   function Wrapper({ children }) {
-    return <Provider store={store}>{children}</Provider>;
+    return (
+      <Provider store={store}>
+        <ToastProvider>{children}</ToastProvider>
+      </Provider>
+    );
   }
 
   return { store, Wrapper };
@@ -84,6 +89,44 @@ describe('useProductCardActions', () => {
     });
 
     expect(selectCartCount(store.getState())).toBe(1);
+    expect(screen.getByRole('status')).toHaveTextContent('Added to cart successfully');
+  });
+
+  it('does not add an out-of-stock product', () => {
+    const { store, Wrapper } = createWrapper();
+    const { result } = renderHook(() => useProductCardActions(), { wrapper: Wrapper });
+
+    let added;
+    act(() => {
+      added = result.current({ ...sampleProduct, stock: 0 }).onAddToCart();
+    });
+
+    expect(added).toBe(false);
+    expect(selectCartCount(store.getState())).toBe(0);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  it('stops at the stock limit and says why', () => {
+    const { store, Wrapper } = createWrapper();
+    const { result } = renderHook(() => useProductCardActions(), { wrapper: Wrapper });
+
+    for (let i = 0; i < 5; i += 1) {
+      act(() => {
+        result.current(sampleProduct).onAddToCart();
+      });
+    }
+    expect(selectCartCount(store.getState())).toBe(5);
+
+    let added;
+    act(() => {
+      added = result.current(sampleProduct).onAddToCart();
+    });
+
+    expect(added).toBe(false);
+    expect(selectCartCount(store.getState())).toBe(5);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'You already have the most units allowed of this item.',
+    );
   });
 
   it('uses one line for a card and for its default options on the product page', () => {
