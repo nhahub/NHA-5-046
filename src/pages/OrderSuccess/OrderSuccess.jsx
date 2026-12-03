@@ -1,148 +1,102 @@
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { Link, useLocation } from 'react-router-dom';
 
-import Breadcrumbs from '../../components/ui/Breadcrumbs';
+import SuccessDelivery from '../../components/checkout/SuccessDelivery';
+import SuccessItems from '../../components/checkout/SuccessItems';
 import Button from '../../components/ui/Button';
 import Container from '../../components/ui/Container';
+import EmptyState from '../../components/ui/EmptyState';
+import Icon from '../../components/ui/Icon';
+import OrderTracker from '../../components/ui/OrderTracker';
 import { PATHS } from '../../constants/routes';
-import { formatPrice } from '../../utils/formatPrice';
+import { selectCurrentUser } from '../../redux/authSlice';
+import { calcShipping } from '../../utils/cartTotals';
+import { deliveryDate } from '../../utils/checkoutOrder';
+import { formatDate, formatDay } from '../../utils/formatDate';
 
-// Title of each section, over a thin line.
-const H2 = 'mb-4 border-b border-line pb-2 text-h3';
+/** m•••@example.com: enough to recognise the address, not to read it. */
+const maskEmail = (email) => email.replace(/^(.)[^@]*/, '$1•••');
+/** 010 •••• 4455 */
+const maskPhone = (phone) => `${phone.slice(0, 3)} •••• ${phone.slice(-4)}`;
 
+/** The page Checkout opens with the saved order (router state). */
 function OrderSuccess() {
   const { t, i18n } = useTranslation('orderSuccess');
-  const location = useLocation();
-  const order = location.state?.order;
+  const lang = i18n.language;
+  const user = useSelector(selectCurrentUser);
+  const order = useLocation().state?.order;
 
-  const money = (value) => formatPrice(value, i18n.language);
-
+  // Opened directly or reloaded: the order is not in the router state any more.
   if (!order) {
     return (
-      <Container className="max-w-175! pt-6 pb-16">
-        <Breadcrumbs
-          items={[
-            { label: t('breadcrumb.home'), to: PATHS.HOME },
-            { label: t('breadcrumb.orderSuccess') },
-          ]}
+      <Container width="slim" className="pt-10 pb-16">
+        <h1 className="mb-6 text-title-page leading-title-page font-semibold tracking-title-page">
+          {t('missing.title')}
+        </h1>
+        <EmptyState
+          title={t('missing.subtitle')}
+          text={t('missing.text')}
+          action={<Button to={PATHS.ORDERS}>{t('actions.viewOrders')}</Button>}
         />
-        <div className="p-12 text-center">
-          <h1 className="mb-4">{t('title')}</h1>
-          <p className="mb-6 text-text-muted">No order details available.</p>
-          <div className="mt-8 flex flex-wrap gap-4 max-[601px]:flex-col">
-            <Button to={PATHS.ORDERS}>{t('actions.viewOrders')}</Button>
-            <Button variant="outline" to={PATHS.PRODUCTS}>
-              {t('actions.continueShopping')}
-            </Button>
-          </div>
-        </div>
       </Container>
     );
   }
 
-  return (
-    <Container className="max-w-175! pt-6 pb-16">
-      <Breadcrumbs
-        items={[
-          { label: t('breadcrumb.home'), to: PATHS.HOME },
-          { label: t('breadcrumb.orderSuccess') },
-        ]}
-      />
+  // Express costs more than the standard fee for this subtotal.
+  const express = order.totals.shipping > calcShipping(order.totals.subtotal);
+  const arrives = formatDay(deliveryDate(express, new Date(order.createdAt)), lang);
+  const phone = maskPhone(order.shipping.phone);
 
-      <header className="mb-8 border-b border-ink pt-6 pb-4">
-        <h1 className="mb-4 text-title-page leading-title-page font-semibold tracking-title-page">
-          {t('title')}
-        </h1>
-        <p className="text-ui text-text-muted">
-          {t('orderId')}: <strong>{order.id}</strong>
-        </p>
-        <p className="mt-1 text-small text-text-muted">
-          {t('date')}:{' '}
-          {new Date(order.createdAt).toLocaleDateString(i18n.language, {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })}
-        </p>
-        <span className="mt-4 inline-block rounded-full px-3 py-1 text-small font-semibold text-success">
-          {t('status')}: {t(`status${order.status}`) ?? order.status}
+  const steps = [
+    {
+      status: t('tracker.done'),
+      title: t('tracker.placed'),
+      note: formatDay(order.createdAt, lang),
+    },
+    { status: t('tracker.next'), title: t('tracker.packed'), note: t('tracker.packedNote') },
+    { status: '–', title: t('tracker.courier'), note: t('tracker.courierNote') },
+    {
+      status: t('tracker.estimate'),
+      title: t('tracker.delivered'),
+      note: t('tracker.deliveredNote', { date: arrives }),
+    },
+  ];
+
+  return (
+    <Container width="slim" className="pt-10 pb-16">
+      <header className="grid grid-cols-[48px_minmax(0,1fr)] gap-x-4 gap-y-2">
+        <span className="flex size-12 items-center justify-center rounded-full bg-ink text-surface">
+          <Icon name="check" size={22} strokeWidth={2.4} />
         </span>
+        <div className="flex min-w-0 flex-col gap-2">
+          <p className="font-mono text-mono-label text-text-muted uppercase">
+            {t('eyebrow', { id: order.id, date: formatDate(order.createdAt, lang) })}
+          </p>
+          {/* Phones: the smaller title of the Figma mobile frame. */}
+          <h1 className="text-h2-sm leading-h2-sm font-semibold tracking-h2-sm md:text-title-page md:leading-title-page md:tracking-title-page">
+            {t('title', { name: order.shipping.fullName.split(' ')[0] })}
+          </h1>
+          <p className="text-lead leading-lead text-text-body">
+            {user?.email
+              ? t('lead', { email: maskEmail(user.email), phone })
+              : t('leadPhone', { phone })}
+          </p>
+        </div>
       </header>
 
-      <section className="mb-8">
-        <h2 className={H2}>{t('items')}</h2>
-        <ul className="m-0 flex list-none flex-col gap-4 p-0">
-          {order.items.map((item) => (
-            <li
-              key={item.productId}
-              className="flex flex-wrap gap-4 rounded-lg border border-line bg-surface p-4 max-[601px]:flex-col"
-            >
-              <span className="min-w-50 flex-1 font-medium">
-                {item.name} × {item.quantity}
-              </span>
-              {item.options && (
-                <span className="min-w-50 flex-1 text-small text-text-muted">
-                  {Object.entries(item.options)
-                    .map(([key, value]) => `${t(`options.${key}`)}: ${value}`)
-                    .join(', ')}
-                </span>
-              )}
-              <strong className="text-price-line font-semibold whitespace-nowrap">
-                {money(item.price * item.quantity)}
-              </strong>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mb-8">
-        <h2 className={H2}>{t('shipping')}</h2>
-        <address className="leading-[1.8] text-text-body not-italic">
-          <p>{order.shipping.fullName}</p>
-          <p>{order.shipping.phone}</p>
-          <p>
-            {order.shipping.address}, {order.shipping.city}
-          </p>
-        </address>
-      </section>
-
-      <section className="mb-8">
-        <h2 className={H2}>{t('payment')}</h2>
-        <p>{t(`payment${order.payment.method === 'card' ? 'Card' : 'Cash'}`)}</p>
-      </section>
-
-      <section className="rounded-lg border border-line bg-surface p-6">
-        <h2>{t('totals')}</h2>
-        <dl className="m-0 flex flex-col gap-3">
-          <div className="flex justify-between gap-4 py-2 last:mt-2 last:border-t last:border-line last:pt-4 last:text-h3">
-            <dt className="text-text-muted">{t('subtotal')}</dt>
-            <dd className="font-semibold">{money(order.totals.subtotal)}</dd>
-          </div>
-          <div className="flex justify-between gap-4 py-2 last:mt-2 last:border-t last:border-line last:pt-4 last:text-h3">
-            <dt className="text-text-muted">{t('shipping')}</dt>
-            <dd className="font-semibold">{money(order.totals.shipping)}</dd>
-          </div>
-          {order.totals.discount > 0 && (
-            <div className="flex justify-between gap-4 py-2 last:mt-2 last:border-t last:border-line last:pt-4 last:text-h3">
-              <dt className="text-text-muted">{t('discount')}</dt>
-              <dd className="font-semibold text-success">−{money(order.totals.discount)}</dd>
-            </div>
-          )}
-          <div className="flex justify-between gap-4 py-2 last:mt-2 last:border-t last:border-line last:pt-4 last:text-h3">
-            <dt className="text-text-muted">{t('total')}</dt>
-            <dd className="font-semibold">
-              <strong>{money(order.totals.total)}</strong>
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <div className="mt-8 flex flex-wrap gap-4 max-[601px]:flex-col">
-        <Button to={PATHS.ORDERS}>{t('actions.viewOrders')}</Button>
-        <Button variant="outline" to={PATHS.PRODUCTS}>
-          {t('actions.continueShopping')}
-        </Button>
+      <div className="mt-10">
+        <OrderTracker steps={steps} current={0} complete label={t('tracker.label')} />
       </div>
+
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-6 md:grid-cols-2">
+        <SuccessItems order={order} />
+        <SuccessDelivery order={order} />
+      </div>
+
+      <p className="mt-10 border-t border-line pt-5 text-small text-text-body">
+        {t('help.before')} <Link to={PATHS.CONTACT}>{t('help.link')}</Link> {t('help.after')}
+      </p>
     </Container>
   );
 }

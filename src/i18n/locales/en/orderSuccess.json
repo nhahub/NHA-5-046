@@ -1,25 +1,48 @@
 {
-  "breadcrumb": {
-    "home": "Home",
-    "orderSuccess": "Order Confirmation"
+  "eyebrow": "Order {{id}} · {{date}}",
+  "title": "Thanks, {{name}}. Your order is confirmed.",
+  "lead": "The receipt is on its way to {{email}}. We will text {{phone}} when the courier picks it up.",
+  "leadPhone": "We will text {{phone}} when the courier picks it up.",
+  "tracker": {
+    "label": "Order progress",
+    "done": "Done",
+    "next": "Next",
+    "estimate": "Estimate",
+    "placed": "Order placed",
+    "packed": "Packed & checked",
+    "packedNote": "Serial number recorded",
+    "courier": "With the courier",
+    "courierNote": "Tracking link by SMS",
+    "delivered": "Delivered",
+    "deliveredNote": "by {{date}}"
   },
-  "title": "Thank You for Your Order!",
-  "orderId": "Order ID",
-  "date": "Order Date",
-  "status": "Status",
-  "statusPlaced": "Placed",
-  "items": "Items",
-  "shipping": "Shipping Address",
-  "payment": "Payment Method",
-  "paymentCard": "Credit / Debit Card",
-  "paymentCash": "Cash on Delivery",
-  "totals": "Order Totals",
-  "subtotal": "Subtotal",
-  "shipping": "Shipping",
-  "discount": "Discount",
-  "total": "Total",
+  "items": "Items · {{count}}",
+  "quantity": "× {{count}}",
+  "delivery": "Delivery",
+  "promo": "Promo",
+  "free": "FREE",
+  "totalPaid": "Total paid",
+  "deliverTo": "Deliver to",
+  "payment": {
+    "label": "Payment",
+    "card": "Card ending {{last4}} · charged {{total}}",
+    "cardOnly": "Card · charged {{total}}",
+    "installments": "Installments, {{months}} months · {{monthly}} a month",
+    "cod": "Cash on delivery · {{total}} to pay at the door"
+  },
   "actions": {
-    "viewOrders": "View My Orders",
-    "continueShopping": "Continue Shopping"
+    "track": "Track this order",
+    "continueShopping": "Continue shopping",
+    "viewOrders": "View my orders"
+  },
+  "help": {
+    "before": "Questions about this order?",
+    "link": "Contact support",
+    "after": "with the order number."
+  },
+  "missing": {
+    "title": "Order confirmation",
+    "subtitle": "No order to show here",
+    "text": "This page opens right after checkout. Every order you placed is in My orders."
   }
 }
