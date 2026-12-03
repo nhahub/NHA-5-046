@@ -9,7 +9,10 @@ import { PATHS } from '../../../../constants/routes';
 function Hero() {
   return (
     <section>
-      <div className="flex flex-col lg:flex-row xl:flex-row items-center gap-6 mx-20 my-[57px]">
+      <div className="flex flex-col lg:flex-row-reverse items-center gap-6 mx-20  my-14.25">
+        <div className="flex justify-center items-center flex-1 min-w-0 w-[635px] h-[528px] bg-[#f3f5f851] border-t-16 border-l-16 border-r border-b rounded border-[#e8ecf27c]">
+          <img src={heroLaptop} alt="ASUS Laptop" className="" />
+        </div>
         <div className="flex-1 min-w-0">
           <div>
             <h1 className="text-on-ink-muted text-[12px] font-arabic whitespace-pre">{`WORK TECH  /  LAPTOPS`}</h1>
@@ -38,24 +41,27 @@ function Hero() {
               </Link>
             </div>
           </div>
-          <div className="grid grid-cols-3 border-t border-(--color-line) pt-5 ">
+          <div className="grid grid-cols-3 border-t border-(--color-line) mt-8 ">
             <div className="flex gap-2">
-              <div className="flex flex-col pt-4">
-                <h2 className="text-(--color-ink) font-semibold text-[26px]">36</h2>
+              <div className="flex flex-col ">
+                <h2 className="text-(--color-ink) font-semibold text-[26px] pt-6">36</h2>
                 <p className="text-(--color-text-muted) font-sans text-[13px]">
                   months, longest installment plan
                 </p>
               </div>
             </div>
-            <div className="flex flex-col  pt-4">
-              <h2 className="text-(--color-ink) font-semibold text-[26px]">3</h2>
-              <p className="text-(--color-text-muted) font-sans text-[13px]">
-                laptops per comparison
-              </p>
+            <div className="flex justify-center items-center border-x border-line">
+              <div className="flex flex-col ">
+                <h2 className="text-(--color-ink) font-semibold text-[26px] pt-6">3</h2>
+                <p className="text-(--color-text-muted) font-sans text-[13px]">
+                  laptops per comparison
+                </p>
+              </div>
             </div>
+
             <div className="flex">
-              <div className="flex flex-col  pt-4">
-                <h2 className="text-(--color-ink) font-semibold text-[26px]">1,000</h2>
+              <div className="flex flex-col  px-3">
+                <h2 className="text-(--color-ink) font-semibold text-[26px] pt-6">1,000</h2>
                 <p className="text-(--color-text-muted) font-sans text-[13px]">
                   EGP free-delivery threshold
                 </p>
@@ -63,11 +69,8 @@ function Hero() {
             </div>
           </div>
         </div>
-        <div className="flex justify-center items-center flex-1 min-w-0 w-[635px] h-[528px] bg-[#f3f5f851] border-t-16 border-l-16 border-r border-b rounded border-[#e8ecf27c]">
-          <img src={heroLaptop} alt="ASUS Laptop" className="" />
-        </div>
       </div>
-      <div className="h-px w-full bg-(--color-line) mt-[57px]"></div>
+      <div className="h-px w-full bg-(--color-line) "></div>
     </section>
   );
 }

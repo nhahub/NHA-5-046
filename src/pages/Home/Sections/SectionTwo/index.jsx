@@ -64,10 +64,7 @@ function SectionTwo() {
   }, [activeTab, reload]);
 
   return (
-    <section className="mx-[80px] my-[72px]">
-      <div>
-        <div></div>
-      </div>
+    <section className="mx-20 my-18">
       <Tabs
         label={t('featured.tabsLabel', 'Featured categories')}
         items={tabItems}
