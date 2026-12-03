@@ -1,26 +1,51 @@
 {
-  "breadcrumb": {
-    "home": "Home",
-    "compare": "Compare"
-  },
-  "title": "Compare Laptops",
+  "title": "Compare laptops",
+  "count": "{{count}} of {{max}} slots · {{rows}} rows",
+  "stronger": "Stronger value",
+  "differencesOnly": "Show differences only",
+  "specification": "Specification",
+  "addFromCatalog": "+ Add from catalog",
   "empty": {
-    "title": "No products to compare",
-    "description": "Add products to compare from the product pages.",
-    "button": "Browse Products"
+    "title": "No laptops to compare yet",
+    "description": "Tick Compare on up to 3 laptops in the catalog to see them side by side.",
+    "button": "Browse laptops"
   },
   "actions": {
-    "remove": "Remove",
-    "clear": "Clear all"
+    "remove": "Remove {{name}}",
+    "addToCart": "Add to cart",
+    "outOfStock": "Out of stock"
   },
-  "specs": {
-    "cpu": "CPU",
-    "ram": "RAM",
+  "groups": {
+    "priceValue": "Price & value",
+    "performance": "Performance",
+    "display": "Display",
+    "build": "Build & battery",
+    "connectivity": "Connectivity",
+    "warranty": "Warranty"
+  },
+  "rows": {
+    "price": "Price",
+    "monthly": "Monthly × 24",
+    "valueScore": "Value score",
+    "processor": "Processor",
+    "cores": "Cores",
+    "graphics": "Graphics",
+    "memory": "Memory",
     "storage": "Storage",
-    "gpu": "GPU",
-    "screen": "Screen",
+    "size": "Size",
+    "resolution": "Resolution",
+    "refreshRate": "Refresh rate",
+    "panel": "Panel",
     "weight": "Weight",
     "battery": "Battery",
-    "os": "OS"
+    "thickness": "Thickness",
+    "thunderbolt": "Thunderbolt",
+    "videoOut": "Video out",
+    "wireless": "Wireless",
+    "standard": "Standard"
+  },
+  "values": {
+    "cores": "{{cores}} cores · {{threads}} threads",
+    "no": "No"
   }
 }

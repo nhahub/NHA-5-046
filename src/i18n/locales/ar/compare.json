@@ -1,26 +1,51 @@
 {
-  "breadcrumb": {
-    "home": "الرئيسية",
-    "compare": "المقارنة"
-  },
-  "title": "مقارنة أجهزة الكمبيوتر المحمولة",
+  "title": "مقارنة اللابتوبات",
+  "count": "{{count}} من {{max}} أماكن · {{rows}} صفًا",
+  "stronger": "القيمة الأقوى",
+  "differencesOnly": "عرض الاختلافات فقط",
+  "specification": "المواصفة",
+  "addFromCatalog": "+ إضافة من الكتالوج",
   "empty": {
-    "title": "لا توجد منتجات للمقارنة",
-    "description": "أضف منتجات للمقارنة من صفحات المنتجات.",
-    "button": "تصفح المنتجات"
+    "title": "لا توجد لابتوبات للمقارنة بعد",
+    "description": "اختر «مقارنة» على 3 لابتوبات بحد أقصى في الكتالوج لتراها جنبًا إلى جنب.",
+    "button": "تصفح اللابتوبات"
   },
   "actions": {
-    "remove": "إزالة",
-    "clear": "مسح الكل"
+    "remove": "إزالة {{name}}",
+    "addToCart": "أضف إلى السلة",
+    "outOfStock": "غير متوفر"
   },
-  "specs": {
-    "cpu": "المعالج",
-    "ram": "الذاكرة",
+  "groups": {
+    "priceValue": "السعر والقيمة",
+    "performance": "الأداء",
+    "display": "الشاشة",
+    "build": "التصميم والبطارية",
+    "connectivity": "الاتصال",
+    "warranty": "الضمان"
+  },
+  "rows": {
+    "price": "السعر",
+    "monthly": "القسط × 24",
+    "valueScore": "تقييم القيمة",
+    "processor": "المعالج",
+    "cores": "الأنوية",
+    "graphics": "كارت الشاشة",
+    "memory": "الذاكرة",
     "storage": "التخزين",
-    "gpu": "بطاقة الرسومات",
-    "screen": "الشاشة",
+    "size": "المقاس",
+    "resolution": "الدقة",
+    "refreshRate": "معدل التحديث",
+    "panel": "نوع اللوحة",
     "weight": "الوزن",
     "battery": "البطارية",
-    "os": "نظام التشغيل"
+    "thickness": "السُمك",
+    "thunderbolt": "Thunderbolt",
+    "videoOut": "خرج الفيديو",
+    "wireless": "الاتصال اللاسلكي",
+    "standard": "الأساسي"
+  },
+  "values": {
+    "cores": "{{cores}} نواة · {{threads}} مسار",
+    "no": "لا يوجد"
   }
 }

@@ -1,34 +1,32 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
 
-import Breadcrumbs from '../../components/ui/Breadcrumbs';
+import CompareTable from '../../components/compare/CompareTable';
 import Button from '../../components/ui/Button';
 import Container from '../../components/ui/Container';
 import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import Skeleton from '../../components/ui/Skeleton';
+import Toggle from '../../components/ui/Toggle';
+import { MAX_COMPARE_ITEMS } from '../../constants/commerce';
 import { PATHS } from '../../constants/routes';
-import { selectCompareIds, clearCompare, removeFromCompare } from '../../redux/compareSlice';
+import { useAddToCart } from '../../hooks/useAddToCart';
+import { removeFromCompare, selectCompareIds } from '../../redux/compareSlice';
 import api from '../../utils/api';
-
-// Every cell: padding, a bottom line, text at the top left; header cells are bold on grey.
-const TABLE = [
-  'w-full border-collapse text-ui',
-  '[&_td]:border-b [&_td]:border-line [&_td]:p-4 [&_td]:text-left [&_td]:align-top max-[769px]:[&_td]:p-2',
-  '[&_th]:border-b [&_th]:border-line [&_th]:p-4 [&_th]:text-left [&_th]:align-top max-[769px]:[&_th]:p-2',
-  '[&_th]:bg-surface-subtle [&_th]:font-semibold',
-].join(' ');
+import { toCartItem } from '../../utils/cartItem';
+import { compareRows } from '../../utils/compareRows';
 
 function Compare() {
-  const { t } = useTranslation('compare');
+  const { t, i18n } = useTranslation(['compare', 'catalog']);
   const dispatch = useDispatch();
+  const addToCart = useAddToCart();
   const compareIds = useSelector(selectCompareIds);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [reload, setReload] = useState(0);
+  const [differencesOnly, setDifferencesOnly] = useState(false);
 
   useEffect(() => {
     // json-server returns every product for an empty id list, so nothing is loaded then.
@@ -54,129 +52,77 @@ function Compare() {
     };
   }, [compareIds, reload]);
 
-  if (compareIds.length === 0) {
-    return (
-      <Container className="pt-6 pb-16">
-        <Breadcrumbs
-          items={[
-            { label: t('breadcrumb.home'), to: PATHS.HOME },
-            { label: t('breadcrumb.compare') },
-          ]}
-        />
-        <EmptyState
-          title={t('empty.title')}
-          text={t('empty.description')}
-          action={<Button to={PATHS.PRODUCTS}>{t('empty.button')}</Button>}
-        />
-      </Container>
+  // In the order they were added; a removed laptop leaves at once, without a new skeleton.
+  const shown = compareIds
+    .map((id) => products.find((product) => product.id === id))
+    .filter(Boolean);
+  const groups = compareRows(shown, t, i18n.language);
+  const rowCount = groups
+    .flatMap((group) => group.rows)
+    .filter((row) => !differencesOnly || !row.same).length;
+
+  const empty = (
+    <EmptyState
+      title={t('empty.title')}
+      text={t('empty.description')}
+      action={<Button to={PATHS.PRODUCTS}>{t('empty.button')}</Button>}
+    />
+  );
+
+  let content;
+  if (compareIds.length === 0) content = empty;
+  else if (loading && shown.length < compareIds.length) content = <CompareSkeleton />;
+  else if (error) content = <ErrorState onRetry={() => setReload((count) => count + 1)} />;
+  else if (shown.length === 0) content = empty;
+  else {
+    content = (
+      <CompareTable
+        products={shown}
+        groups={groups}
+        differencesOnly={differencesOnly}
+        onRemove={(id) => dispatch(removeFromCompare(id))}
+        onAdd={(product) => addToCart(toCartItem(product))}
+      />
     );
   }
 
-  const specs = [
-    { key: 'cpu', label: t('specs.cpu') },
-    { key: 'ram', label: t('specs.ram') },
-    { key: 'storage', label: t('specs.storage') },
-    { key: 'gpu', label: t('specs.gpu') },
-    { key: 'screen', label: t('specs.screen') },
-    { key: 'weight', label: t('specs.weight') },
-    { key: 'battery', label: t('specs.battery') },
-    { key: 'os', label: t('specs.os') },
-  ];
-
   return (
-    <Container className="pt-6 pb-16">
-      <Breadcrumbs
-        items={[
-          { label: t('breadcrumb.home'), to: PATHS.HOME },
-          { label: t('breadcrumb.compare') },
-        ]}
-      />
-
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-ink pt-6 pb-4">
-        <h1 className="text-title-page leading-title-page font-semibold tracking-title-page">
-          {t('title')}
-        </h1>
-        <Button variant="danger" onClick={() => dispatch(clearCompare())}>
-          {t('actions.clear')}
-        </Button>
-      </header>
-
-      {loading ? (
-        <CompareSkeleton />
-      ) : error ? (
-        <ErrorState onRetry={() => setReload((count) => count + 1)} />
-      ) : (
-        <div className="mt-6 overflow-x-auto">
-          <table className={TABLE}>
-            <thead>
-              <tr>
-                <th className="sticky left-0 z-1 w-50 bg-surface-subtle">Specification</th>
-                {products.map((product) => (
-                  <th key={product.id} className="min-w-70 text-center">
-                    <Link
-                      to={`/products/${product.id}`}
-                      className="flex flex-col items-center gap-2 text-ink no-underline hover:text-blue"
-                    >
-                      <img
-                        src={product.images?.[0]}
-                        alt={product.name}
-                        className="h-22.5 w-30 rounded-md bg-surface-media object-contain max-[769px]:h-15 max-[769px]:w-20"
-                      />
-                      <span>{product.name}</span>
-                    </Link>
-                    <span className="font-mono text-mono-label text-text-muted uppercase">
-                      {product.brand}
-                    </span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => dispatch(removeFromCompare(product.id))}
-                      aria-label={`${t('actions.remove')} ${product.name}`}
-                    >
-                      {t('actions.remove')}
-                    </Button>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="sticky left-0 z-1 w-50 bg-surface font-medium text-text-muted">
-                  <strong>Price</strong>
-                </td>
-                {products.map((product) => (
-                  <td key={product.id} className="text-center text-price-line font-semibold">
-                    {product.price.toLocaleString()} EGP
-                  </td>
-                ))}
-              </tr>
-              {specs.map((spec) => (
-                <tr key={spec.key}>
-                  <td className="sticky left-0 z-1 w-50 bg-surface font-medium text-text-muted">
-                    {spec.label}
-                  </td>
-                  {products.map((product) => (
-                    <td key={product.id}>{product.specs?.[spec.key] ?? '-'}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <Container className="pt-8 pb-16">
+      <header className="flex flex-wrap items-end justify-between gap-4 pb-4">
+        <div>
+          <h1 className="text-title-page leading-title-page font-semibold tracking-title-page">
+            {t('title')}
+          </h1>
+          {shown.length > 0 && (
+            <p className="mt-2 font-mono text-mono-label text-text-muted uppercase">
+              {t('count', { count: shown.length, max: MAX_COMPARE_ITEMS, rows: rowCount })}
+            </p>
+          )}
         </div>
-      )}
+        {shown.length > 1 && (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <span className="border-s-3 border-blue ps-2 text-small text-text-muted">
+              {t('stronger')}
+            </span>
+            <Toggle
+              id="compare-differences"
+              label={t('differencesOnly')}
+              checked={differencesOnly}
+              onChange={setDifferencesOnly}
+            />
+          </div>
+        )}
+      </header>
+      {content}
     </Container>
   );
 }
 
 function CompareSkeleton() {
   return (
-    <div>
-      <Skeleton height={40} />
-      <div style={{ marginTop: 20 }}>
-        {[0, 1, 2].map((i) => (
-          <Skeleton key={i} height={400} />
-        ))}
-      </div>
+    <div className="mt-6 flex flex-col gap-5">
+      <Skeleton height={320} />
+      <Skeleton height={400} />
     </div>
   );
 }
