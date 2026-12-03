@@ -1,56 +1,96 @@
 {
-  "breadcrumb": {
-    "home": "Home",
-    "finder": "Laptop Finder"
-  },
-  "title": "Find Your Perfect Laptop",
-  "subtitle": "Answer a few questions and we'll recommend the best laptops for you.",
+  "title": "Laptop Finder",
+  "progress": "Question {{current}} / {{total}}",
   "questions": {
-    "budget": {
-      "label": "What's your budget?",
-      "placeholder": "e.g. 20000",
-      "help": "In EGP"
-    },
     "usage": {
-      "label": "What will you use it for?",
+      "label": "Usage",
+      "title": "What will you mostly use it for?",
+      "help": "Pick the one that takes most of your time.",
       "options": {
-        "gaming": "Gaming",
-        "work": "Work / Office",
-        "study": "Study",
-        "creative": "Creative Work",
-        "general": "General Use"
+        "study": { "title": "Study", "note": "Notes, research, video lectures" },
+        "office": { "title": "Office work", "note": "Docs, sheets, many tabs, calls" },
+        "gaming": { "title": "Gaming", "note": "Recent titles at high settings" },
+        "design": { "title": "Design & video", "note": "Photoshop, Premiere, Blender" },
+        "programming": { "title": "Programming", "note": "IDEs, containers, local builds" },
+        "everything": { "title": "A bit of everything", "note": "No single heavy task" }
+      }
+    },
+    "budget": {
+      "label": "Budget",
+      "title": "How much do you want to spend?",
+      "help": "Prices include VAT. Installments split any of them over 6 to 36 months.",
+      "options": {
+        "under25": { "title": "Under 25,000 EGP", "note": "Everyday basics" },
+        "25to35": { "title": "25,000–35,000 EGP", "note": "Solid study and office laptops" },
+        "35to45": { "title": "35,000–45,000 EGP", "note": "Entry gaming, faster screens" },
+        "45to60": { "title": "45,000–60,000 EGP", "note": "Stronger graphics, better builds" },
+        "60to90": { "title": "60,000–90,000 EGP", "note": "High-end gaming and creative work" },
+        "any": { "title": "No limit", "note": "Show me the best fit at any price" }
       }
     },
     "portability": {
-      "label": "How important is portability?",
+      "label": "Portability",
+      "title": "How often will you carry it?",
+      "help": "Lighter laptops are easier to take out every day.",
       "options": {
-        "lightweight": "Very important - under 1.5 kg",
-        "portable": "Important - under 2 kg",
-        "any": "Not important"
+        "daily": { "title": "Every day", "note": "Campus, office, café" },
+        "weekly": { "title": "A few times a week", "note": "Some days out, most at a desk" },
+        "home": { "title": "Mostly at home", "note": "Weight does not matter much" }
       }
     },
     "screen": {
-      "label": "Preferred screen size?",
+      "label": "Screen",
+      "title": "Which screen size do you prefer?",
+      "help": "Bigger screens are easier on the eyes; smaller ones fit any bag.",
       "options": {
-        "13": "13-14 inch",
-        "15": "15-16 inch",
-        "17": "17+ inch",
-        "any": "No preference"
+        "13": { "title": "13–14 inch", "note": "Light and compact" },
+        "15": { "title": "15–16 inch", "note": "The most common size" },
+        "17": { "title": "17 inch", "note": "A desktop replacement" },
+        "any": { "title": "No preference", "note": "Show me every size" }
       }
     }
   },
-  "button": {
-    "find": "Find Laptops",
-    "reset": "Start Over"
+  "answers": {
+    "title": "Your answers",
+    "none": "Not answered",
+    "edit": "Edit",
+    "editLabel": "Edit {{question}}",
+    "note": "Rankings use the specs on each listing. No laptop pays to be ranked higher."
+  },
+  "actions": {
+    "back": "← Back",
+    "next": "Next →",
+    "show": "Show my short list →",
+    "example": "See an example result",
+    "compare": "Compare these {{count}} →",
+    "restart": "Start again",
+    "widen": "Widen my budget",
+    "view": "View details",
+    "add": "Add to cart"
   },
   "results": {
-    "title": "Recommended for You",
-    "empty": "No laptops match your criteria. Try adjusting your preferences.",
-    "reasons": {
-      "gaming": "Powerful graphics for gaming",
-      "lightweight": "Lightweight design",
-      "screen": "Matches your screen preference",
-      "budget": "Within your budget"
-    }
+    "eyebrow": "Your short list · {{count}} of {{total}} laptops match",
+    "title_one": "One laptop fits your answers.",
+    "title_other": "{{count}} laptops fit your answers.",
+    "answersLabel": "Your answers (choose one to change it)",
+    "best": "Best match",
+    "match": "{{match}}% match",
+    "emptyTitle": "No laptop fits every answer",
+    "emptyText": "Try a bigger budget, or carry it less often."
+  },
+  "reasons": {
+    "gpu": "{{gpu}} graphics for recent games and 3D work",
+    "gpuPower": "{{gpuTgp}} W graphics power for steady frame rates",
+    "refresh": "{{refreshRate}} Hz screen for smooth motion",
+    "display": "{{resolution}} screen with sharp, rich colour",
+    "ram": "{{ram}} GB memory for many apps at once",
+    "cores": "{{cores}}-core processor for fast builds",
+    "storage": "{{storage}} storage for big projects",
+    "battery": "{{battery}} battery for a long day away from the plug",
+    "light": "Light at {{weight}} kg, easy to carry",
+    "thunderbolt": "{{thunderbolt}} for one-cable docking",
+    "value": "Value score {{score}} / 10",
+    "budget": "Inside your {{budget}} budget",
+    "screen": "{{screen}}″ screen, the size you asked for"
   }
 }
