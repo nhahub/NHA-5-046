@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import HeroSection from './HeroSection';
 import SectionEight from './SectionEight';
@@ -8,10 +8,25 @@ import SectionFour from './SectionFour';
 import SectionOne from './SectionOne';
 import SectionSix from './SectionSix';
 import SectionThree from './SectionThree';
+import { GAMING_WEEK_END } from '../../../constants/offers';
 import i18n from '../../../i18n/i18n';
 import { renderWithProviders } from '../../../test/renderWithProviders';
 
-afterEach(() => i18n.changeLanguage('en'));
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(
+    new Date(new Date(GAMING_WEEK_END).getTime() - (2 * DAY + 14 * HOUR + 32 * MINUTE)),
+  );
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  i18n.changeLanguage('en');
+});
 
 it('shows the hero numbers from the business rules', () => {
   renderWithProviders(<HeroSection />);
@@ -90,6 +105,20 @@ it('links the Gaming week banner to the deals and shows the time left', async ()
   renderWithProviders(<SectionFour />);
   expect(screen.getByText('٠٢')).toBeInTheDocument();
   expect(screen.getByText('يوم')).toBeInTheDocument();
+});
+it('shows all three countdown values', () => {
+  renderWithProviders(<SectionFour />);
+
+  expect(screen.getByText('02')).toBeInTheDocument();
+  expect(screen.getByText('14')).toBeInTheDocument();
+  expect(screen.getByText('32')).toBeInTheDocument();
+});
+
+it('renders nothing once the promotion has ended', () => {
+  vi.setSystemTime(new Date(new Date(GAMING_WEEK_END).getTime() + 1000));
+  renderWithProviders(<SectionFour />);
+
+  expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
 });
 
 it('thanks the visitor after a valid email', async () => {

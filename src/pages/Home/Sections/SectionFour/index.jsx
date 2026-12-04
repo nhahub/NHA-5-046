@@ -13,15 +13,15 @@ const DEALS_LINK =
 function SectionFour() {
   const { t, i18n } = useTranslation('home');
   const lang = i18n.language;
-  const { days, hours, minutes, isExpired } = useCountDown(GAMING_WEEK_END);
+  const { days, hours, minutes, ExpiredDate } = useCountDown(GAMING_WEEK_END);
   const timeLeft = [
     { unit: 'days', value: days },
     { unit: 'hours', value: hours },
     { unit: 'minutes', value: minutes },
   ];
 
-  if (isExpired) return null;
   const twoDigits = (value) => formatNumber(value, lang).padStart(2, formatNumber(0, lang));
+  if (ExpiredDate) return null;
 
   return (
     <Container as="section">
