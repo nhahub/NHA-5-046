@@ -1,10 +1,8 @@
 import { useId } from 'react';
 
-// The chosen tile gets a dark ring; the hidden radio shows its focus ring on the tile.
 const CARD =
   'relative flex min-h-14 cursor-pointer items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 py-2.5 has-[input:checked]:border-ink has-[input:checked]:shadow-selected has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-blue';
 
-/** Two-column option tiles (memory, storage). options: [{ value, label, aside? }] */
 function OptionCards({ legend, options = [], value, onChange, name }) {
   const autoName = useId();
 

@@ -1,0 +1,147 @@
+{
+  "hero": {
+    "eyebrow": "ABOUT / WORKTECH",
+    "title": "A laptop store built by six engineers.",
+    "description": "WorkTech is our graduation project for the Digital Egypt Pioneers Initiative. We built it to fix what bothered us when we bought our own laptops: vague specs, installment costs you only see at checkout, and no fair way to compare.",
+    "meta": {
+      "track": {
+        "label": "TRACK",
+        "value": "React Front-End"
+      },
+      "team": {
+        "label": "TEAM",
+        "value": "6 members"
+      },
+      "demo": {
+        "label": "DEMO",
+        "value": "Dec 2026"
+      }
+    }
+  },
+  "principles": {
+    "number": "01",
+    "title": "What we hold ourselves to",
+    "items": {
+      "specs": {
+        "tag": "SPECS FIRST",
+        "title": "Numbers before adjectives",
+        "description": "Every listing names the exact processor, GPU wattage, panel and ports. If we cannot confirm a spec, we leave it out instead of guessing."
+      },
+      "pricing": {
+        "tag": "PLANNABLE PRICES",
+        "title": "The monthly figure, on every card",
+        "description": "Most people here buy laptops in installments. So the monthly amount sits under the price everywhere, not three steps into checkout."
+      },
+      "tools": {
+        "tag": "NEUTRAL TOOLS",
+        "title": "Comparisons that do not take sides",
+        "description": "The Finder and Compare rank laptops by your answers and their specs only. No brand pays to move up."
+      }
+    }
+  },
+  "architecture": {
+    "number": "02",
+    "title": "How it is built",
+    "description": "A React single-page app. Redux holds the cart, wishlist and comparison so they survive page changes. Product data comes from a REST API we wrote for the project, so filters can work on real spec fields instead of free text.",
+    "specs": {
+      "ui": {
+        "label": "UI",
+        "value": "React · React Router · CSS modules"
+      },
+      "state": {
+        "label": "STATE",
+        "value": "Redux Toolkit · persisted to localStorage"
+      },
+      "data": {
+        "label": "DATA",
+        "value": "Node.js REST API · JSON catalog"
+      },
+      "quality": {
+        "label": "QUALITY",
+        "value": "Form validation · end-to-end flow tests"
+      },
+      "hosting": {
+        "label": "HOSTING",
+        "value": "Vercel · GitHub repository"
+      }
+    }
+  },
+  "team": {
+    "number": "03",
+    "title": "The team",
+    "subtitle": "DEPI · REACT FRONT-END TRACK",
+    "members": {
+      "member1": {
+        "number": "01",
+        "name": "[Team lead name]",
+        "role": "Team lead · state management and GitHub"
+      },
+      "member2": {
+        "number": "02",
+        "name": "[Member name]",
+        "role": "UI/UX design · design system"
+      },
+      "member3": {
+        "number": "03",
+        "name": "[Member name]",
+        "role": "Catalog, filters and product page"
+      },
+      "member4": {
+        "number": "04",
+        "name": "[Member name]",
+        "role": "Cart, checkout and validation"
+      },
+      "member5": {
+        "number": "05",
+        "name": "[Member name]",
+        "role": "API, data model and Finder logic"
+      },
+      "member6": {
+        "number": "06",
+        "name": "[Member name]",
+        "role": "Testing, documentation and deployment"
+      }
+    }
+  },
+  "milestones": {
+    "number": "04",
+    "title": "Project milestones",
+    "items": {
+      "planning": {
+        "date": "16 OCT",
+        "status": "DONE",
+        "title": "Planning & requirements",
+        "description": "Proposal, sitemap, user stories"
+      },
+      "design": {
+        "date": "6 NOV",
+        "status": "NOW",
+        "title": "Analysis & design",
+        "description": "UI design, diagrams, data model"
+      },
+      "implementation": {
+        "date": "30 NOV",
+        "status": "",
+        "title": "Implementation",
+        "description": "React app, API, deployment"
+      },
+      "testing": {
+        "date": "4 DEC",
+        "status": "",
+        "title": "Testing & presentation",
+        "description": "Test plan, report, final demo"
+      }
+    }
+  },
+  "cta": {
+    "title": "See the store the way a customer would.",
+    "button": {
+      "finder": "Try the Finder",
+      "browse": "Browse laptops"
+    }
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "about": "About"
+  }
+}

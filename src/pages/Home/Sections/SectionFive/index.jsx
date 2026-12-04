@@ -11,10 +11,8 @@ import { useProductCardActions } from '../../../../hooks/useProductCardActions';
 import api from '../../../../utils/api';
 
 const LIMIT = 4;
-// Gaming laptops on sale: the gaming and deals categories together.
 const DEAL_PARAMS = { ...findCategory('gaming').params, ...findCategory('deals').params };
 
-/** The Gaming week deals under the banner of SectionFour. */
 function SectionFive() {
   const { t } = useTranslation('home');
   const [products, setProducts] = useState(null);
@@ -52,7 +50,7 @@ function SectionFive() {
   }, [reload]);
 
   return (
-    <Container as="section" className="mt-4 mb-[72px]" aria-label={t('deals.label')}>
+    <Container as="section" className="mt-4 mb-18" aria-label={t('deals.label')}>
       {loading && !products ? (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: LIMIT }).map((_, idx) => (

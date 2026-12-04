@@ -42,15 +42,22 @@ function SectionOne() {
         {homeCategories.map(({ key }) => {
           const details = CATEGORY_DETAILS[key];
           const name = t(`catalog:categories.${key}`);
+          const lastItem = homeCategories[homeCategories.length - 1];
+          const lastItemClass =
+            key === lastItem.key ? 'border-r border-transparent' : 'border-r border-line';
           return (
             <Link
               key={key}
               to={categoryPath(key)}
-              className="flex flex-col justify-between border border-line bg-surface p-4"
+              className={`flex flex-col justify-between ${lastItemClass} bg-surface p-6 mx-3`}
             >
               {details?.image && (
                 <div>
-                  <img alt="" src={details.image} className="h-32 w-full object-contain" />
+                  <img
+                    alt=""
+                    src={details.image}
+                    className="h-40 w-full object-contain hover:scale-105 transform transition duration-300 ease-in-out"
+                  />
                 </div>
               )}
               <div className="flex flex-col justify-between my-4">
