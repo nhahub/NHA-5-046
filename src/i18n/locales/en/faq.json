@@ -1,0 +1,90 @@
+{
+  "eyebrow": "HELP / FREQUENTLY ASKED",
+  "title": "How can we help?",
+  "searchPlaceholder": "Try \"installments\" or \"return\"",
+  "topics": {
+    "all": "All topics",
+    "orders": "Orders",
+    "delivery": "Delivery",
+    "payments": "Payments & installments",
+    "warranty": "Warranty",
+    "returns": "Returns",
+    "tools": "Finder & Value Score"
+  },
+  "tags": {
+    "orders": "ORDERS",
+    "delivery": "DELIVERY",
+    "payments": "PAYMENTS",
+    "warranty": "WARRANTY",
+    "returns": "RETURNS",
+    "tools": "TOOLS"
+  },
+  "count": "{{count}} QUESTIONS",
+  "questions": {
+    "changeOrder": {
+      "category": "orders",
+      "question": "Can I change or cancel my order?",
+      "answer": "You can modify or cancel your order before it ships. Contact our support team with your order number as soon as possible."
+    },
+    "trackOrder": {
+      "category": "orders",
+      "question": "How do I track my order?",
+      "answer": "Use the Track Order page in the top bar with your order number and email, or check your order history in your account."
+    },
+    "deliveryTime": {
+      "category": "delivery",
+      "question": "How long does delivery take?",
+      "answer": "Orders inside Cairo and Giza arrive within 1–2 working days. Other governorates take 2–4 working days."
+    },
+    "deliveryOutsideCairo": {
+      "category": "delivery",
+      "question": "Do you deliver outside Cairo?",
+      "answer": "Yes, we deliver across all Egyptian governorates. Free delivery applies to orders over 1,000 EGP."
+    },
+    "installments": {
+      "category": "payments",
+      "question": "How do installments work?",
+      "answer": "Choose Installments at checkout and pick 6, 12, 24 or 36 months. The partner provider approves the plan, so the monthly amounts on the site are indicative until then."
+    },
+    "cod": {
+      "category": "payments",
+      "question": "Can I pay cash on delivery?",
+      "answer": "Yes, cash on delivery is available for orders up to a certain limit, alongside card payments and bank installments."
+    },
+    "warrantyCover": {
+      "category": "warranty",
+      "question": "What does the warranty cover?",
+      "answer": "All laptops include an official manufacturer warranty covering hardware defects and manufacturing faults for 12 to 24 months."
+    },
+    "warrantyClaim": {
+      "category": "warranty",
+      "question": "How do I make a warranty claim?",
+      "answer": "Reach out via our Contact page with your order number and photos or details of the issue, and we will guide you through the service process."
+    },
+    "returnLaptop": {
+      "category": "returns",
+      "question": "Can I return a laptop?",
+      "answer": "You can return an unopened laptop in its original sealed packaging within 14 days of delivery, or within 30 days if there is a verified manufacturing defect."
+    },
+    "refundTime": {
+      "category": "returns",
+      "question": "When do I get my refund?",
+      "answer": "Once the returned device is inspected, refunds are processed within 5–7 working days to your original payment method."
+    },
+    "valueScore": {
+      "category": "tools",
+      "question": "How is the Value Score calculated?",
+      "answer": "The Value Score compares each laptop's benchmarked hardware specs—CPU, GPU, RAM, storage and display—against its current price."
+    },
+    "finderRanking": {
+      "category": "tools",
+      "question": "Does anyone pay to rank higher in the Finder?",
+      "answer": "No. The Finder and Compare tools rank laptops strictly by your answers and verified specifications. No brand pays for placement."
+    }
+  },
+  "ctaBanner": {
+    "title": "Still stuck?",
+    "description": "A person answers within one working day.",
+    "button": "Contact support"
+  }
+}

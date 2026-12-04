@@ -1,11 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
-// Small screens show only the numbers; the labels stay for screen readers.
 const LABEL =
   'absolute size-px overflow-hidden text-ui font-semibold whitespace-nowrap [clip-path:inset(50%)] md:static md:size-auto md:overflow-visible md:[clip-path:none]';
 import Icon from './Icon';
 
-/** Checkout progress. steps: translated labels; current is 0-based. */
 function CheckoutStepper({ steps, current = 0, label }) {
   const { t } = useTranslation();
 

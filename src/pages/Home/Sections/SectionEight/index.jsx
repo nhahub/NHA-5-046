@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import Container from '../../../../components/ui/Container';
 import Title from '../../../../components/ui/Title';
 
-/** Newsletter sign-up. A demo store: the email is not sent anywhere, the visitor sees a thank-you. */
 function SectionEight() {
   const { t } = useTranslation('home');
   const [email, setEmail] = useState('');

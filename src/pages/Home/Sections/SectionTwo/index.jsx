@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ProductCard from '../../../../components/products/ProductCard';
-import Container from '../../../../components/ui/Container';
 import EmptyState from '../../../../components/ui/EmptyState';
 import ErrorState from '../../../../components/ui/ErrorState';
 import Skeleton from '../../../../components/ui/Skeleton';
@@ -65,17 +64,16 @@ function SectionTwo() {
   }, [activeTab, reload]);
 
   return (
-    <Container as="section" className="my-[72px]">
+    <section className="mx-4 my-12 md:mx-10 xl:mx-20 xl:my-18">
       <Tabs
         label={t('featured.tabsLabel')}
         items={tabItems}
         value={activeTab}
         onChange={setActiveTab}
+        tabStyle="ml-auto my-3 md:mt-0 md:mb-6 overflow-x-auto max-w-full"
+        title={<Title as="h2" title={t('featured.title')} style="text-[24px] md:text-[30px] " />}
       >
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <Title as="h2" title={t('featured.title')} style="text-[30px]" />
-        </div>
-
+        <div className="w-full h-px bg-on-ink-muted my-6"></div>
         {loading && !products ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: LIMIT }).map((_, idx) => (
@@ -87,7 +85,7 @@ function SectionTwo() {
         ) : !products || products.length === 0 ? (
           <EmptyState title={t('featured.emptyTitle')} text={t('featured.emptyText')} />
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 ">
             {products.map((product) => (
               <ProductCard
                 key={product.id}
@@ -99,7 +97,7 @@ function SectionTwo() {
           </div>
         )}
       </Tabs>
-    </Container>
+    </section>
   );
 }
 

@@ -5,7 +5,6 @@ const WIDTHS = {
   slim: 'max-w-slim',
 };
 
-/** Centred page column with the side gutters. width: default (1280) | narrow (1180) | slim (1080) */
 function Container({ as: Tag = 'div', width = 'default', className, children, ...rest }) {
   const classes = ['mx-auto w-full px-4 md:px-8', WIDTHS[width], className]
     .filter(Boolean)

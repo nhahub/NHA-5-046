@@ -1,0 +1,125 @@
+{
+  "eyebrow": "HELP / POLICIES",
+  "title": "Shipping, returns & warranty",
+  "meta": "LAST UPDATED 18 OCT 2026 · DEMO POLICY FOR THE DEPI PROJECT",
+  "tabs": {
+    "shipping": "Shipping",
+    "returns": "Returns & refunds",
+    "warranty": "Warranty"
+  },
+  "onThisPage": "ON THIS PAGE",
+  "shipping": {
+    "toc": {
+      "zones": "Delivery zones and times",
+      "receiving": "Receiving your order",
+      "missed": "Missed deliveries"
+    },
+    "zones": {
+      "title": "Delivery zones and times",
+      "description": "Times are working days from the moment your order is packed. Orders placed before 14:00 are packed the same day.",
+      "table": {
+        "headers": {
+          "zone": "ZONE",
+          "standard": "STANDARD",
+          "fee": "FEE UNDER 1,000 EGP",
+          "express": "EXPRESS"
+        },
+        "rows": {
+          "cairo": {
+            "zone": "Cairo & Giza",
+            "standard": "2–4 days",
+            "fee": "75 EGP",
+            "express": "Next day · 150 EGP"
+          },
+          "alex": {
+            "zone": "Alexandria & Delta",
+            "standard": "3–5 days",
+            "fee": "100 EGP",
+            "express": "Not available"
+          },
+          "canal": {
+            "zone": "Canal & Upper Egypt",
+            "standard": "4–6 days",
+            "fee": "125 EGP",
+            "express": "Not available"
+          },
+          "sinai": {
+            "zone": "Sinai & Red Sea",
+            "standard": "5–7 days",
+            "fee": "150 EGP",
+            "express": "Not available"
+          }
+        }
+      },
+      "note": "Standard delivery is free everywhere for orders over 1,000 EGP."
+    },
+    "receiving": {
+      "title": "Receiving your order",
+      "items": {
+        "seal": "Check that the box seal is intact before you sign.",
+        "id": "Laptops over 30,000 EGP need the buyer's national ID at the door.",
+        "damaged": "If the box is damaged, refuse it and tell us. We send a new one at no cost."
+      }
+    },
+    "missed": {
+      "title": "Missed deliveries",
+      "description": "The courier calls twice and tries again the next working day. After two failed attempts the order returns to us and we contact you to rebook."
+    }
+  },
+  "returns": {
+    "toc": {
+      "window": "Return window & conditions",
+      "defective": "Defective or wrong items",
+      "refunds": "Refund process & timing"
+    },
+    "window": {
+      "title": "Return window & conditions",
+      "description": "You may return any laptop within 14 days of delivery if it remains unopened in its original factory-sealed packaging with all accessories and invoices.",
+      "items": {
+        "sealed": "Factory seal on the laptop box must be unbroken.",
+        "accessories": "All bundled chargers, manuals and free gifts must be included.",
+        "software": "Devices activated with a personal Microsoft or Apple account cannot be returned unless defective."
+      }
+    },
+    "defective": {
+      "title": "Defective or wrong items",
+      "description": "If your laptop arrives with a verified manufacturing defect or does not match your order, you have 30 days from delivery to request a free replacement or full refund."
+    },
+    "refunds": {
+      "title": "Refund process & timing",
+      "description": "Once our team inspects the returned package, refunds are issued within 5–7 working days to your original payment method. Installment plans are cancelled directly with the partner provider."
+    }
+  },
+  "warranty": {
+    "toc": {
+      "coverage": "What is covered",
+      "exclusions": "What is not covered",
+      "claim": "How to file a claim"
+    },
+    "coverage": {
+      "title": "What is covered",
+      "description": "Every laptop sold on WorkTech includes an official local distributor or manufacturer warranty (12 to 24 months depending on the brand).",
+      "items": {
+        "hardware": "Internal hardware failures (motherboard, processor, RAM, storage, display panel).",
+        "battery": "Battery defects causing abnormal capacity drop within the first 12 months.",
+        "charger": "Faulty original power adapters included in the box."
+      }
+    },
+    "exclusions": {
+      "title": "What is not covered",
+      "description": "Physical drops, liquid spills, unauthorized third-party repairs, electrical surges and software or operating system issues are excluded from warranty coverage."
+    },
+    "claim": {
+      "title": "How to file a claim",
+      "description": "Contact us with your order number and a brief description or video of the issue. We coordinate directly with the authorized service center so you do not have to chase paperwork."
+    }
+  },
+  "ctaBanner": {
+    "title": "Question not covered here?",
+    "description": "Check the FAQ or write to us.",
+    "buttons": {
+      "faq": "FAQ",
+      "contact": "Contact"
+    }
+  }
+}

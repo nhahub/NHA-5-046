@@ -13,21 +13,18 @@ import {
 import { PATHS } from '../../../../constants/routes';
 import { formatNumber } from '../../../../utils/formatPrice';
 
-// Outlined button with the gold Finder mark; dark on hover.
 const FINDER_LINK =
   'flex h-15 w-50 cursor-pointer items-center justify-center gap-2 rounded-lg border border-(--color-ink) bg-surface text-[16px] font-semibold whitespace-nowrap text-ink transition duration-500 ease-in-out hover:bg-(--color-ink) hover:text-(--color-surface)';
 
 const STAT_NUMBER = 'text-[26px] leading-[1.2] font-semibold text-(--color-ink)';
 const STAT_LABEL = 'font-sans text-[13px] text-(--color-text-muted)';
 
-/** Top of Home: title, intro, the two main links and three numbers, with the laptop photo. */
 function Hero() {
   const { t, i18n } = useTranslation('home');
   const lang = i18n.language;
 
   return (
     <section>
-      {/* Text above the photo on phones and tablets, side by side on desktop. */}
       <Container className="my-[57px] flex flex-col gap-6 xl:flex-row xl:items-center">
         <div className="min-w-0 flex-1">
           <div>
@@ -55,6 +52,7 @@ function Hero() {
               {t('hero.finder')}
             </Link>
           </div>
+
           <div className="grid grid-cols-3 gap-4 border-t border-(--color-line) pt-5">
             <div className="flex flex-col pt-4">
               <p className={STAT_NUMBER}>{formatNumber(Math.max(...INSTALLMENT_PLANS), lang)}</p>
@@ -70,6 +68,7 @@ function Hero() {
             </div>
           </div>
         </div>
+
         <div className="flex h-80 w-full min-w-0 flex-1 items-center justify-center rounded border-t-16 border-r border-b border-l-16 border-[#e8ecf27c] bg-[#f3f5f851] md:h-[528px] xl:w-[635px]">
           <img
             src="/images/products/heroLaptop.png"

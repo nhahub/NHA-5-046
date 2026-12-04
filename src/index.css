@@ -23,8 +23,10 @@
   --shadow-*: initial;
   --breakpoint-*: initial;
 
+  --breakpoint-sm: 640px;
   /* Breakpoints, mobile first: md = tablet, xl = desktop (Figma frames at 1440). */
   --breakpoint-md: 834px;
+  --breakpoint-lg: 1024px;
   --breakpoint-xl: 1200px;
 
   /* Primary buttons: the navy gradient (bg-(image:--navy-blue-gradient)). */

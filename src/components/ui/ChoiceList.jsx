@@ -1,6 +1,5 @@
 import { useId } from 'react';
 
-// stacked: rows inside one box. cards: separate boxes; the chosen one gets a dark ring.
 const LIST = {
   stacked: 'flex flex-col overflow-hidden rounded-md border border-line',
   cards: 'flex flex-col gap-2',
@@ -12,11 +11,6 @@ const CHOICE = {
     'rounded-md border border-line p-3.5 has-[input:checked]:border-ink has-[input:checked]:shadow-selected',
 };
 
-/**
- * Radios, or checkboxes with `multiple`, where the whole row is the target.
- * options: [{ value, label, description?, aside?, disabled? }]. variant: stacked | cards
- * Leave `legend` out inside a FilterGroup, which already names the group.
- */
 function ChoiceList({
   legend,
   options = [],

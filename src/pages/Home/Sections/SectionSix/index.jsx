@@ -10,7 +10,7 @@ function SectionSix() {
 
   return (
     <Container as="section">
-      <Title as="h2" title={t('howWeSell.title')} style="text-[30px]" />
+      <Title as="h2" title={t('howWeSell.title')} style="text-[30px]  mb-6" />
       <div className="grid gap-3 grid-cols-1 md:grid-cols-2 xl:grid-cols-4 border-t border-t-ink-line border-b border-b-line-soft">
         <div className="flex flex-col justify-between gap-4 py-4 border-e border-e-line-soft">
           <p className="text-blue text-[12px]">{t('howWeSell.specs.eyebrow')}</p>
