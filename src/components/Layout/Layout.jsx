@@ -4,12 +4,16 @@ import { Outlet, useLocation } from 'react-router-dom';
 
 import Footer from './Footer';
 import Navbar from './Navbar';
+import SimpleHeader from './SimpleHeader';
+import { pageChrome } from '../../utils/pageChrome';
+import CategoryNav from '../products/CategoryNav';
 import ToastProvider from '../ui/ToastProvider';
 
-/** Frame of every page: skip link, navbar, the page, footer. */
+/** Frame of every page: skip link, the page's header, the page, its footer (see pageChrome). */
 function Layout() {
   const { t } = useTranslation('layout');
   const { pathname } = useLocation();
+  const chrome = pageChrome(pathname);
 
   // Every new page opens at the top.
   useEffect(() => {
@@ -26,11 +30,20 @@ function Layout() {
         >
           {t('skipToContent')}
         </a>
-        <Navbar />
+        {chrome.header === 'simple' ? (
+          <SimpleHeader page={chrome.simple} />
+        ) : (
+          <Navbar
+            variant={chrome.header}
+            current={chrome.current}
+            mobileSearch={chrome.mobileSearch}
+          />
+        )}
+        {chrome.categories && <CategoryNav />}
         <main id="main" className="flex-1" tabIndex={-1}>
           <Outlet />
         </main>
-        <Footer />
+        {chrome.footer !== 'none' && <Footer variant={chrome.footer} />}
       </div>
     </ToastProvider>
   );

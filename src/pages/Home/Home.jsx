@@ -7,12 +7,10 @@ import SectionSeven from './Sections/SectionSeven';
 import SectionSix from './Sections/SectionSix';
 import SectionThree from './Sections/SectionThree';
 import SectionTwo from './Sections/SectionTwo';
-import CategoryNav from '../../components/products/CategoryNav';
 
 function Home() {
   return (
     <section>
-      <CategoryNav />
       <HeroSection />
       <SectionOne />
       <SectionTwo />

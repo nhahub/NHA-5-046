@@ -1,5 +1,6 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useLocation } from 'react-router-dom';
 
 import Navbar from './Navbar';
 import i18n from '../../i18n/i18n';
@@ -73,4 +74,54 @@ it('keeps the count when the language changes', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'العربية' }));
 
   expect(screen.getByText('2')).toBeInTheDocument();
+});
+
+function Location() {
+  const { pathname, search } = useLocation();
+  return <output data-testid="location">{pathname + search}</output>;
+}
+
+function renderWithLocation(ui) {
+  return renderWithProviders(
+    <>
+      {ui}
+      <Location />
+    </>,
+    { reducer: { auth: authReducer, cart: cartReducer, compare: compareReducer } },
+  );
+}
+
+it('searches the catalog, in a category when one is chosen', async () => {
+  const user = userEvent.setup();
+  renderWithLocation(<Navbar />);
+
+  await user.type(screen.getByRole('searchbox', { name: 'Search laptops' }), 'zenbook');
+  await user.click(screen.getByRole('button', { name: 'Search' }));
+  expect(screen.getByTestId('location')).toHaveTextContent('/search?q=zenbook');
+
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Category' }), 'gaming');
+  await user.click(screen.getByRole('button', { name: 'Search' }));
+  expect(screen.getByTestId('location')).toHaveTextContent('/search?q=zenbook&category=gaming');
+});
+
+it('shows the content links in the short header, the current one marked', () => {
+  renderWithProviders(<Navbar variant="short" current="about" />, {
+    reducer: { auth: authReducer, cart: cartReducer, compare: compareReducer },
+  });
+  expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+});
+
+it('opens the phone menu with the categories and closes it from a link', async () => {
+  const user = userEvent.setup();
+  renderWithLocation(<Navbar />);
+
+  await user.click(screen.getByRole('button', { name: 'Menu' }));
+  const menu = screen.getByRole('dialog');
+  expect(within(menu).getByRole('link', { name: 'Deals' })).toBeInTheDocument();
+  expect(within(menu).getByRole('link', { name: 'Compare (0)' })).toBeInTheDocument();
+
+  await user.click(within(menu).getByRole('link', { name: 'Gaming' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.getByTestId('location')).toHaveTextContent('/products?category=gaming');
 });

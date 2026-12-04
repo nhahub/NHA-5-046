@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 
@@ -41,7 +41,9 @@ function openRoute(path, userId = null) {
 it('renders the store frame and the home page', async () => {
   openRoute('/');
 
-  expect(screen.getByRole('link', { name: 'WorkTech' })).toHaveAttribute('href', '/');
+  expect(
+    within(screen.getByRole('banner')).getByRole('link', { name: 'WorkTech' }),
+  ).toHaveAttribute('href', '/');
   expect(screen.getByRole('link', { name: 'Cart, 0 items' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Skip to content' })).toBeInTheDocument();
   expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();

@@ -21,7 +21,7 @@ function CategoryNav() {
   ];
 
   return (
-    <nav className="border-b border-line" aria-label={t('categories.label')}>
+    <nav className="hidden border-b border-line md:block" aria-label={t('categories.label')}>
       <Container className="flex h-12 items-center gap-7 overflow-x-auto text-ui font-medium whitespace-nowrap">
         {links.map(({ key, to }) => (
           <Link

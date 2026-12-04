@@ -2,26 +2,62 @@
   "skipToContent": "Skip to content",
   "promo": "FREE DELIVERY OVER 20,000 EGP · INSTALLMENTS 6–36 MONTHS",
   "nav": {
+    "main": "Main",
+    "tools": "Cart and account",
+    "laptops": "Laptops",
     "allLaptops": "All laptops",
+    "deals": "Deals",
     "finder": "Laptop Finder",
     "compare": "Compare",
+    "compareCount": "Compare ({{count}})",
     "wishlist": "Wishlist",
     "account": "Account",
+    "accountDetails": "Account details",
+    "myOrders": "My orders",
     "cart": "Cart",
     "signIn": "Sign in",
     "trackOrder": "Track order",
     "help": "Help",
     "about": "About",
+    "aboutUs": "About us",
     "contact": "Contact",
     "faq": "FAQ",
     "policies": "Policies",
+    "shippingReturns": "Shipping & returns",
+    "warranty": "Warranty",
     "cartWithCount_one": "Cart, {{count}} item",
     "cartWithCount_other": "Cart, {{count}} items"
+  },
+  "search": {
+    "label": "Search laptops",
+    "placeholder": "Model, brand or processor",
+    "short": "Search laptops",
+    "category": "Category",
+    "submit": "Search"
+  },
+  "menu": {
+    "open": "Menu",
+    "shop": "Shop",
+    "account": "Account"
+  },
+  "simple": {
+    "secure": "Secure checkout",
+    "continueShopping": "Continue shopping →",
+    "exit": "Exit",
+    "returns": "Returns",
+    "needHelp": "Need help?"
   },
   "language": {
     "switchTo": "العربية"
   },
   "footer": {
-    "copyright": "© {{year}} WorkTech · DEPI graduation project, demo store"
+    "copyright": "© {{year}} WorkTech · DEPI graduation project, demo store",
+    "demo": "© {{year}} WorkTech · demo store",
+    "tagline": "Better Tech. Brighter Future.",
+    "payment": "Payment · Visa · Mastercard · Installments · Cash on delivery",
+    "shop": "Shop",
+    "account": "Account",
+    "help": "Help",
+    "currency": "EGP"
   }
 }

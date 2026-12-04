@@ -2,19 +2,29 @@
   "skipToContent": "انتقل إلى المحتوى",
   "promo": "توصيل مجاني فوق 20,000 جنيه · تقسيط من 6 إلى 36 شهرًا",
   "nav": {
+    "main": "القائمة الرئيسية",
+    "tools": "السلة والحساب",
+    "laptops": "اللابتوبات",
     "allLaptops": "كل اللابتوبات",
+    "deals": "العروض",
     "finder": "مساعد الاختيار",
     "compare": "المقارنة",
+    "compareCount": "المقارنة ({{count}})",
     "wishlist": "المفضلة",
     "account": "حسابي",
+    "accountDetails": "بيانات الحساب",
+    "myOrders": "طلباتي",
     "cart": "السلة",
     "signIn": "تسجيل الدخول",
     "trackOrder": "تتبع الطلب",
     "help": "المساعدة",
     "about": "من نحن",
+    "aboutUs": "من نحن",
     "contact": "تواصل معنا",
     "faq": "الأسئلة الشائعة",
     "policies": "السياسات",
+    "shippingReturns": "الشحن والاسترجاع",
+    "warranty": "الضمان",
     "cartWithCount_zero": "السلة فارغة",
     "cartWithCount_one": "السلة، منتج واحد",
     "cartWithCount_two": "السلة، منتجان",
@@ -22,10 +32,36 @@
     "cartWithCount_many": "السلة، {{count}} منتجًا",
     "cartWithCount_other": "السلة، {{count}} منتج"
   },
+  "search": {
+    "label": "ابحث عن لابتوب",
+    "placeholder": "الموديل أو الماركة أو المعالج",
+    "short": "ابحث عن لابتوب",
+    "category": "القسم",
+    "submit": "بحث"
+  },
+  "menu": {
+    "open": "القائمة",
+    "shop": "تسوق",
+    "account": "الحساب"
+  },
+  "simple": {
+    "secure": "دفع آمن",
+    "continueShopping": "متابعة التسوق ←",
+    "exit": "خروج",
+    "returns": "الاسترجاع",
+    "needHelp": "تحتاج مساعدة؟"
+  },
   "language": {
     "switchTo": "English"
   },
   "footer": {
-    "copyright": "© {{year}} WorkTech · مشروع تخرج DEPI، متجر تجريبي"
+    "copyright": "© {{year}} WorkTech · مشروع تخرج DEPI، متجر تجريبي",
+    "demo": "© {{year}} WorkTech · متجر تجريبي",
+    "tagline": "تقنية أفضل. مستقبل أكثر إشراقًا.",
+    "payment": "الدفع · فيزا · ماستركارد · تقسيط · الدفع عند الاستلام",
+    "shop": "تسوق",
+    "account": "الحساب",
+    "help": "المساعدة",
+    "currency": "ج.م."
   }
 }

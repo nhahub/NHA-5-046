@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
-import logo from '../../assets/worktech-logo.jpg';
+import HeaderSearch from './HeaderSearch';
+import Logo from './Logo';
+import MobileMenu from './MobileMenu';
+import TopBar from './TopBar';
 import { PATHS } from '../../constants/routes';
 import { selectCurrentUser } from '../../redux/authSlice';
 import { selectCartCount } from '../../redux/cartSlice';
@@ -10,15 +14,14 @@ import { selectCompareCount } from '../../redux/compareSlice';
 import Container from '../ui/Container';
 import Icon from '../ui/Icon';
 
-// Shown from the tablet width; turn blue on hover like every store link.
+// Shown from the tablet width; turn blue on hover like every store link. The current one is underlined.
 const LINK =
-  'hidden h-11 items-center gap-2 px-3 text-ui font-medium text-ink hover:text-blue-hover md:inline-flex';
-const PROMO_COPIES = [0, 1, 2, 3, 4];
+  'hidden h-11 items-center gap-2 px-3 text-ui font-medium text-ink hover:text-blue-hover aria-[current=page]:shadow-nav md:inline-flex';
 const COUNT = 'font-mono text-caption text-text-muted';
 
 // Dark cart button, a little lighter on hover. relative: the badge sits on its corner.
 const CART =
-  'relative inline-flex h-11 items-center gap-2 rounded-md bg-ink px-3.5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-ink-hover hover:text-surface';
+  'relative inline-flex h-11 flex-none items-center gap-2 rounded-md bg-ink px-3.5 text-ui font-medium text-surface transition-colors duration-150 hover:bg-ink-hover hover:text-surface';
 // Gold count on the button's top-end corner, clear of the icon and the label.
 // The white ring cuts it out of the button edge.
 const BADGE =
@@ -26,88 +29,97 @@ const BADGE =
 // The badge shows 99+ above this.
 const MAX_BADGE = 99;
 
+// The short header's links (About, Contact, FAQ, Policies, 404) and the key that marks each.
+const SHORT_LINKS = [
+  { key: 'laptops', to: PATHS.PRODUCTS, label: 'nav.laptops' },
+  { key: 'finder', to: PATHS.FINDER, label: 'nav.finder' },
+  { key: 'compare', to: PATHS.COMPARE, label: 'nav.compare' },
+  { key: 'about', to: PATHS.ABOUT, label: 'nav.about' },
+  { key: 'help', to: PATHS.FAQ, label: 'nav.help' },
+];
+
+const initials = (name) =>
+  name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+
 /**
- * Store header: promo bar, logo, main links and the cart.
- * Search, the category row and the mobile menu are added next (see the Header component of the Design System).
+ * Store header: top bar, then logo, search (store) or content links (short), the account and
+ * the cart. Below 834px: logo, cart and the menu button; Home adds a search row.
  */
-function Navbar() {
-  const { t, i18n } = useTranslation('layout');
+function Navbar({ variant = 'store', current = null, mobileSearch = false }) {
+  const { t } = useTranslation('layout');
+  const { pathname, search } = useLocation();
   const cartCount = useSelector(selectCartCount);
   const compareCount = useSelector(selectCompareCount);
   const user = useSelector(selectCurrentUser);
-
-  const toggleLanguage = () => i18n.changeLanguage(i18n.language === 'ar' ? 'en' : 'ar');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const isStore = variant === 'store';
 
   return (
     <>
-      <div className="flex h-9.25 items-center justify-between gap-10 bg-ink text-caption text-on-ink">
-        {/* The promo repeats 5 times and slides; screen readers hear it once. */}
-        <div className="overflow-hidden">
-          <div className="flex animate-marquee gap-10">
-            {PROMO_COPIES.map((copy) => (
-              <span
-                key={copy}
-                className="font-mono tracking-[0.02em] whitespace-nowrap"
-                aria-hidden={copy > 0 || undefined}
-              >
-                {t('promo')}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div>
-          <nav
-            className="mx-3 hidden items-center gap-5 whitespace-nowrap md:inline-flex"
-            aria-label={t('nav.help')}
-          >
-            <Link to={PATHS.ORDERS} className="text-on-ink hover:text-blue-hover">
-              {t('nav.trackOrder')}
-            </Link>
-            <Link to={PATHS.FAQ} className="text-on-ink hover:text-blue-hover">
-              {t('nav.help')}
-            </Link>
-            <button
-              type="button"
-              className="cursor-pointer border-0 bg-transparent p-0 text-on-ink"
-              onClick={toggleLanguage}
-            >
-              {t('language.switchTo')}
-            </button>
-          </nav>
-        </div>
-      </div>
-      <header className="border-b border-line bg-surface sticky top-0 z-20">
-        <Container className="flex items-center justify-between gap-8 py-3.5 ">
-          <Link
-            to={PATHS.HOME}
-            className="inline-flex items-center gap-2.5"
-            aria-label={t('common:app.name')}
-          >
-            <img src={logo} alt="" className="size-11 object-contain" />
-            <span className="text-h3 font-bold tracking-[-0.02em]" aria-hidden="true">
-              <span className="text-red">work</span>
-              <span className="text-blue">TECH</span>
-            </span>
-          </Link>
+      <TopBar />
+      <header className="sticky top-0 z-20 border-b border-line bg-surface">
+        <Container className="flex items-center gap-4 py-3.5 xl:gap-8">
+          <Logo />
 
-          <nav className="flex items-center gap-1" aria-label={t('common:app.name')}>
-            <Link to={PATHS.PRODUCTS} className={LINK}>
-              {t('nav.allLaptops')}
-            </Link>
-            <Link to={PATHS.COMPARE} className={LINK}>
-              <Icon name="compare" />
-              {t('nav.compare')} <span className={COUNT}>({compareCount})</span>
-            </Link>
-            <Link to={PATHS.WISHLIST} className={LINK} aria-label={t('nav.wishlist')}>
-              <Icon name="heart" />
-            </Link>
-            <Link
-              to={user ? PATHS.ACCOUNT : PATHS.AUTH}
-              className={LINK}
-              aria-label={user ? t('nav.account') : t('nav.signIn')}
-            >
-              <Icon name="user" />
-            </Link>
+          {isStore ? (
+            <div className="hidden min-w-0 flex-1 md:flex">
+              {/* A new search in the address bar starts the field again. */}
+              <HeaderSearch key={search} id="header-search" withCategory />
+            </div>
+          ) : (
+            <nav className="hidden flex-1 items-center gap-1 md:flex" aria-label={t('nav.main')}>
+              {SHORT_LINKS.map((link) => (
+                <Link
+                  key={link.key}
+                  to={link.to}
+                  className={LINK}
+                  aria-current={link.key === current ? 'page' : undefined}
+                >
+                  {t(link.label)}
+                </Link>
+              ))}
+            </nav>
+          )}
+
+          <nav className="ms-auto flex flex-none items-center gap-1" aria-label={t('nav.tools')}>
+            {isStore && (
+              <>
+                <Link
+                  to={PATHS.COMPARE}
+                  className={LINK}
+                  aria-current={pathname === PATHS.COMPARE ? 'page' : undefined}
+                >
+                  <Icon name="compare" />
+                  {t('nav.compare')} <span className={COUNT}>({compareCount})</span>
+                </Link>
+                <Link to={PATHS.WISHLIST} className={LINK} aria-label={t('nav.wishlist')}>
+                  <Icon name="heart" />
+                </Link>
+              </>
+            )}
+            {user ? (
+              <Link to={PATHS.ACCOUNT} className={LINK} aria-label={t('nav.account')}>
+                <span
+                  className="flex size-8 items-center justify-center rounded-full bg-ink font-mono text-caption font-semibold text-surface"
+                  aria-hidden="true"
+                >
+                  {initials(user.fullName)}
+                </span>
+                <span className="hidden xl:inline" aria-hidden="true">
+                  <bdi>{user.fullName.split(' ')[0]}</bdi>
+                </span>
+              </Link>
+            ) : (
+              <Link to={PATHS.AUTH} className={LINK} aria-label={t('nav.signIn')}>
+                <Icon name="user" />
+              </Link>
+            )}
             <Link
               to={PATHS.CART}
               className={CART}
@@ -122,9 +134,34 @@ function Navbar() {
                 </span>
               )}
             </Link>
+            <button
+              type="button"
+              className="ms-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-md border border-line bg-surface text-ink md:hidden"
+              aria-label={t('menu.open')}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
+            >
+              <Icon name="menu" />
+            </button>
           </nav>
         </Container>
       </header>
+
+      {/* Home on phones: the search under the header; it scrolls away with the page. */}
+      {mobileSearch && (
+        <div className="border-b border-line bg-surface py-3.5 md:hidden">
+          <Container>
+            <HeaderSearch key={search} id="mobile-search" placeholder={t('search.short')} />
+          </Container>
+        </div>
+      )}
+
+      <MobileMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        user={user}
+        compareCount={compareCount}
+      />
     </>
   );
 }
