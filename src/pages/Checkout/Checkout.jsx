@@ -15,11 +15,9 @@ import { canPayCash } from '../../utils/canPayCash';
 import { formatPrice } from '../../utils/formatPrice';
 import { validateShipping } from '../../utils/validateShipping';
 
-// The form box and the summary box. Their h2 keeps 20px below it.
 const BOX =
   'rounded-lg border border-line bg-surface p-6 max-[601px]:p-4 [&_h2]:mx-0 [&_h2]:mt-0 [&_h2]:mb-5';
 
-// Shipping fields: label above its control; on phones an invalid control gets a red border.
 const FORM = [
   'grid gap-4',
   '[&_label]:grid [&_label]:gap-2 [&_label]:font-semibold',
@@ -28,11 +26,9 @@ const FORM = [
   'max-[601px]:[&_[aria-invalid=true]]:border-[#dc2626]',
 ].join(' ');
 
-// A delivery or payment choice: the text takes the free space, a note below it.
 const OPTION =
   'mb-3 flex items-center justify-between gap-3 rounded-md border border-line p-4 [&_input]:accent-blue [&_small]:mt-1 [&_small]:block [&_small]:text-text-muted [&_span]:flex-1';
 
-// Styled on phones only (up to 600px); wider screens show the browser button.
 const CONTINUE =
   'max-[601px]:mt-5 max-[601px]:min-h-12 max-[601px]:w-full max-[601px]:cursor-pointer max-[601px]:rounded-md max-[601px]:border-none max-[601px]:bg-blue max-[601px]:p-3 max-[601px]:font-semibold max-[601px]:text-on-blue max-[601px]:hover:opacity-90';
 

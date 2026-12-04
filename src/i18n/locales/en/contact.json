@@ -1,0 +1,64 @@
+{
+  "eyebrow": "HELP / CONTACT",
+  "title": "Talk to a person",
+  "subtitle": "Questions about a laptop, an order or a warranty claim. We reply within one working day, usually much sooner.",
+  "form": {
+    "name": {
+      "label": "Your name",
+      "placeholder": ""
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": ""
+    },
+    "topic": {
+      "label": "Topic",
+      "options": {
+        "beforeBuying": "A laptop before buying",
+        "order": "An existing order",
+        "warranty": "Warranty or return",
+        "other": "Other"
+      }
+    },
+    "orderNumber": {
+      "label": "Order number",
+      "optional": "(if any)",
+      "placeholder": "WT-000000-0000"
+    },
+    "message": {
+      "label": "Message",
+      "placeholder": "Model, what you need, and anything you already tried."
+    },
+    "privacyNote": "We only use your details to answer this message.",
+    "submit": "Send message"
+  },
+  "info": {
+    "phone": {
+      "label": "PHONE",
+      "value": "[Store phone number]",
+      "note": "Sat–Thu, 10:00–22:00"
+    },
+    "whatsapp": {
+      "label": "WHATSAPP",
+      "value": "[WhatsApp number]",
+      "note": "Photos of the issue help us reply faster"
+    },
+    "email": {
+      "label": "EMAIL",
+      "value": "[support email]",
+      "note": "One working day"
+    },
+    "pickup": {
+      "label": "PICK-UP POINT",
+      "value": "[Store address]"
+    }
+  },
+  "map": {
+    "label": "MAP · [STORE LOCATION]"
+  },
+  "faqBanner": {
+    "title": "Quick answer?",
+    "description": "Delivery, installments and returns are in the FAQ.",
+    "link": "FAQ"
+  }
+}

@@ -56,7 +56,7 @@ function SectionOne() {
                   <img
                     alt=""
                     src={details.image}
-                    className="h-35 w-full object-contain hover:scale-105 transform transition duration-300 ease-in-out"
+                    className="h-40 w-full object-contain hover:scale-105 transform transition duration-300 ease-in-out"
                   />
                 </div>
               )}

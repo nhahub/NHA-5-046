@@ -29,15 +29,12 @@ const SCREEN_OPTIONS = [
   { value: 'any', label: 'questions.screen.options.any' },
 ];
 
-// Page title row; its h1 is the page title and the p under it is muted.
 const HEADER =
   'flex flex-wrap items-center justify-between gap-4 border-b border-ink pt-6 pb-4 [&_h1]:text-title-page [&_h1]:leading-title-page [&_h1]:font-semibold [&_h1]:tracking-title-page [&_p]:m-0 [&_p]:text-text-muted';
 
-// One question: its labels are bold; the budget field is at most 200px wide.
 const QUESTION =
   'flex flex-col gap-3 [&_:is(label,legend)]:text-ui [&_:is(label,legend)]:font-semibold [&_input[type=number]]:w-full [&_input[type=number]]:max-w-50 [&_input[type=number]]:rounded-md [&_input[type=number]]:border [&_input[type=number]]:border-line-strong [&_input[type=number]]:p-3';
 
-// An answer: an outlined chip that turns blue on hover; full width on phones.
 const OPTION =
   'flex cursor-pointer items-center gap-2 rounded-md border border-line px-4 py-3 transition-[border-color,background] duration-200 hover:border-blue hover:bg-surface-subtle max-[601px]:w-full max-[601px]:justify-center [&_input[type=radio]]:accent-blue';
 
@@ -46,7 +43,6 @@ function Finder() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Every laptop, scored on the device when the visitor submits the answers.
   useEffect(() => {
     const getProducts = async () => {
       try {
