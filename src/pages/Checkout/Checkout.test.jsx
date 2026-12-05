@@ -80,6 +80,7 @@ it('offers express delivery only in Cairo and Giza', async () => {
   expect(screen.queryByRole('radio', { name: /Express/ })).not.toBeInTheDocument();
 });
 
+// It types a whole form: 15 s, as the 5 s default is not always enough with every file running.
 it('goes through the 3 steps and saves the order', async () => {
   const user = userEvent.setup();
   api.post.mockImplementation((url, order) => Promise.resolve({ data: order }));
@@ -119,4 +120,4 @@ it('goes through the 3 steps and saves the order', async () => {
   );
   expect(await screen.findByText(/^WT-/)).toBeInTheDocument();
   expect(store.getState().cart.items).toEqual([]);
-});
+}, 15000);
