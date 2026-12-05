@@ -60,6 +60,17 @@ it.each(['/account', '/orders', '/orders/WT-10001', '/checkout', '/order-success
   },
 );
 
+it.each([
+  ['/', 'WorkTech · Better Tech. Brighter Future.'],
+  ['/cart', 'Cart · WorkTech'],
+  ['/search?q=zenbook', 'Results for “zenbook” · WorkTech'],
+  ['/no-such-page', 'Page not found · WorkTech'],
+])('names the browser tab of %s', (path, title) => {
+  openRoute(path);
+
+  expect(document.title).toBe(title);
+});
+
 it('lets a signed-in user open the account page', () => {
   openRoute('/account', 'demo-user-1');
 

@@ -15,6 +15,7 @@ import EmptyState from '../../components/ui/EmptyState';
 import ErrorState from '../../components/ui/ErrorState';
 import Skeleton from '../../components/ui/Skeleton';
 import { PATHS } from '../../constants/routes';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import api from '../../utils/api';
 
 function ProductDetailsSkeleton() {
@@ -40,6 +41,13 @@ function ProductDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [reload, setReload] = useState(0);
+
+  // The browser tab shows the laptop's name once it has loaded.
+  useDocumentTitle(
+    product
+      ? t('layout:titles.product', { name: product.name })
+      : t('layout:titles.productLoading'),
+  );
 
   useEffect(() => {
     let ignore = false;

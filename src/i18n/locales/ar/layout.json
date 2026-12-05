@@ -63,5 +63,28 @@
     "account": "الحساب",
     "help": "المساعدة",
     "currency": "ج.م."
+  },
+  "titles": {
+    "home": "WorkTech · تقنية أفضل. مستقبل أكثر إشراقًا.",
+    "products": "اللابتوبات · WorkTech",
+    "search": "البحث · WorkTech",
+    "searchFor": "نتائج «{{query}}» · WorkTech",
+    "product": "{{name}} · WorkTech",
+    "productLoading": "تفاصيل اللابتوب · WorkTech",
+    "cart": "السلة · WorkTech",
+    "checkout": "دفع آمن · WorkTech",
+    "orderSuccess": "تم تأكيد الطلب · WorkTech",
+    "auth": "تسجيل الدخول · WorkTech",
+    "account": "حسابي · WorkTech",
+    "orders": "طلباتي · WorkTech",
+    "order": "الطلب {{id}} · WorkTech",
+    "wishlist": "المفضلة · WorkTech",
+    "finder": "مساعد الاختيار · WorkTech",
+    "compare": "المقارنة · WorkTech",
+    "about": "من نحن · WorkTech",
+    "contact": "تواصل معنا · WorkTech",
+    "faq": "الأسئلة الشائعة · WorkTech",
+    "policies": "السياسات · WorkTech",
+    "notFound": "الصفحة غير موجودة · WorkTech"
   }
 }

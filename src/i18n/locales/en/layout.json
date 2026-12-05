@@ -59,5 +59,28 @@
     "account": "Account",
     "help": "Help",
     "currency": "EGP"
+  },
+  "titles": {
+    "home": "WorkTech · Better Tech. Brighter Future.",
+    "products": "Laptops · WorkTech",
+    "search": "Search · WorkTech",
+    "searchFor": "Results for “{{query}}” · WorkTech",
+    "product": "{{name}} · WorkTech",
+    "productLoading": "Laptop details · WorkTech",
+    "cart": "Cart · WorkTech",
+    "checkout": "Secure checkout · WorkTech",
+    "orderSuccess": "Order confirmed · WorkTech",
+    "auth": "Sign in · WorkTech",
+    "account": "My account · WorkTech",
+    "orders": "My orders · WorkTech",
+    "order": "Order {{id}} · WorkTech",
+    "wishlist": "Wishlist · WorkTech",
+    "finder": "Laptop Finder · WorkTech",
+    "compare": "Compare laptops · WorkTech",
+    "about": "About us · WorkTech",
+    "contact": "Contact us · WorkTech",
+    "faq": "FAQ · WorkTech",
+    "policies": "Policies · WorkTech",
+    "notFound": "Page not found · WorkTech"
   }
 }

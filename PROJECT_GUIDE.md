@@ -439,11 +439,9 @@ Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `buil
 
 Honest list of what is not done yet:
 
-- **Checkout is simulated.** "Place order" waits a second and shows Order success; it does not
-  `POST /orders`, so a new order does not appear in My orders.
+- **Payment is simulated.** "Place order" saves the order with `POST /orders` (it shows in My
+  orders), but no card is charged; the order keeps only the card's last 4 digits.
 - 6 of the 122 photos named in `db.json` are not in `public/images/` yet; a flat laptop drawing is shown instead.
-- Every browser tab is titled "WorkTech"; there is no favicon yet.
-- Compare, Checkout, Finder and Order success have style bugs that are listed and waiting for their owner.
 
 ---
 

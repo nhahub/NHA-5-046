@@ -152,6 +152,13 @@ describe('ProductDetails page', () => {
     await renderProductRoute('/products/missing-laptop');
 
     expect(screen.getByRole('heading', { name: 'Product not found' })).toBeInTheDocument();
+    expect(document.title).toBe('Laptop details · WorkTech');
+  });
+
+  it('names the browser tab after the laptop', async () => {
+    await renderProductRoute();
+
+    expect(document.title).toBe('Zenbook 14 OLED · WorkTech');
   });
 
   it('updates price, installment, URL params, and creates separate cart lines for different options', async () => {

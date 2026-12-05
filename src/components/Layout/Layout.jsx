@@ -5,15 +5,21 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Footer from './Footer';
 import Navbar from './Navbar';
 import SimpleHeader from './SimpleHeader';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { pageChrome } from '../../utils/pageChrome';
+import { pageTitle } from '../../utils/pageTitle';
 import CategoryNav from '../products/CategoryNav';
 import ToastProvider from '../ui/ToastProvider';
 
 /** Frame of every page: skip link, the page's header, the page, its footer (see pageChrome). */
 function Layout() {
   const { t } = useTranslation('layout');
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const chrome = pageChrome(pathname);
+
+  // The browser tab title (Product details sets its own: title is null there).
+  const title = pageTitle(pathname, search);
+  useDocumentTitle(title && t(`titles.${title.key}`, title.values));
 
   // Every new page opens at the top.
   useEffect(() => {
