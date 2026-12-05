@@ -9,7 +9,7 @@ function About() {
   const { t } = useTranslation('about');
   return (
     <section>
-      <div className="mx-30">
+      <div className="mx-30 mt-16">
         <div className="flex flex-col lg:flex-row justify-between items-center gap-10">
           <div className="flex-2 items-center">
             <Breadcrumbs

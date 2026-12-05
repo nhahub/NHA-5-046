@@ -10,7 +10,6 @@ const SIZES = {
   xl: 'h-13 px-6 text-[16px]',
 };
 
-// Grey when disabled, the same for every variant except outline and quiet.
 const DISABLED =
   'disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled disabled:text-surface';
 const ARIA_DISABLED =
@@ -18,11 +17,8 @@ const ARIA_DISABLED =
 const DISABLED_LIGHT =
   'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-disabled';
 
-// Primary is the navy gradient (Asmaa's Home button). It is a background image: it starts under
-// the border (or its far edge repeats there), and the disabled grey must also remove it.
 const PRIMARY = `border-transparent bg-(image:--navy-blue-gradient) bg-origin-border text-on-blue hover:brightness-120 hover:text-on-blue disabled:bg-none disabled:brightness-100 aria-disabled:bg-none aria-disabled:brightness-100 ${DISABLED}`;
 
-// Each variant sets its own border colour: two colour classes on one element would clash.
 const VARIANTS = {
   primary: PRIMARY,
   dark: `border-transparent bg-ink text-surface hover:bg-ink-hover hover:text-surface ${DISABLED}`,
@@ -34,18 +30,10 @@ const VARIANTS = {
   danger: `border-transparent h-auto min-h-8 p-0 bg-transparent text-small text-sale ${DISABLED}`,
 };
 
-// Text-only variants set their own height, padding and size.
 const TEXT_ONLY = ['link', 'danger'];
 
-// These have no hover colour of their own, so as links they take the store link hover.
 const LINK_HOVER = ['inverse', 'link', 'danger'];
 
-/**
- * The store's button. Pass `to` to render a router link styled as a button (navigation),
- * otherwise it is a <button> (an action).
- * variant: primary | dark | outline | quiet | gold | inverse | link | danger
- * size: sm (40) | md (44) | lg (48) | xl (52)
- */
 function Button({
   variant = 'primary',
   size = 'md',
@@ -61,7 +49,6 @@ function Button({
   const classes = [
     BASE,
     !TEXT_ONLY.includes(variant) && SIZES[size],
-    // An unknown variant keeps only a transparent border.
     VARIANTS[variant] ?? 'border-transparent',
     ARIA_DISABLED,
     to && LINK_HOVER.includes(variant) && 'hover:text-blue-hover',
