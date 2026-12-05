@@ -84,7 +84,8 @@
   /* Font families */
   --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-arabic: 'IBM Plex Sans Arabic', 'IBM Plex Sans', Tahoma, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  /* Plex Mono has no Arabic letters: Arabic text in a mono label takes Plex Sans Arabic. */
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
 
   /* Type scale. text-<style> is the size, leading-<style> its line height,
    * tracking-<style> its letter spacing; weight is font-normal / font-medium / font-semibold. */
