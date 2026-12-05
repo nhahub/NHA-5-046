@@ -1,7 +1,7 @@
+import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import Arrow from '../../../../assets/Arrow.svg';
 import Container from '../../../../components/ui/Container';
 import Title from '../../../../components/ui/Title';
 import { CATEGORIES } from '../../../../constants/categories';
@@ -29,13 +29,15 @@ function SectionOne() {
   const homeCategories = CATEGORIES.filter(({ key }) => key !== 'deals');
   return (
     <Container as="section">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center mt-22 mb-5">
         <div>
-          <Title as="h2" title={t('shopByUse.title')} style="text-[30px] mt-[92px] mb-[19px]" />
+          <Title as="h2" title={t('shopByUse.title')} style="text-[30px] " />
         </div>
         <div className="flex justify-center items-center gap-2">
-          <Link to={PATHS.PRODUCTS}>{t('shopByUse.all')}</Link>
-          <img alt="" src={Arrow} className="rtl:-scale-x-100" />
+          <Link to={PATHS.PRODUCTS} className="flex justify-center items-center gap-1">
+            <span className="text-blue hover:text-blue-hover">{t('shopByUse.all')}</span>
+            <ArrowRight className=" size-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 border-t border-t-(--color-line-strong) border-b border-b-(--color-line-soft) ">
