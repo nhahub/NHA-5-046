@@ -1,50 +1,49 @@
 {
-  "breadcrumb": {
-    "home": "Home",
-    "cart": "Shopping Cart"
-  },
-  "title": "Shopping Cart",
-  "itemCount_one": "{{count}} item in your cart",
-  "itemCount_other": "{{count}} items in your cart",
-  "clearCart": "Clear cart",
+  "title": "Cart",
+  "itemCount_one": "{{count}} item",
+  "itemCount_other": "{{count}} items",
+  "step": "Step 1 of 3",
   "removeItem": "Remove {{name}}",
   "continueShopping": "Continue shopping",
-  "options": {
-    "memory": "Memory",
-    "storage": "Storage",
-    "warranty": "Warranty"
+  "line": {
+    "warranty": "Warranty:",
+    "warrantyValue": "{{label}} (+{{price}})",
+    "inStock": "In stock · delivery by {{date}}",
+    "each": "{{price}} each",
+    "moveToWishlist": "Move to wishlist",
+    "moveLabel": "Move to wishlist: {{name}}",
+    "moved": "{{name}} moved to your wishlist",
+    "remove": "Remove"
   },
   "empty": {
     "title": "Your cart is empty",
     "description": "Looks like you haven't added anything to your cart yet.",
     "button": "Explore Products"
   },
-  "shipping": {
-    "remaining": "You're {{amount}} away from free shipping!",
-    "unlocked": "You've unlocked free shipping!",
-    "label": "Progress to free shipping"
-  },
   "promo": {
-    "label": "Promo Code",
-    "placeholder": "Enter promo code",
+    "label": "Promo code",
+    "placeholder": "e.g. WELCOME10",
     "apply": "Apply",
     "invalid": "Invalid promo code. Please try again.",
     "applied": "{{code}} applied"
   },
   "summary": {
-    "title": "Order Summary",
+    "title": "Order summary",
     "subtotal": "Subtotal",
-    "warranty": "Extended Warranty",
-    "shipping": "Shipping",
+    "warranty": "Extended warranty",
+    "shipping": "Delivery",
     "free": "Free",
     "discount": "Discount",
     "total": "Total",
-    "checkout": "Proceed to Checkout",
-    "secure": "Secure checkout"
+    "checkout": "Go to checkout",
+    "secure": "Card details are handled by the payment provider.",
+    "methods": "Visa · Mastercard · Installments · Cash on delivery"
   },
   "accessories": {
-    "title": "Complete your setup",
-    "add": "Add to cart",
+    "title": "Complete the setup",
+    "fits": "Fits {{size}}\" laptops",
+    "add": "+ Add",
+    "addLabel": "Add {{name}} to cart",
     "category": {
       "mouse": "Mouse",
       "sleeve": "Sleeve",

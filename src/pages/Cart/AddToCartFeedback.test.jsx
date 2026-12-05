@@ -65,6 +65,7 @@ beforeEach(() => {
   api.get.mockResolvedValue({ data: [mouse] });
 });
 
+// A long flow (about 15 clicks): 15 s, as the 5 s default is not always enough with every file running.
 it('says each add, follows it on the badge, and blocks what cannot be added', async () => {
   const user = userEvent.setup();
   renderWithProviders(<TestApp />, {
@@ -102,11 +103,12 @@ it('says each add, follows it on the badge, and blocks what cannot be added', as
   // The cart page adds accessories the same way.
   await user.click(cartLink('Cart, 5 items'));
   await waitForData();
-  await user.click(screen.getByRole('button', { name: 'Add to cart' }));
+  await user.click(screen.getByRole('button', { name: `Add ${mouse.name} to cart` }));
   // The cart page has live regions of its own, so the toast is found by its text.
   expect(screen.getByText('Added to cart successfully')).toBeInTheDocument();
   expect(cartLink('Cart, 6 items')).toBeInTheDocument();
 
-  await user.click(screen.getByRole('button', { name: 'Clear cart' }));
+  for (const remove of screen.getAllByRole('button', { name: /^Remove / }))
+    await user.click(remove);
   expect(cartLink('Cart, 0 items')).toHaveTextContent(/^Cart$/);
-});
+}, 15000);

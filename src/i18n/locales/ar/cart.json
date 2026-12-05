@@ -1,36 +1,32 @@
 {
-  "breadcrumb": {
-    "home": "الرئيسية",
-    "cart": "سلة التسوق"
-  },
-  "title": "سلة التسوق",
-  "itemCount_zero": "لا توجد منتجات في سلتك",
-  "itemCount_one": "منتج واحد في سلتك",
-  "itemCount_two": "منتجان في سلتك",
-  "itemCount_few": "{{count}} منتجات في سلتك",
-  "itemCount_many": "{{count}} منتجًا في سلتك",
-  "itemCount_other": "{{count}} منتج في سلتك",
-  "clearCart": "إفراغ السلة",
+  "title": "السلة",
+  "itemCount_zero": "لا توجد منتجات",
+  "itemCount_one": "منتج واحد",
+  "itemCount_two": "منتجان",
+  "itemCount_few": "{{count}} منتجات",
+  "itemCount_many": "{{count}} منتجًا",
+  "itemCount_other": "{{count}} منتج",
+  "step": "الخطوة 1 من 3",
   "removeItem": "حذف {{name}}",
   "continueShopping": "متابعة التسوق",
-  "options": {
-    "memory": "الذاكرة",
-    "storage": "التخزين",
-    "warranty": "الضمان"
+  "line": {
+    "warranty": "الضمان:",
+    "warrantyValue": "{{label}} (+{{price}})",
+    "inStock": "متوفر · يصل {{date}}",
+    "each": "{{price}} للقطعة",
+    "moveToWishlist": "نقل إلى المفضلة",
+    "moveLabel": "نقل إلى المفضلة: {{name}}",
+    "moved": "تم نقل {{name}} إلى المفضلة",
+    "remove": "حذف"
   },
   "empty": {
     "title": "سلة التسوق فارغة",
     "description": "يبدو أنك لم تضف أي منتجات إلى سلة التسوق حتى الآن.",
     "button": "تصفح المنتجات"
   },
-  "shipping": {
-    "remaining": "أضف منتجات بقيمة {{amount}} لتحصل على شحن مجاني!",
-    "unlocked": "مبروك! حصلت على شحن مجاني.",
-    "label": "التقدم نحو الشحن المجاني"
-  },
   "promo": {
     "label": "كود الخصم",
-    "placeholder": "أدخل كود الخصم",
+    "placeholder": "مثال: WELCOME10",
     "apply": "تطبيق",
     "invalid": "كود الخصم غير صحيح. حاول مرة أخرى.",
     "applied": "تم تطبيق {{code}}"
@@ -39,16 +35,19 @@
     "title": "ملخص الطلب",
     "subtotal": "المجموع الفرعي",
     "warranty": "الضمان الإضافي",
-    "shipping": "الشحن",
+    "shipping": "التوصيل",
     "free": "مجاني",
     "discount": "الخصم",
     "total": "الإجمالي",
     "checkout": "إتمام الشراء",
-    "secure": "عملية شراء آمنة"
+    "secure": "بيانات البطاقة تتم معالجتها لدى مزود الدفع.",
+    "methods": "فيزا · ماستركارد · تقسيط · الدفع عند الاستلام"
   },
   "accessories": {
     "title": "أكمل تجهيزاتك",
-    "add": "أضف إلى السلة",
+    "fits": "مناسبة لشاشات {{size}} بوصة",
+    "add": "+ أضف",
+    "addLabel": "أضف {{name}} إلى السلة",
     "category": {
       "mouse": "ماوس",
       "sleeve": "حافظة",

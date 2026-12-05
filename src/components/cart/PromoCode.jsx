@@ -53,7 +53,7 @@ function PromoCode({ subtotal }) {
       {/* Lines the button up with the field, under the label: 46px high (! wins over the size class). */}
       <Button
         type="submit"
-        variant="dark"
+        variant="outline"
         className="mt-[calc(var(--text-small)*var(--leading-body)+6px)] h-11.5!"
       >
         {t('promo.apply')}

@@ -8,6 +8,8 @@ import {
 /**
  * Cart item (state.cart.items[]):
  * { key, productId, kind: 'laptop' | 'accessory', name, brand, image, specsLine,
+ *   screen,         // laptop screen in inches (null for accessories and older lines)
+ *   basePrice,      // price without options
  *   price,          // unit price with every chosen option (base + memory + storage + warranty)
  *   warrantyDelta,  // the warranty part of price, 0 for accessories
  *   options,        // { memory, storage, warranty } labels, or null for accessories
