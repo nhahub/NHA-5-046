@@ -60,5 +60,9 @@
     "title": "Quick answer?",
     "description": "Delivery, installments and returns are in the FAQ.",
     "link": "FAQ"
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "contact": "Contact"
   }
 }
