@@ -88,6 +88,14 @@ export default [
   },
 
   {
+    // Vercel Functions (the deployed mock API) run on Node.
+    files: ['api/**/*.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+
+  {
     files: ['**/*.test.{js,jsx}', 'src/test/**/*.js'],
     languageOptions: {
       globals: globals.vitest,

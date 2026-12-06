@@ -329,7 +329,9 @@ in the `auth` slice in the browser. There is no real security, by design (out of
 `/auth` with the page they wanted in `state.from`, and comes back there after signing in.
 
 **Deploy:** `vercel.json` rewrites every path to `index.html`, so opening `/orders/WT-10002`
-directly works on Vercel.
+directly works on Vercel. On Vercel the mock API is `api/index.js`, a Vercel Function that runs
+json-server on `db.json` at `/api/*` (the project sets `VITE_API_URL=/api`). It keeps the data in
+memory: orders placed on the live site last until Vercel stops the function after some idle time.
 
 ---
 
