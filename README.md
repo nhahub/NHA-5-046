@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src/assets/worktech-logo.jpg" alt="WorkTech logo" width="96" />
+<img src="src/assets/worktech-logo.png" alt="WorkTech logo" width="96" />
 
 # WorkTech
 
@@ -13,10 +13,12 @@ side-by-side comparison and a Laptop Finder. In English and Arabic, on phone, ta
 ![Vite](https://img.shields.io/badge/Vite-build-0b1526?logo=vite&logoColor=white)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-state-0264cf?logo=redux&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-0b1526?logo=tailwindcss&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-215_passing-146c3a)
+![Tests](https://img.shields.io/badge/tests-316_passing-146c3a)
 ![Languages](<https://img.shields.io/badge/languages-EN_·_AR_(RTL)-f7a909>)
 
 DEPI Round 5 graduation project · React Front-End track · group ALX5_SWD2_S1
+
+**Live demo: [work-tech-six.vercel.app](https://work-tech-six.vercel.app)**
 
 </div>
 
@@ -34,8 +36,9 @@ DEPI Round 5 graduation project · React Front-End track · group ALX5_SWD2_S1
 | 🧭  | **Laptop Finder**        | Four questions (budget, use, portability, screen), then ranked laptops with the reason each one fits.                                                            |
 | 📊  | **Value Score**          | A 0–10 bar on every laptop: how much you get for the price.                                                                                                      |
 | 💳  | **Monthly installments** | 6, 12, 24 or 36 months, on every card and on the product page.                                                                                                   |
-| 🛒  | **Cart and checkout**    | Quantities, promo code (`WELCOME10`), free shipping from 20,000 EGP, express delivery, and a checkout with shipping, delivery and payment.                       |
-| 👤  | **Account**              | Sign in or register, profile, address book, notifications, My orders with status tracking and cancel, and a wishlist with price-drop alerts.                     |
+| 🛒  | **Cart and checkout**    | Quantities, promo code (`WELCOME10`), accessories, free shipping from 20,000 EGP, express delivery, and a 3-step checkout (shipping, payment, review).           |
+| 👤  | **Account**              | Sign in or register (keep me signed in), profile, address book, My orders with status tracking and cancel, and a wishlist with price-drop alerts.                |
+| ❓  | **Help pages**           | About, a contact form, an FAQ with search and topics, and the shipping, returns and warranty policies.                                                           |
 | 🌍  | **English and Arabic**   | Every screen in both languages; Arabic is fully right-to-left.                                                                                                   |
 | 📱  | **Responsive**           | Designed for desktop (1440), tablet (834) and phone (390).                                                                                                       |
 
@@ -52,13 +55,13 @@ DEPI Round 5 graduation project · React Front-End track · group ALX5_SWD2_S1
 ## Try it
 
 ```bash
-git clone https://github.com/salemsalehtech/Work_Tech.git
-cd Work_Tech
+git clone https://github.com/nhahub/NHA-5-046.git WorkTech
+cd WorkTech
 npm ci
 cp .env.example .env   # Windows PowerShell: copy .env.example .env
 ```
 
-Run the mock API and the store in two terminals:
+Run the mock API and the store in two terminals (the live site runs the same API on Vercel at `/api`):
 
 ```bash
 npm run api   # the mock API at http://localhost:3001
@@ -83,14 +86,16 @@ Requirements: Node.js 24 or later (see `.nvmrc`) and npm.
 | Languages    | i18next, react-i18next (English / Arabic, RTL)                    |
 | Testing      | Vitest, React Testing Library, jsdom                              |
 | Code quality | ESLint, Prettier, Husky, lint-staged, commitlint                  |
-| Hosting      | Vercel                                                            |
+| Hosting      | Vercel: the site, and the mock API as a Vercel Function (`/api`)  |
 
 ## Documentation
 
-| Document                             | What is in it                                                                                               |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| [PROJECT_GUIDE.md](PROJECT_GUIDE.md) | How the project is built and why: structure, data flow, mock API, Redux, routing, languages, business rules |
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Colours, type, spacing, and every UI component with its props                                               |
+| Document                                                                            | What is in it                                                                                               |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [PROJECT_GUIDE.md](PROJECT_GUIDE.md)                                                | How the project is built and why: structure, data flow, mock API, Redux, routing, languages, business rules |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)                                                | Colours, type, spacing, and every UI component with its props                                               |
+| [Project documentation (PDF)](docs/WorkTech-project-documentation.pdf)              | Overview, team and plan, requirements, how it works, testing, run and deploy                                |
+| [Infographic](docs/WorkTech-infographic.png) ([PDF](docs/WorkTech-infographic.pdf)) | The whole project on one page                                                                               |
 
 ## Project structure
 
@@ -135,7 +140,7 @@ Details in [PROJECT_GUIDE.md](PROJECT_GUIDE.md#4-folder-structure).
 | Wassim Gomaa El-Sakka          | Catalog and product details                |
 | Zein El-Din Amr El-Sayed Ahmed | Cart, checkout, compare and Finder scoring |
 | Abdelrahman Hany Mohamed       | Account, orders and wishlist               |
-| Fares Ahmed Mostafa Slim       | Content pages and product photos           |
+| Fares Ahmed Mostafa Slim       | About, Contact, FAQ, Policies and photos   |
 
 Instructor: Eng. Abdelwahab · Digital Egypt Pioneers Initiative (DEPI), Round 5.
 
