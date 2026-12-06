@@ -105,10 +105,12 @@ it('searches the catalog, in a category when one is chosen', async () => {
 });
 
 it('shows the content links in the short header, the current one marked', () => {
-  renderWithProviders(<Navbar variant="short" current="about" />, {
+  renderWithProviders(<Navbar variant="short" current="contact" />, {
     reducer: { auth: authReducer, cart: cartReducer, compare: compareReducer },
   });
-  expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+  const main = within(screen.getByRole('navigation', { name: 'Main' }));
+  expect(main.getByRole('link', { name: 'Contact' })).toHaveAttribute('aria-current', 'page');
+  expect(main.getByRole('link', { name: 'Help' })).not.toHaveAttribute('aria-current');
   expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
 });
 

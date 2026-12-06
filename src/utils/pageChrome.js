@@ -10,9 +10,10 @@ const SIMPLE = {
 };
 
 // Content pages: a shorter main row of links in place of the search. The value is the link marked.
+// Contact has a link of its own (Salem's call, 6 Dec); Figma marks Help there.
 const SHORT = {
   [PATHS.ABOUT]: 'about',
-  [PATHS.CONTACT]: 'help',
+  [PATHS.CONTACT]: 'contact',
   [PATHS.FAQ]: 'help',
   [PATHS.POLICIES]: 'help',
 };

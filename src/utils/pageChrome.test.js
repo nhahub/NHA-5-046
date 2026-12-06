@@ -30,6 +30,7 @@ describe('pageChrome', () => {
 
   it('gives content pages and the 404 page the short header', () => {
     expect(pageChrome('/about')).toEqual({ header: 'short', current: 'about', footer: 'compact' });
+    expect(pageChrome('/contact')).toMatchObject({ header: 'short', current: 'contact' });
     expect(pageChrome('/faq')).toMatchObject({ header: 'short', current: 'help' });
     expect(pageChrome('/no-such-page')).toEqual({
       header: 'short',

@@ -15,8 +15,11 @@ import Container from '../ui/Container';
 import Icon from '../ui/Icon';
 
 // Shown from the tablet width; turn blue on hover like every store link. The current one is underlined.
-const LINK =
-  'hidden h-11 items-center gap-2 px-3 text-ui font-medium text-ink hover:text-blue-hover aria-[current=page]:shadow-nav md:inline-flex';
+const LINK_BASE =
+  'hidden h-11 items-center gap-2 text-ui font-medium text-ink hover:text-blue-hover aria-[current=page]:shadow-nav md:inline-flex';
+const LINK = `${LINK_BASE} px-3`;
+// The six content links share the tablet row: tighter below 1200px, never on two lines.
+const SHORT_LINK = `${LINK_BASE} whitespace-nowrap px-2 xl:px-3`;
 const COUNT = 'font-mono text-caption text-text-muted';
 
 // Dark cart button, a little lighter on hover. relative: the badge sits on its corner.
@@ -35,6 +38,7 @@ const SHORT_LINKS = [
   { key: 'finder', to: PATHS.FINDER, label: 'nav.finder' },
   { key: 'compare', to: PATHS.COMPARE, label: 'nav.compare' },
   { key: 'about', to: PATHS.ABOUT, label: 'nav.about' },
+  { key: 'contact', to: PATHS.CONTACT, label: 'nav.contact' },
   { key: 'help', to: PATHS.FAQ, label: 'nav.help' },
 ];
 
@@ -78,7 +82,7 @@ function Navbar({ variant = 'store', current = null, mobileSearch = false }) {
                 <Link
                   key={link.key}
                   to={link.to}
-                  className={LINK}
+                  className={SHORT_LINK}
                   aria-current={link.key === current ? 'page' : undefined}
                 >
                   {t(link.label)}
