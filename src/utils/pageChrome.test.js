@@ -28,6 +28,10 @@ describe('pageChrome', () => {
     }
   });
 
+  it('gives sign in no header and no footer: it is a split screen of its own', () => {
+    expect(pageChrome('/auth')).toEqual({ header: 'none', footer: 'none' });
+  });
+
   it('gives content pages and the 404 page the short header', () => {
     expect(pageChrome('/about')).toEqual({ header: 'short', current: 'about', footer: 'compact' });
     expect(pageChrome('/contact')).toMatchObject({ header: 'short', current: 'contact' });

@@ -36,9 +36,8 @@ function Layout() {
         >
           {t('skipToContent')}
         </a>
-        {chrome.header === 'simple' ? (
-          <SimpleHeader page={chrome.simple} />
-        ) : (
+        {chrome.header === 'simple' && <SimpleHeader page={chrome.simple} />}
+        {(chrome.header === 'store' || chrome.header === 'short') && (
           <Navbar
             variant={chrome.header}
             current={chrome.current}

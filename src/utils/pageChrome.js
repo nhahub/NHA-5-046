@@ -26,13 +26,16 @@ const matches = (patterns, pathname) =>
 
 /**
  * Which header and footer a page gets (Figma, design system Header and Footer):
- * - header: store (search) | short (content links) | simple (logo + one item)
+ * - header: store (search) | short (content links) | simple (logo + one item) | none
  * - footer: full | compact | simple (white row) | none
+ * Sign in (/auth) is a split screen of its own: no header, no footer.
  * - simple: which simple header; current: the link marked in the short header;
  *   categories: the category row; mobileSearch: the search row under the header on phones.
  * An unknown path is the 404 page, which uses the short header.
  */
 export function pageChrome(pathname) {
+  if (pathname === PATHS.AUTH) return { header: 'none', footer: 'none' };
+
   if (SIMPLE[pathname]) {
     return {
       header: 'simple',
