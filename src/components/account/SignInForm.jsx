@@ -1,20 +1,25 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
+import { Link } from 'react-router-dom';
 
 import DemoCredentials from './DemoCredentials';
+import { PATHS } from '../../constants/routes';
 import { useForm } from '../../hooks/useForm';
 import { signIn } from '../../redux/authSlice';
 import { DEMO_ACCOUNT } from '../../utils/demoAccounts';
 import { validateSignIn } from '../../utils/validation';
 import Button from '../ui/Button';
+import Checkbox from '../ui/Checkbox';
 import Input from '../ui/Input';
 import PasswordInput from '../ui/PasswordInput';
+
+const INITIAL_VALUES = { email: '', password: '', remember: true };
 
 function SignInForm() {
   const { t } = useTranslation('account');
   const dispatch = useDispatch();
-  const form = useForm({ initialValues: { email: '', password: '' }, validate: validateSignIn });
+  const form = useForm({ initialValues: INITIAL_VALUES, validate: validateSignIn });
   // The values that were refused: the message goes away as soon as they change.
   const [refused, setRefused] = useState(null);
 
@@ -51,7 +56,18 @@ function SignInForm() {
           label={t('fields.password')}
           autoComplete="current-password"
           error={errorText('password')}
+          // The demo has no password reset: support answers it from the Contact page.
+          action={
+            <Link to={PATHS.CONTACT} className="text-small font-semibold">
+              {t('signIn.forgot')}
+            </Link>
+          }
           {...form.field('password')}
+        />
+        <Checkbox
+          label={t('signIn.remember')}
+          checked={form.values.remember}
+          onChange={(event) => form.setValue('remember', event.target.checked)}
         />
         <Button type="submit" size="xl" fullWidth>
           {t('signIn.submit')}
@@ -60,7 +76,7 @@ function SignInForm() {
 
       <DemoCredentials
         account={DEMO_ACCOUNT}
-        onUse={({ email, password }) => form.reset({ email, password })}
+        onUse={({ email, password }) => form.reset({ ...form.values, email, password })}
       />
     </>
   );

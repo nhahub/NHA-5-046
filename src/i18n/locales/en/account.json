@@ -4,9 +4,12 @@
     "signIn": "Sign in",
     "register": "Create account"
   },
+  "backToStore": "Back to store",
   "signIn": {
     "title": "Welcome back",
-    "text": "Sign in to see your orders and saved laptops.",
+    "text": "Sign in with the email you ordered with.",
+    "forgot": "Forgot password?",
+    "remember": "Keep me signed in on this device",
     "submit": "Sign in"
   },
   "register": {
@@ -17,10 +20,10 @@
     "note": "Demo store: accounts are saved in this browser only."
   },
   "welcome": {
-    "title": "One account for every laptop you are considering.",
-    "track": "Track every order until it is delivered",
-    "alerts": "Save laptops and hear when their price drops",
-    "compare": "Keep your comparisons for later"
+    "title": "One account for your orders, saved laptops and comparisons.",
+    "track": "Track every order from packing to your door",
+    "alerts": "Get an alert when a saved laptop drops in price",
+    "compare": "Keep comparisons and Finder results between visits"
   },
   "demo": {
     "title": "Demo account",

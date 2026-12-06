@@ -59,6 +59,28 @@ describe('sign in', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
+  it('signs in for this browser session only when "Keep me signed in" is off', async () => {
+    const { store } = renderAuth();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Use the demo account' }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'Keep me signed in on this device' }),
+    );
+    await submit('Sign in');
+
+    expect(store.getState().auth).toMatchObject({ userId: 'demo-user-1', remember: false });
+  });
+
+  it('links back to the store and to support for a forgotten password', () => {
+    renderAuth();
+
+    expect(screen.getByRole('link', { name: /Back to store/ })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Forgot password?' })).toHaveAttribute(
+      'href',
+      '/contact',
+    );
+  });
+
   it('focuses the first wrong field', async () => {
     renderAuth();
 
