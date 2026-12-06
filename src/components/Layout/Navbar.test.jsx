@@ -91,17 +91,14 @@ function renderWithLocation(ui) {
   );
 }
 
-it('searches the catalog, in a category when one is chosen', async () => {
+it('searches the catalog from the search bar alone (the categories are in the row below)', async () => {
   const user = userEvent.setup();
   renderWithLocation(<Navbar />);
 
+  expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
   await user.type(screen.getByRole('searchbox', { name: 'Search laptops' }), 'zenbook');
   await user.click(screen.getByRole('button', { name: 'Search' }));
   expect(screen.getByTestId('location')).toHaveTextContent('/search?q=zenbook');
-
-  await user.selectOptions(screen.getByRole('combobox', { name: 'Category' }), 'gaming');
-  await user.click(screen.getByRole('button', { name: 'Search' }));
-  expect(screen.getByTestId('location')).toHaveTextContent('/search?q=zenbook&category=gaming');
 });
 
 it('shows the content links in the short header, the current one marked', () => {

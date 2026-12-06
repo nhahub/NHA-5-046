@@ -32,7 +32,6 @@
     "label": "Search laptops",
     "placeholder": "Model, brand or processor",
     "short": "Search laptops",
-    "category": "Category",
     "submit": "Search"
   },
   "menu": {

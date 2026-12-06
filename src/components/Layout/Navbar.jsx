@@ -74,7 +74,7 @@ function Navbar({ variant = 'store', current = null, mobileSearch = false }) {
           {isStore ? (
             <div className="hidden min-w-0 flex-1 md:flex">
               {/* A new search in the address bar starts the field again. */}
-              <HeaderSearch key={search} id="header-search" withCategory />
+              <HeaderSearch key={search} id="header-search" />
             </div>
           ) : (
             <nav className="hidden flex-1 items-center gap-1 md:flex" aria-label={t('nav.main')}>
