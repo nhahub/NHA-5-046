@@ -14,7 +14,10 @@ const reducers = {
   auth: (state = { user: null }) => state,
 };
 
-beforeEach(() => window.localStorage.clear());
+beforeEach(() => {
+  window.localStorage.clear();
+  window.sessionStorage.clear();
+});
 
 it('fills fields missing from an older save with their defaults', () => {
   window.localStorage.setItem('worktech:cart', JSON.stringify({ items: ['a'] }));
@@ -32,4 +35,23 @@ it('saves a slice when it changes', () => {
   store.dispatch(cart.actions.add('x'));
   expect(JSON.parse(window.localStorage.getItem('worktech:cart')).items).toEqual(['x']);
   stop();
+});
+
+it('keeps a sign-in without "Keep me signed in" until the browser is closed', () => {
+  const auth = createSlice({
+    name: 'auth',
+    initialState: { userId: null, accounts: [], remember: true },
+    reducers: { set: (state, { payload }) => ({ ...state, ...payload }) },
+  });
+  const withAuth = { ...reducers, auth: auth.reducer };
+  const store = configureStore({ reducer: withAuth });
+  const stop = persistStore(store);
+  store.dispatch(auth.actions.set({ userId: 'user-1', remember: false }));
+  stop();
+
+  expect(JSON.parse(window.localStorage.getItem('worktech:auth')).userId).toBeNull();
+  expect(loadPersistedState(withAuth).auth.userId).toBe('user-1');
+
+  window.sessionStorage.clear(); // The browser was closed.
+  expect(loadPersistedState(withAuth).auth.userId).toBeNull();
 });

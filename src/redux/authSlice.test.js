@@ -89,5 +89,5 @@ it('ignores a profile change without a user', () => {
   const store = createStore();
   store.dispatch(updateProfile({ fullName: 'Nobody' }));
 
-  expect(store.getState().auth).toEqual({ userId: null, accounts: [] });
+  expect(store.getState().auth).toEqual({ userId: null, accounts: [], remember: true });
 });
