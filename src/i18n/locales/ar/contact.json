@@ -5,19 +5,20 @@
   "form": {
     "name": {
       "label": "الاسم",
-      "placeholder": ""
+      "placeholder": "اكتب اسمك"
     },
     "email": {
       "label": "البريد الإلكتروني",
-      "placeholder": ""
+      "placeholder": "name@example.com"
     },
     "topic": {
       "label": "الموضوع",
       "options": {
         "beforeBuying": "استفسار عن لابتوب قبل الشراء",
         "order": "متابعة طلب حالي",
-        "warranty": "الضمان أو الاسترجاع",
-        "other": "أخرى"
+        "warranty": "الضمان أو الإصلاح",
+        "return": "الاسترجاع أو استرداد المبلغ",
+        "other": "موضوع آخر"
       }
     },
     "orderNumber": {
@@ -30,7 +31,15 @@
       "placeholder": "اذكر الموديل، وما تحتاجه، وأي خطوات جربتها بالفعل."
     },
     "privacyNote": "نستخدم بياناتك فقط للرد على هذه الرسالة.",
-    "submit": "إرسال الرسالة"
+    "submit": "إرسال الرسالة",
+    "sent": "تم إرسال رسالتك، وسنرد عليك خلال يوم عمل واحد."
+  },
+  "errors": {
+    "nameRequired": "اكتب اسمك.",
+    "emailRequired": "اكتب بريدك الإلكتروني.",
+    "emailInvalid": "اكتب بريداً إلكترونياً صحيحاً، مثل name@example.com.",
+    "orderNumberInvalid": "رقم الطلب يبدأ بـ WT-، مثل WT-10007.",
+    "messageRequired": "اكتب رسالتك."
   },
   "info": {
     "phone": {
@@ -54,7 +63,8 @@
     }
   },
   "map": {
-    "label": "الخريطة · [موقع المتجر]"
+    "label": "الخريطة · [موقع المتجر]",
+    "title": "نقطة الاستلام على الخريطة"
   },
   "faqBanner": {
     "title": "تبحث عن إجابة سريعة؟",

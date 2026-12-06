@@ -5,19 +5,20 @@
   "form": {
     "name": {
       "label": "Your name",
-      "placeholder": ""
+      "placeholder": "Enter your name"
     },
     "email": {
       "label": "Email",
-      "placeholder": ""
+      "placeholder": "name@example.com"
     },
     "topic": {
       "label": "Topic",
       "options": {
         "beforeBuying": "A laptop before buying",
         "order": "An existing order",
-        "warranty": "Warranty or return",
-        "other": "Other"
+        "warranty": "Warranty or repair",
+        "return": "Return or refund",
+        "other": "Something else"
       }
     },
     "orderNumber": {
@@ -30,7 +31,15 @@
       "placeholder": "Model, what you need, and anything you already tried."
     },
     "privacyNote": "We only use your details to answer this message.",
-    "submit": "Send message"
+    "submit": "Send message",
+    "sent": "Message sent. We will reply within one working day."
+  },
+  "errors": {
+    "nameRequired": "Enter your name.",
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "Enter a valid email, like name@example.com.",
+    "orderNumberInvalid": "Order numbers start with WT-, like WT-10007.",
+    "messageRequired": "Write your message."
   },
   "info": {
     "phone": {
@@ -54,7 +63,8 @@
     }
   },
   "map": {
-    "label": "MAP · [STORE LOCATION]"
+    "label": "MAP · [STORE LOCATION]",
+    "title": "The pick-up point on the map"
   },
   "faqBanner": {
     "title": "Quick answer?",

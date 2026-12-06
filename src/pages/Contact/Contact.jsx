@@ -1,49 +1,60 @@
 import { ArrowRight } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import Breadcrumbs from '../../components/ui/Breadcrumbs';
+import Button from '../../components/ui/Button';
+import Container from '../../components/ui/Container';
+import Field from '../../components/ui/Field';
+import Input from '../../components/ui/Input';
+import Select from '../../components/ui/Select';
 import Title from '../../components/ui/Title';
-import Toast from '../../components/ui/Toast';
 import { PATHS } from '../../constants/routes';
+import { useForm } from '../../hooks/useForm';
+import { useToast } from '../../hooks/useToast';
+import { describedBy } from '../../utils/describedBy';
+import { isEmail } from '../../utils/validators';
 
-const SHOW_MS = 3000;
-const EXIT_MS = 200;
+const TOPICS = ['beforeBuying', 'order', 'warranty', 'return', 'other'];
+const INFO = ['phone', 'whatsapp', 'email', 'pickup'];
+const EMPTY = { name: '', email: '', topic: TOPICS[0], orderNumber: '', message: '' };
+
+// Error codes (keys of contact:errors). The order number is optional; when given it starts with WT-.
+function validate({ name, email, orderNumber, message }) {
+  const errors = {};
+  if (!name.trim()) errors.name = 'nameRequired';
+  if (!email.trim()) errors.email = 'emailRequired';
+  else if (!isEmail(email)) errors.email = 'emailInvalid';
+  if (orderNumber.trim() && !/^WT-[\d-]+$/i.test(orderNumber.trim())) {
+    errors.orderNumber = 'orderNumberInvalid';
+  }
+  if (!message.trim()) errors.message = 'messageRequired';
+  return errors;
+}
+
+// The message box: the look of Input, taller and resizable.
+const TEXTAREA =
+  'min-h-37.5 w-full resize-y rounded-md border border-line-strong bg-surface p-3 text-body text-text placeholder:text-text-muted hover:border-text-muted aria-invalid:border-sale';
+
+// The pick-up point (Alexandria) on Google Maps, with its labels in the page language.
+const mapUrl = (lang) =>
+  `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d218360.4310268467!2d29.79007479001596!3d31.22400577124505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5c49126710fd3%3A0xb4e0cda629ee6bb9!2sAlexandria%2C%20Alexandria%20Governorate!5e0!3m2!1s${lang}!2seg!4v1796473658439!5m2!1s${lang}!2seg`;
+
 function Contact() {
-  const { t } = useTranslation('contact');
+  const { t, i18n } = useTranslation('contact');
+  const toast = useToast();
+  const form = useForm({ initialValues: EMPTY, validate });
+  const errorOf = (name) => form.errorOf(name) && t(`errors.${form.errorOf(name)}`);
+  const messageError = errorOf('message');
 
-  const [toast, setToast] = useState(null);
-  const [exiting, setExiting] = useState(false);
-
-  const exitTimer = useRef(null);
-  const hideTimer = useRef(null);
-  const clearTimers = () => {
-    clearTimeout(exitTimer.current);
-    clearTimeout(hideTimer.current);
-  };
-  const triggerToast = (title, tone = 'success') => {
-    clearTimers();
-    setExiting(false);
-    setToast({ title, tone });
-
-    exitTimer.current = setTimeout(() => setExiting(true), SHOW_MS);
-    hideTimer.current = setTimeout(() => setToast(null), SHOW_MS + EXIT_MS);
-  };
-
-  useEffect(() => clearTimers, []);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-
+  // No back end: the message is "sent", the form empties and a toast says so.
+  const send = () => {
     form.reset();
-
-    triggerToast('Message sent successfully');
+    toast.show({ title: t('form.sent') });
   };
+
   return (
-    <section className="mx-30 mt-16">
+    <Container as="section" className="pt-10 pb-18">
       <div>
         <Breadcrumbs
           items={[
@@ -51,133 +62,125 @@ function Contact() {
             { label: t('breadcrumb.contact') },
           ]}
         />
-        <Title title="Talk to a person" style="text-[48px] my-2" />
-        <p className=" text-text-body text-[17px] max-w-150">
-          Questions about a laptop, an order or a warranty claim. We reply within one working day,
-          usually much sooner.
+        <Title
+          as="h1"
+          title={t('title')}
+          style="mt-2 text-h2 leading-title-help tracking-title-help xl:text-title-help"
+        />
+        <p className="m-0 mt-2.5 max-w-150 text-lead leading-[1.6] text-text-body">
+          {t('subtitle')}
         </p>
       </div>
-      <div className="flex flex-col lg:flex-row gap-5 justify-between">
-        <div>
-          <form onSubmit={handleSubmit} className="border border-ink-border rounded-lg p-8 mt-8">
-            <div className="grid grid-cols-1 justify-items-center gap-5 md:grid-cols-2">
-              <div className="pb-3 w-full">
-                <p className="pb-2 text-ink text-body font-semibold">Your Name</p>
-                <input
-                  type="text"
-                  required
-                  placeholder="Enter Your Name"
-                  className="rounded-md outline-0 border border-line-strong max-w-full p-2 w-75 "
-                  name="name"
-                />
-              </div>
-              <div className="pb-3 w-full">
-                <p className="pb-2 text-ink text-body font-semibold">Email</p>
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter Your Email"
-                  className="rounded-md outline-0 border border-line-strong max-w-full p-2 w-75 "
-                  name="email"
-                />
-              </div>
-              <div className="pb-3 w-full">
-                <p className="pb-2 text-ink text-body font-semibold">Topic</p>
-                <input
-                  type="text"
-                  placeholder="Enter Your Name"
-                  className="rounded-md outline-0 border border-line-strong max-w-full p-2 w-75 "
-                  name="topic"
-                />
-              </div>
-              <div className="pb-3 w-full">
-                <p className="pb-2 text-ink text-body font-semibold">Order Number</p>
-                <input
-                  type="text"
-                  required
-                  placeholder="Enter Your Name"
-                  className="rounded-md outline-0 border border-line-strong max-w-full w-75  p-2"
-                  name="orderNumber"
-                />
-              </div>
-            </div>
-            <div className="py-3 w-full ">
-              <p className="pb-2 text-ink text-body font-semibold">Message</p>
-              <textarea
-                rows={4}
-                placeholder="Model, what you need, and anything you already tried."
-                className="rounded-md outline-0 border border-line-strong p-2 w-full"
-                name="message"
-              />
-            </div>
-            <div className="flex flex-col lg:flex-row justify-between items-center gap-3 pt-5">
-              <p className="text-text-muted text-body">
-                We only use your details to answer this message.
-              </p>
-              <button
-                type="submit"
-                className="bg-(image:--navy-blue-gradient) border-none rounded-md text-surface cursor-pointer hover:brightness-110 transition-colors duration-300 px-6 py-3"
-              >
-                Send Message
-              </button>
-            </div>
-          </form>
-          {toast && (
-            <div
-              className="absolute top-3/4 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-4 rounded shadow"
-              role="status"
-              aria-live="polite"
+      <div className="mt-8 grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <form
+          noValidate
+          onSubmit={form.handleSubmit(send)}
+          className="rounded-lg border border-ink p-6 md:p-8"
+        >
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Input
+              id="contact-name"
+              label={t('form.name.label')}
+              placeholder={t('form.name.placeholder')}
+              autoComplete="name"
+              size="lg"
+              {...form.field('name')}
+              error={errorOf('name')}
+            />
+            <Input
+              id="contact-email"
+              type="email"
+              label={t('form.email.label')}
+              placeholder={t('form.email.placeholder')}
+              autoComplete="email"
+              size="lg"
+              {...form.field('email')}
+              error={errorOf('email')}
+            />
+            <Select
+              id="contact-topic"
+              label={t('form.topic.label')}
+              options={TOPICS.map((topic) => ({
+                value: topic,
+                label: t(`form.topic.options.${topic}`),
+              }))}
+              size="lg"
+              {...form.field('topic')}
+            />
+            <Input
+              id="contact-order"
+              label={t('form.orderNumber.label')}
+              optionalText={t('form.orderNumber.optional')}
+              placeholder={t('form.orderNumber.placeholder')}
+              size="lg"
+              {...form.field('orderNumber')}
+              error={errorOf('orderNumber')}
+            />
+            <Field
+              id="contact-message"
+              label={t('form.message.label')}
+              error={messageError}
+              className="md:col-span-2"
             >
-              <Toast title={toast.title} tone={toast.tone} exiting={exiting} />
-            </div>
-          )}
-        </div>
-        <div className="border-t border-ink p-2">
-          <div className="border-b border-line-strong py-3">
-            <p className="text-text-muted text-mono-xs">PHONE</p>
-            <p className="py-2">Store phone number</p>
-            <p className="text-text-muted text-mono-xs">Sat-Thu, 10:00-22:00</p>
+              <textarea
+                id="contact-message"
+                placeholder={t('form.message.placeholder')}
+                className={TEXTAREA}
+                aria-invalid={messageError ? true : undefined}
+                aria-describedby={describedBy('contact-message', { error: messageError })}
+                {...form.field('message')}
+              />
+            </Field>
           </div>
-          <div className="border-b border-line-strong py-3">
-            <p className="text-text-muted text-mono-xs">WHATSAPP</p>
-            <p className="py-2">WhatsApp number</p>
-            <p className="text-text-muted text-mono-xs">Photos of the issue help us reply faster</p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="m-0 text-caption text-text-muted">{t('form.privacyNote')}</p>
+            <Button type="submit" size="xl">
+              {t('form.submit')}
+            </Button>
           </div>
-          <div className="border-b border-line-strong py-3">
-            <p className="text-text-muted text-mono-xs">EMAIL</p>
-            <p className="py-2">support email</p>
-            <p className="text-text-muted text-mono-xs">One working day</p>
-          </div>
-          <div className="border-b border-line-strong py-3">
-            <p className="text-text-muted text-mono-xs">PICK-UP POINT</p>
-            <p className="py-2">Store address</p>
-          </div>
-          <div className="relative w-full overflow-hidden shadow-sm py-3">
-            <iframe
-              title="our location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d218360.4310268467!2d29.79007479001596!3d31.22400577124505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5c49126710fd3%3A0xb4e0cda629ee6bb9!2sAlexandria%2C%20Alexandria%20Governorate!5e0!3m2!1sen!2seg!4v1796473658439!5m2!1sen!2seg"
-              className="w-full h-[220px] border-0 rounded-md"
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-          <div className=" border border-line-soft rounded-lg px-6 py-5">
-            <p className="text-ink text-body pb-2">Quick answer?</p>
-            <div className="flex flex-col md:flex-row justify-between gap-3 ">
-              <p className="text-text-muted text-[13px]">
-                Delivery, installments and returns are in the FAQ.
-              </p>
-
-              <Link to={PATHS.FAQ} className="flex justify-center items-center gap-1 px-2">
-                <span className=" text-card-title font-semibold text-blue">FAQ</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+        </form>
+        <aside className="flex flex-col gap-4">
+          <dl className="m-0 border-t border-ink">
+            {INFO.map((key) => (
+              <div key={key} className="border-b border-line py-4">
+                <dt className="font-mono text-mono-xs leading-mono-xs text-text-muted uppercase">
+                  {t(`info.${key}.label`)}
+                </dt>
+                <dd className="m-0 mt-1 text-lead font-semibold">{t(`info.${key}.value`)}</dd>
+                {key !== 'pickup' && (
+                  <dd className="m-0 mt-0.5 text-small text-text-muted">{t(`info.${key}.note`)}</dd>
+                )}
+              </div>
+            ))}
+          </dl>
+          <iframe
+            title={t('map.title')}
+            src={mapUrl(i18n.language)}
+            className="h-55 w-full rounded-lg border border-line"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <div className="rounded-lg border border-line px-6 py-5">
+            <p className="m-0 font-semibold text-ink">{t('faqBanner.title')}</p>
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+              <p className="m-0 text-small text-text-muted">{t('faqBanner.description')}</p>
+              <Link
+                to={PATHS.FAQ}
+                className="group inline-flex items-center gap-1 font-semibold text-blue hover:text-blue-hover"
+              >
+                {t('faqBanner.link')}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 rtl:-scale-x-100 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                />
               </Link>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
-    </section>
+    </Container>
   );
 }
+
 export default Contact;
