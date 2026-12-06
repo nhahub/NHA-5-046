@@ -28,7 +28,7 @@ function Footer({ variant = 'compact' }) {
         >
           <span>{t('footer.demo', { year: new Date().getFullYear() })}</span>
           <nav className="flex gap-5" aria-label={t('nav.help')}>
-            <Link to={PATHS.POLICIES}>{t('simple.returns')}</Link>
+            <Link to={`${PATHS.POLICIES}?tab=returns`}>{t('simple.returns')}</Link>
             <Link to={PATHS.CONTACT}>{t('simple.needHelp')}</Link>
           </nav>
         </Container>
@@ -85,7 +85,7 @@ function Footer({ variant = 'compact' }) {
       key: 'help',
       links: [
         { label: t('nav.shippingReturns'), to: PATHS.POLICIES },
-        { label: t('nav.warranty'), to: PATHS.POLICIES },
+        { label: t('nav.warranty'), to: `${PATHS.POLICIES}?tab=warranty` },
         { label: t('nav.faq'), to: PATHS.FAQ },
         { label: t('nav.contact'), to: PATHS.CONTACT },
         { label: t('nav.aboutUs'), to: PATHS.ABOUT },

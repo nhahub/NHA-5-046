@@ -21,37 +21,37 @@
         "headers": {
           "zone": "ZONE",
           "standard": "STANDARD",
-          "fee": "FEE UNDER 1,000 EGP",
+          "fee": "FEE UNDER {{threshold}}",
           "express": "EXPRESS"
         },
         "rows": {
           "cairo": {
             "zone": "Cairo & Giza",
             "standard": "2–4 days",
-            "fee": "75 EGP",
-            "express": "Next day · 150 EGP"
+            "fee": "{{fee}}",
+            "express": "Next day · {{expressFee}}"
           },
           "alex": {
             "zone": "Alexandria & Delta",
             "standard": "3–5 days",
-            "fee": "100 EGP",
+            "fee": "{{fee}}",
             "express": "Not available"
           },
           "canal": {
             "zone": "Canal & Upper Egypt",
             "standard": "4–6 days",
-            "fee": "125 EGP",
+            "fee": "{{fee}}",
             "express": "Not available"
           },
           "sinai": {
             "zone": "Sinai & Red Sea",
             "standard": "5–7 days",
-            "fee": "150 EGP",
+            "fee": "{{fee}}",
             "express": "Not available"
           }
         }
       },
-      "note": "Standard delivery is free everywhere for orders over 1,000 EGP."
+      "note": "Standard delivery is free everywhere for orders of {{threshold}} or more."
     },
     "receiving": {
       "title": "Receiving your order",
@@ -121,5 +121,10 @@
       "faq": "FAQ",
       "contact": "Contact"
     }
-  }
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "policies": "Policies"
+  },
+  "tabsLabel": "Policy"
 }
