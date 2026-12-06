@@ -5,16 +5,16 @@ import { controlClasses } from './controlClasses';
 import Field from './Field';
 import { describedBy } from '../../utils/describedBy';
 
-/** Labelled password field with a Show / Hide button. Same props as Input. */
+/** Labelled password field with a Show / Hide button. Same props as Input, plus Field's action. */
 const PasswordInput = forwardRef(function PasswordInput(
-  { id, label, hint, error, size = 'md', className, ...rest },
+  { id, label, hint, error, action, size = 'md', className, ...rest },
   ref,
 ) {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
 
   return (
-    <Field id={id} label={label} hint={hint} error={error} className={className}>
+    <Field id={id} label={label} hint={hint} error={error} action={action} className={className}>
       <div className="relative">
         <input
           ref={ref}
