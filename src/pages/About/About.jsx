@@ -10,7 +10,7 @@ function About() {
   return (
     <section>
       <div className="mx-30 mt-16">
-        <div className="flex flex-col lg:flex-row justify-between items-center gap-10">
+        <div className="flex flex-col xl:flex-row justify-between items-center gap-10">
           <div className="flex-2 items-center">
             <Breadcrumbs
               items={[
@@ -29,7 +29,7 @@ six engineers."
               costs you only see at checkout, and no fair way to compare.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-3 justify-items-center border-t border-ink-border flex-1 mt-10 lg:mt-55">
+          <div className="grid grid-cols-3 gap-3 justify-items-center border-t border-ink-border flex-1 mt-10 xl:mt-55">
             <div className="flex gap-1">
               <div>
                 <p className="text-text-muted text-mono-xs py-3">TRACK</p>
@@ -93,7 +93,7 @@ six engineers."
             </div>
           </div>
         </div>
-        <div className="flex flex-col lg:flex-row gap-18 justify-between items-center">
+        <div className="flex flex-col xl:flex-row gap-18 justify-between items-center">
           <div className="flex-1">
             <Title title="How it is built" style="text-[30px] mb-[14px]" />
             <div className="border-t border-ink-border">
@@ -132,7 +132,7 @@ six engineers."
             <Title title="The Team" style="text-[30px] mb-4" />
             <p className="text-text-muted text-[12px]">DEPI · REACT FRONT-END TRACK</p>
           </div>
-          <div className="border-t border-ink-border grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 py-5 mt-2">
+          <div className="border-t border-ink-border grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 py-5 mt-2">
             <div className="border border-line-soft rounded-lg flex items-center gap-3 p-3">
               <div className="size-14 rounded-full text-surface flex items-center justify-center bg-ink">
                 01
@@ -196,7 +196,7 @@ six engineers."
             <Title title="Project milestones" style="text-[30px] mt-[84px]" />
             <div className="w-full h-px bg-ink-border my-4"></div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 pt-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 pt-5">
             <div className="border-t-4 border-ink ">
               <div>
                 <p className="text-gold-ink text-[12px] py-5">16 OCT · DONE</p>
@@ -232,7 +232,7 @@ six engineers."
         <div>
           <h5 className="text-surface text-h2 mx-5">See the store the way a customer would.</h5>
         </div>
-        <div className="flex flex-col lg:flex-row gap-5 ">
+        <div className="flex flex-col md:flex-row gap-5 ">
           <Link
             to={PATHS.FINDER}
             className="bg-gold-hover hover:brightness-105 transition duration-170 p-4 text-ink rounded-lg font-bold text-center md:mr-3 whitespace-nowrap"
