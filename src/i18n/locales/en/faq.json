@@ -1,7 +1,7 @@
 {
   "eyebrow": "HELP / FREQUENTLY ASKED",
   "title": "How can we help?",
-  "searchPlaceholder": "Try \"installments\" or \"return\"",
+  "searchPlaceholder": "Try “installments” or “return”",
   "topics": {
     "all": "All topics",
     "orders": "Orders",
@@ -19,27 +19,26 @@
     "returns": "RETURNS",
     "tools": "TOOLS"
   },
-  "count": "{{count}} QUESTIONS",
   "questions": {
     "changeOrder": {
       "category": "orders",
       "question": "Can I change or cancel my order?",
-      "answer": "You can modify or cancel your order before it ships. Contact our support team with your order number as soon as possible."
+      "answer": "You can cancel an order while it is still Placed, from its page in My orders. To change it, contact us before it is packed."
     },
     "trackOrder": {
       "category": "orders",
       "question": "How do I track my order?",
-      "answer": "Use the Track Order page in the top bar with your order number and email, or check your order history in your account."
+      "answer": "Sign in and open My orders (Track order in the top bar). Each order shows its steps, from placed to delivered."
     },
     "deliveryTime": {
       "category": "delivery",
       "question": "How long does delivery take?",
-      "answer": "Orders inside Cairo and Giza arrive within 1–2 working days. Other governorates take 2–4 working days."
+      "answer": "Standard delivery takes 2–4 working days in Cairo and Giza and up to 7 elsewhere. Express reaches Cairo and Giza the next working day for {{expressFee}} more."
     },
     "deliveryOutsideCairo": {
       "category": "delivery",
       "question": "Do you deliver outside Cairo?",
-      "answer": "Yes, we deliver across all Egyptian governorates. Free delivery applies to orders over 1,000 EGP."
+      "answer": "Yes, we deliver to every governorate. Delivery is free for orders of {{threshold}} or more, otherwise {{fee}}."
     },
     "installments": {
       "category": "payments",
@@ -49,7 +48,7 @@
     "cod": {
       "category": "payments",
       "question": "Can I pay cash on delivery?",
-      "answer": "Yes, cash on delivery is available for orders up to a certain limit, alongside card payments and bank installments."
+      "answer": "Yes, for orders under {{codMax}}. You can also pay by card or in installments."
     },
     "warrantyCover": {
       "category": "warranty",
@@ -79,12 +78,25 @@
     "finderRanking": {
       "category": "tools",
       "question": "Does anyone pay to rank higher in the Finder?",
-      "answer": "No. The Finder and Compare tools rank laptops strictly by your answers and verified specifications. No brand pays for placement."
+      "answer": "No. The Finder and Compare rank laptops by your answers and their specs only. No brand pays for placement."
     }
   },
   "ctaBanner": {
     "title": "Still stuck?",
     "description": "A person answers within one working day.",
     "button": "Contact support"
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "faq": "FAQ"
+  },
+  "searchLabel": "Search the questions",
+  "topicsLabel": "Topics",
+  "count_one": "{{count}} QUESTION",
+  "count_other": "{{count}} QUESTIONS",
+  "empty": {
+    "title": "No question matches “{{query}}”",
+    "text": "Try another word, or write to us.",
+    "clear": "Clear search"
   }
 }
